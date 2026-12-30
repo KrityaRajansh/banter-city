@@ -41,8 +41,9 @@
 #scores-recent ul { list-style: none; padding: 0; margin: 4px 0 0; }
 #scores-recent li { padding: 5px 0; line-height: 1.35; }
 #scores-recent li span { font-weight: 600; color: #14716f; }
-#scores-secret { margin-top: 16px; }
-#scores-secret b { font: 400 1.25rem/1 var(--sign); letter-spacing: .06em; }
+#scores-secret { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 12px; padding: 8px 12px; font-weight: 600; background: var(--pale); border: 3px solid var(--ink); border-radius: 8px 12px 7px 13px; }
+#scores-secret b { font: 400 1.45rem/1.2 var(--sign); letter-spacing: .06em; white-space: nowrap; }
+.small-btn { min-height: 44px; padding: 4px 12px; font-weight: 700; background: #fffaf0; border: 3px solid var(--ink); border-radius: 7px 10px 6px 11px; cursor: pointer; }
 .link { min-height: 44px; padding: 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 #code-box { text-align: center; }
 #code-box .row { justify-content: center; }
@@ -350,8 +351,8 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
   .in-party .leave:not([hidden]) + .family-scores, .in-party .invite:not([hidden]) + .leave + .family-scores { position: relative; order: 10; left: auto; top: auto; margin-top: 8px; }
 }
 @media (max-width: 720px) {
-  .leave, body:not(.in-party) .family-scores { padding-inline: 10px; }
-  .leave span, body:not(.in-party) .family-scores span { display: none; }
+  .leave { padding-inline: 10px; }
+  .leave span { display: none; }
   .dancers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; margin: 14px 0 0; }
   .dancers .face { height: clamp(60px, 11.5vh, 110px); }
   #faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 2px; }

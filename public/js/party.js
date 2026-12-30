@@ -139,7 +139,7 @@ $('make-party').onclick = () => {
       const choice = familyChoice();
       const { family, ...place } = await call('new', { name, face: who, ...choice });
       if (family) remember(family);
-      takeSeat(place);
+      takeSeat({ ...place, familyCode: family?.code }); // so the host can see the code during the party too
       play('fanfare');
       if (choice.familyName) {
         $('code-title').textContent = `${family.name} ban gayi!`;
@@ -351,7 +351,7 @@ function leaveParty() {
 }
 $('mate-leave').onclick = () => { $('mate-box').close(); leaveParty(); };
 $('leave-party').onclick = leaveParty;
-$('family-scores').onclick = () => openScores(call, state && { code: seat.code, token: seat.token });
+$('family-scores').onclick = () => openScores(call, state && (seat.familyCode ? { familyCode: seat.familyCode } : { code: seat.code, token: seat.token }));
 $('mate-remove').onclick = () => { $('mate-box').close(); act('remove', { id: mateId }); };
 
 /* ---------- Inviting people ---------- */

@@ -62,7 +62,7 @@
         <b class="the-code"></b><span class="btn">QR dikhao</span>
       </button>
       <button class="tool leave" id="leave-party" type="button" aria-label="Party se bahar jao" hidden>Bahar<span> jao</span></button>
-      <button class="tool family-scores" id="family-scores" type="button" aria-label="Family scoreboard">Score<span>board</span></button>
+      <button class="tool family-scores" id="family-scores" type="button" aria-label="Family: score, code aur delete">Family</button>
       <div class="crew" id="crew" hidden>
         <p class="crew-note" id="crew-note" role="status"></p>
         <div class="crew-row" id="crew-row"></div>
@@ -117,7 +117,7 @@
       </div>
       <div class="birds" id="birds"></div>
     </div>
-    <p class="legal"><span>© <span id="year">2026</span> Kersthya</span><span>Your progress stays on this device. Party names and votes are deleted when the party ends. If you play as a family, its names and results are kept until you delete them from the scoreboard.</span></p>
+    <p class="legal"><span>© <span id="year">2026</span> Kersthya</span><span>Your progress stays on this device. Party names and votes are deleted when the party ends. If you play as a family, its names and results are kept until you delete the family.</span></p>
   </footer>
 
   <button class="goat plain" id="goat" type="button" aria-label="Bakri se button wapas lo" data-art="goat" hidden></button>
@@ -182,17 +182,17 @@
       <label for="scores-code">Family code daalo</label>
       <div class="row"><input id="scores-code" maxlength="12" autocomplete="off" required placeholder="Jaise: KXQM-7R2P"><button class="btn" type="submit">Dikhao</button></div>
     </form>
+    <p id="scores-secret" hidden><span>Family code <b></b></span><button class="small-btn" id="scores-copy" type="button">Copy karo</button></p>
     <p class="hint" id="scores-note" role="status"></p>
     <ol class="scores family-list" id="scores-list"></ol>
     <div id="scores-recent" hidden><h3>Pichhle games</h3><ul></ul></div>
-    <p id="scores-secret" hidden>Family code: <b></b></p>
-    <div class="row"><button class="btn quiet" type="button" data-close>Theek hai</button><button class="plain link" id="scores-delete" type="button" hidden>Sab delete karo</button></div>
+    <div class="row"><button class="btn quiet" type="button" data-close>Theek hai</button><button class="plain link" id="scores-delete" type="button" hidden>Ye family delete karo</button></div>
   </dialog>
   <dialog id="code-box" aria-labelledby="code-title">
     <h2 id="code-title"></h2>
     <p>Ye aapka family code hai. Ise likh lo ya screenshot le lo.</p>
     <p class="big-code" id="family-code"></p>
-    <p>Is phone ko ye yaad rahega. Kisi aur phone se family ki party banani ho, tab ye code lagega.</p>
+    <p>Is phone ko ye yaad rahega. Kisi aur phone se family ki party banani ho, tab ye code lagega. Baad mein bhi Family button mein mil jayega.</p>
     <div class="row"><button class="btn" type="button" data-close>Likh liya</button></div>
   </dialog>
   <dialog id="invite-box" aria-labelledby="invite-title">

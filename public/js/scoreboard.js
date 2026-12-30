@@ -22,9 +22,10 @@ const TITLES = {
 const day = (time) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 let call;
-let showing = ''; // the family code on the screen, or empty inside a party
+let showing = ''; // the family code on the screen, or empty for a guest in a party
 
-// party: this device's seat, if it is in a family's party
+// party: which family to show during its party. The host's device has the code,
+// everyone else only has a seat.
 export function openScores(ask, party) {
   play('tap');
   call = ask;
@@ -92,6 +93,15 @@ async function show(who) {
     h('b', {}, day(g.played)), ` ${GAMES.find((x) => x.id === g.game)?.title ?? g.game} `, h('span', {}, g.winners.length ? `${g.winners.join(', ')} jeete` : 'koi nahi jeeta'))));
 }
 
+$('scores-copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(pretty(showing));
+    $('scores-copy').textContent = 'Copy ho gaya!';
+  } catch {
+    $('scores-copy').textContent = 'Likh lo!'; // phones only allow copying on https
+  }
+  setTimeout(() => { $('scores-copy').textContent = 'Copy karo'; }, 2000);
+};
 $('scores-delete').onclick = () => {
   const code = showing;
   const name = $('scores-title').textContent;
