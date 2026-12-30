@@ -10,7 +10,7 @@ A hand-painted circus where cousins play party games together. One person starts
 
 A party can belong to a family. Then every finished game counts towards the family scoreboard, which is there again on the next game night. A family is opened with its code, and can be deleted with everything in it.
 
-There are also hidden tickets. Find all seven in the fair and the scenery changes into a circus, with seven more. After that comes the exit gate at night: six hard puzzles, each of which unlocks a special avatar.
+There are also hidden tickets. Find all seven in the fair and the scenery changes into a circus, with seven more. After that comes the exit gate at night: six hard puzzles, each of which unlocks a special avatar. At the very end the circus packs up and leaves its photos on a rope, with your own family's names in the jokes.
 
 ## Run it
 

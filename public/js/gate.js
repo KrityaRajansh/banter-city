@@ -1,4 +1,4 @@
-// The last scene: the circus exit gate at night. It takes the circus's place
+// The third scene: the circus exit gate at night. It takes the circus's place
 // once 14 tickets are found. Each puzzle here is hard, and frees one avatar.
 import { art, bigTop, parrot, wheel } from './art.js';
 import { h } from './store.js';

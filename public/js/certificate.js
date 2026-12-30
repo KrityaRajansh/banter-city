@@ -9,12 +9,12 @@ const { RED, HALDI, PAPER, MOR, INK } = art.art;
 const RED_DEEP = '#b32a19', PALE = '#f7d27c';
 
 // A drawing from the page, as a picture that a canvas can use
-function picture(svg, width, height) {
+export function picture(svg, width, height, css = '') {
   const copy = svg.cloneNode(true);
   copy.setAttribute('width', width);
   copy.setAttribute('height', height);
   const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
-  style.textContent = '.eyes-shut{display:none}'; // the guard is awake for this
+  style.textContent = css || '.eyes-shut{display:none}'; // the guard is awake for the certificate
   copy.prepend(document.getElementById('rough').cloneNode(true), style);
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
   const img = new Image();
@@ -24,7 +24,7 @@ function picture(svg, width, height) {
     img.src = url;
   });
 }
-const drawn = (markup) => { const box = document.createElement('div'); box.innerHTML = markup; return box.firstElementChild; };
+export const drawn = (markup) => { const box = document.createElement('div'); box.innerHTML = markup; return box.firstElementChild; };
 
 async function paint(name, who, level) {
   const tickets = [7, 14, 20][level - 1];
