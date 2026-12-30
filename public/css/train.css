@@ -1,0 +1,83 @@
+/* The circus goes home by train, in place of the exit gate */
+.train { position: relative; isolation: isolate; height: 100svh; overflow: hidden; overflow: clip; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(circle, rgb(214 58 38 / .14) 1.3px, transparent 1.7px) 0 0 / 9px 9px, linear-gradient(#bfe0dc, #fdf0d3 22%, #f7c9a0 42%); }
+.train { --rail: 79%; --front: 21svh; }
+.train .t-sun { left: 5%; top: 2svh; width: 24svh; }
+.t-far { position: absolute; left: 50%; bottom: calc(100% - var(--rail)); width: max(200svh, 130%); translate: -50% 0; }
+.t-cloud { position: absolute; left: 44%; top: 5svh; width: 24svh; animation: drift 38s ease-in-out infinite alternate; }
+.t-cloud + .t-cloud { left: 66%; top: 15svh; width: 17svh; animation-duration: 52s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-12vw); } to { transform: translateX(12vw); } }
+
+/* The rails, then the platform with its yellow line */
+.t-ground { position: absolute; inset: var(--rail) 0 0; border-top: 5px solid var(--ink); background: #8a7a63; }
+.t-ground::before { content: ''; position: absolute; inset: 0 0 auto; height: 14px; border-bottom: 3px solid var(--ink); background: repeating-linear-gradient(90deg, #8a5228 0 18px, var(--ink) 18px 21px, #c9a877 21px 48px, var(--ink) 48px 51px); }
+.t-ground::after { content: ''; position: absolute; inset: calc(var(--front) * .3) 0 0; border-top: 5px solid var(--ink); background: linear-gradient(var(--haldi) 0 10px, var(--ink) 10px 13px, transparent 13px), repeating-linear-gradient(90deg, #d9a878 0 88px, #b98457 88px 91px); }
+.t-station { position: absolute; z-index: 1; left: 50%; bottom: 0; width: calc(var(--front) * 1.55); translate: -50% 0; pointer-events: none; }
+
+.t-car { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; will-change: transform; cursor: grab; }
+.t-car:active { cursor: grabbing; }
+.t-car:focus-visible { outline-offset: -4px; }
+.t-car > span { position: absolute; display: block; pointer-events: none; }
+.t-body { inset: 0; animation: chug .9s ease-in-out infinite alternate; }
+.t-car:nth-of-type(even) .t-body { animation-delay: -.45s; }
+.t-car > span > svg { display: block; width: 100%; overflow: visible; }
+/* The drawings are heavy, so only whole layers move, never the lines in them */
+.t-body svg *, .t-spin svg * { animation: none !important; transition: none !important; }
+.t-body.hop { animation: jelly .6s, chug .9s ease-in-out .6s infinite alternate; transform-origin: 50% 80%; }
+@keyframes chug { to { transform: translateY(-1.2%); } }
+.t-tyre { animation: spin 3s linear infinite; }
+.t-spin { left: 12.12%; top: -6.67%; width: 75.76%; transform-origin: 50% 45.45%; animation: spin 16s linear infinite; }
+.t-car:not(.on) .after, .t-car.on .before { display: none; }
+.t-smoke { font-size: var(--em); left: 81.5%; top: 12%; }
+.t-smoke i { position: absolute; width: 2.6em; height: 2.2em; margin: -1.1em; background: #fffaf0; border: 3px solid var(--ink); border-radius: 50% 46% 52% 44%; opacity: 0; animation: puff 3.6s linear infinite; }
+.t-smoke i:nth-child(2) { animation-delay: -.9s; } .t-smoke i:nth-child(3) { animation-delay: -1.8s; } .t-smoke i:nth-child(4) { animation-delay: -2.7s; }
+@keyframes puff { 0% { opacity: 0; transform: scale(.3); } 12% { opacity: 1; } 70% { opacity: .9; } 100% { opacity: 0; transform: translate(-9em, -3.6em) scale(1.5); } }
+.bite { display: none; }
+[data-bites="1"] .b1, [data-bites="2"] :is(.b1, .b2), [data-bites="3"] :is(.b1, .b2, .b3), [data-bites="4"] :is(.b1, .b2, .b3, .b4) { display: block; }
+.eater { transform: translate(16px); }
+[data-bites="1"] .eater { transform: translate(40px); } [data-bites="2"] .eater { transform: translate(84px); } [data-bites="3"] .eater { transform: translate(138px); } [data-bites="4"] .eater { transform: translate(198px); }
+.still * { animation-play-state: paused; }
+
+/* The platform in front */
+.t-platform { position: absolute; z-index: 2; inset: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6vw 6px; pointer-events: none; }
+.t-platform > button { pointer-events: auto; }
+.shutter { position: relative; display: flex; align-items: flex-end; padding-bottom: 14px; }
+.shutter .face { height: calc(var(--front) * .95); width: calc(var(--front) * .82); }
+.shutter > span:nth-child(2) { width: calc(var(--front) * .95); margin-left: -12px; }
+.shutter .hoarding { position: absolute; width: max-content; left: 50%; bottom: -4px; margin: 0; translate: -50% 0; white-space: nowrap; padding: 1px 12px; }
+.shutter:hover .face { animation: jelly .6s; }
+.train .mithu { position: relative; right: auto; bottom: auto; width: var(--front); }
+.train .mithu > span:first-child { width: 58%; }
+.train .mithu .hoarding { width: max-content; margin-inline: auto; padding: 1px 12px; translate: calc(var(--front) / 2 - 50%) 0; }
+.flash { position: absolute; z-index: 5; inset: 0; background: #fff; pointer-events: none; }
+
+#photo-box { width: min(990px, calc(100vw - 30px), 111svh); text-align: center; container-type: inline-size; }
+#photo-box .row { justify-content: center; margin-top: 14px; }
+.print { display: block; overflow: hidden; border: 3px solid var(--ink); }
+/* Bakri was here. The same bites are in train.js, for the saved picture. */
+#photo-print { mask:
+  radial-gradient(circle at calc(100% - 2cqw) calc(100% - 15cqw), transparent 5.5cqw, #000 calc(5.5cqw + 1px)),
+  radial-gradient(circle at calc(100% - 6cqw) calc(100% - 7cqw), transparent 7cqw, #000 calc(7cqw + 1px)),
+  radial-gradient(circle at calc(100% - 15cqw) calc(100% - 2cqw), transparent 5.5cqw, #000 calc(5.5cqw + 1px)),
+  radial-gradient(circle at calc(100% - 5cqw) 100%, transparent 7cqw, #000 calc(7cqw + 1px)); mask-composite: intersect; }
+
+@media (max-aspect-ratio: 1/1) {
+  .train { --rail: 70%; --front: 17svh; }
+  .train .t-sun { top: 7svh; width: 19svh; }
+  .t-cloud { left: 56%; top: 12svh; width: 19svh; }
+  .t-cloud + .t-cloud { left: 20%; top: 29svh; width: 13svh; }
+  .t-platform { padding: 0 10px 8px; }
+  .t-ground::after { top: 5svh; }
+  .t-station { left: 74%; bottom: 14.5svh; width: 20svh; }
+  .t-platform .hoarding { padding-inline: 8px; border-width: 3px; }
+  .t-platform .hoarding b { font-size: 1rem; }
+  #photo-box { width: 100vw; max-width: 100vw; padding: 8px 8px 12px; border: 5px solid var(--ink); box-shadow: none; outline: 0; }
+  #photo-box .row { gap: 8px; }
+  #photo-box .btn { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-body, .t-body.hop, .t-tyre, .t-spin { animation: none; }
+  .t-cloud { animation: none; }
+  .t-smoke i { animation: none; opacity: 1; }
+  .t-smoke i:nth-child(2) { transform: translate(-2.6em, -1.6em) scale(1.2); } .t-smoke i:nth-child(3) { transform: translate(-5.6em, -2.8em) scale(1.4); } .t-smoke i:nth-child(4) { display: none; }
+}

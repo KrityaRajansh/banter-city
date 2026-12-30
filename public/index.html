@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/party.css">
   <link rel="stylesheet" href="/css/gate.css">
-  <link rel="stylesheet" href="/css/album.css">
+  <link rel="stylesheet" href="/css/train.css">
 </head>
 <body>
   <!-- Makes every drawn line slightly uneven -->
@@ -111,8 +111,8 @@
     <section class="show" id="show" aria-label="Circus" hidden></section>
     <!-- The third scene, after the circus. Built by gate.js. -->
     <section class="gate" id="gate" aria-label="Exit gate" hidden></section>
-    <!-- The morning after, once everything is found. Built by album.js. -->
-    <section class="album" id="album" aria-label="Circus ki photos" hidden></section>
+    <!-- The way home, once everything is found. Built by train.js. -->
+    <section class="train" id="train" aria-label="Circus ki train" hidden></section>
   </main>
 
   <footer lang="en">
@@ -244,9 +244,9 @@
     <div class="row"><button class="btn" id="prize-wear" type="button">Ye wala lagao</button><button class="btn quiet" type="button" data-close>Theek hai</button></div>
   </dialog>
 
-  <dialog id="photo-box" aria-label="Photo">
+  <dialog id="photo-box" aria-label="Sabki group photo. Ek kona kisi ne kha liya hai">
     <div class="print" id="photo-print"></div>
-    <div class="row"><button class="btn" id="photo-next" type="button">Agli photo</button><button class="btn quiet" id="photo-share" type="button" hidden>Bhejo</button><a class="btn quiet" id="photo-save" hidden>Save karo</a><button class="btn quiet" type="button" data-close>Theek hai</button></div>
+    <div class="row"><button class="btn" id="photo-again" type="button">Ek photo aur</button><button class="btn quiet" id="photo-share" type="button" hidden>Bhejo</button><a class="btn quiet" id="photo-save" download="bakaitpur-group.png" hidden>Save karo</a><button class="btn quiet" type="button" data-close>Theek hai</button></div>
   </dialog>
 
   <dialog id="cert-box" aria-labelledby="cert-title">

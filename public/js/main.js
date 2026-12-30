@@ -10,7 +10,7 @@ import { showCertificate } from './certificate.js';
 import { shower } from './win.js';
 import { raiseShow, dropShow } from './bigtop.js';
 import { GATE_CLUES, raiseGate, dropGate } from './gate.js';
-import { raiseAlbum, dropAlbum } from './album.js';
+import { raiseTrain, dropTrain } from './train.js';
 import { heard } from './gate/basket.js';
 
 /* ---------- Put the drawings on the page ---------- */
@@ -158,21 +158,21 @@ $('again').onclick = () => {
 
 /* ---------- Scenes ---------- */
 // The games stay on top. Below them is the mela, then the circus, the exit gate
-// and the photos, each once the tickets before it are all found. The curtains hide the swap.
+// and the train home, each once the tickets before it are all found. The curtains hide the swap.
 const meetMithu = () => { play('tap'); $('parrot-box').showModal(); };
 function setScene(next) {
   scene = next;
-  document.body.dataset.scene = ['mela', 'circus', 'gate', 'album'][scene];
+  document.body.dataset.scene = ['mela', 'circus', 'gate', 'train'][scene];
   dropShow();
   dropGate();
-  dropAlbum();
+  dropTrain();
   if (scene === 1) raiseShow(award, meetMithu);
   if (scene === 2) raiseGate(award, meetMithu, GATE.found);
-  if (scene === 3) raiseAlbum(meetMithu);
+  if (scene === 3) raiseTrain(meetMithu);
   showTickets();
 }
 async function changeScene(next) {
-  const place = $(['mela', 'show', 'gate', 'album'][next]);
+  const place = $(['mela', 'show', 'gate', 'train'][next]);
   const quiet = calm || document.body.classList.contains('playing'); // a game has started meanwhile
   const cloths = [...$('curtains').children];
   const pull = (from, to) => Promise.all(cloths.map((cloth, i) => cloth.animate(
@@ -575,7 +575,7 @@ function finale(set) {
   $('finale-text').textContent = [
     'Crown ab hamesha aapka! Aur parde ke peeche ek naya scene hai...',
     'Aapke crown mein heere lag gaye! Ghar jaane se pehle exit gate dekh lo. Wahan kuch log band hain...',
-    'Chhe naye avatar, aur crown par mor pankh! Ghar jaane se pehle... kisi ne raat bhar photo kheenchi hain.',
+    'Chhe naye avatar, aur crown par mor pankh! Ab poora circus ghar ja raha hai. Jaldi, train nikalne wali hai!',
   ][now];
   const name = load('player', '');
   const did = ['poora Bakaitpur hila diya!', 'poora circus loot liya!', 'exit gate bhi jeet liya!'][now];

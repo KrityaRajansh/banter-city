@@ -9,7 +9,7 @@ import { face } from '../characters.js';
 const { p, oval, svg, HALDI, PAPER, PINK, INK, GREEN } = art;
 const COLOURS = [GREEN, HALDI, PINK, PAPER], NOTES = [0, 2, 4, 7];
 const water = () => svg('0 0 360 120', p('M20,70 Q8,30 90,30 Q180,10 270,30 Q354,30 344,72 Q340,112 180,112 Q24,112 20,70Z', '#2a6f9e'), p('M60,92 Q90,84 118,94 M220,96 Q250,86 290,92', 'none', 3));
-const frog = (colour) => svg('0 0 90 84', p('M12,66 Q-2,80 20,78 M78,66 Q92,80 70,78', 'none', 5), p('M10,58 Q8,28 45,28 Q82,28 80,58 Q78,78 45,78 Q12,78 10,58Z', colour), p(oval(26, 24, 12), colour, 4), p(oval(64, 24, 12), colour, 4), p(oval(26, 24, 6), '#fff', 3), p(oval(64, 24, 6), '#fff', 3),
+export const frog = (colour) => svg('0 0 90 84', p('M12,66 Q-2,80 20,78 M78,66 Q92,80 70,78', 'none', 5), p('M10,58 Q8,28 45,28 Q82,28 80,58 Q78,78 45,78 Q12,78 10,58Z', colour), p(oval(26, 24, 12), colour, 4), p(oval(64, 24, 12), colour, 4), p(oval(26, 24, 6), '#fff', 3), p(oval(64, 24, 6), '#fff', 3),
   `<circle cx="27" cy="25" r="2.6" fill="${INK}"/><circle cx="63" cy="25" r="2.6" fill="${INK}"/>`, `<g class="shut">${p('M22,50 Q45,62 68,50', 'none', 4.5)}</g><g class="wide">${p(oval(45, 56, 17, 14), '#8f1f14', 4)}</g>`);
 const FIRST = 3, LAST = 6;
 

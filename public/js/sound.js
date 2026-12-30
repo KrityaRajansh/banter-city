@@ -29,6 +29,7 @@ const SOUNDS = {
   pop: () => tone(900, 90, 0, 0.08, 'square', 0.12),
   burp: () => { tone(120, 62, 0, 0.5, 'sawtooth', 0.14); },
   whistle: () => { tone(1900, 2150, 0, 0.16, 'sine', 0.1); tone(2100, 1850, 0.2, 0.4, 'sine', 0.1); },
+  toot: () => { for (const [at, length] of [[0, 0.22], [0.3, 0.75]]) for (const f of [466, 587, 698]) tone(f, f * 0.97, at, length, 'square', 0.05); },
   ticket: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, i * 0.09, 0.2)),
   drum: () => { for (let i = 0; i < 26; i++) tone(170, 70, i * 0.07, 0.06, 'triangle', 0.08 + i * 0.006); },
   fanfare: () => [392, 392, 523, 659, 523, 784].forEach((f, i) => tone(f, f, i * 0.13, i === 5 ? 0.6 : 0.16, 'square', 0.06)),

@@ -11,15 +11,15 @@ const { p, oval, g, svg, range, flower, RED, HALDI, PAPER, MOR, DEEP, INK, PINK,
 
 /* ---------- Drawings ---------- */
 const write = (x, y, size, text, fill = INK) => `<text x="${x}" y="${y}" font-family="Yatra One" font-size="${size}" fill="${fill}" text-anchor="middle">${text}</text>`;
-const cannon = () => svg('0 0 240 180',
+export const cannon = () => svg('0 0 240 180',
   g('barrel', p('M62,84 L178,14 Q192,8 204,26 Q216,46 204,56 L92,134 Q58,150 46,122 Q40,98 62,84Z', MOR), p('M172,12 Q186,2 208,24 Q224,50 208,62 L194,60 Q202,48 192,30 Q184,16 172,22Z', HALDI, 4), p('M98,66 L128,112 M118,54 L148,100', 'none', 4), p('M50,98 Q26,92 26,70', 'none', 4), p(oval(26, 66, 6), RED, 3)),
   p('M20,166 L64,120 L128,120 L150,166Z', RED), p(oval(92, 134, 38), HALDI), p(oval(92, 134, 27), PAPER, 4), flower(92, 134, 12));
-const magicHat = () => svg('0 0 180 190',
+export const magicHat = () => svg('0 0 180 190',
   p('M40,30 L52,104 Q90,116 128,104 L140,30Z', DEEP), p('M49,84 L52,104 Q90,116 128,104 L131,84 Q90,96 49,84Z', HALDI, 4), p('M18,30 Q90,56 162,30 Q158,14 132,18 Q90,28 48,18 Q22,14 18,30Z', DEEP),
   p('M34,116 L146,116 L158,184 L22,184Z', RED), p('M34,116 Q90,132 146,116 Q90,104 34,116Z', PAPER, 4), flower(90, 156, 13, PAPER));
 const CLOTHS = [RED, HALDI, PINK, MOR, PAPER];
 const cloths = () => svg('0 0 80 200', range(5, (i) => { const y = 170 - i * 36, s = i % 2 ? 1 : -1; return g(`cloth c${i}`, p(`M${40 - s * 12},${y + 30} Q${40 + s * 34},${y + 24} ${40 + s * 20},${y - 4} L${40 + s * 2},${y - 10} Q${40 + s * 4},${y + 8} ${40 - s * 22},${y + 12}Z`, CLOTHS[i], 4)); }));
-const tester = () => svg('0 -12 130 422',
+export const tester = () => svg('0 -12 130 422',
   p('M38,40 L92,40 L98,346 L32,346Z', PAPER), p('M38,40 L92,40 L93,100 L37,100Z', PINK, 4), p('M36,160 L94,160 M34,222 L96,222 M33,284 L97,284', 'none', 3),
   write(65, 77, 18, 'HERO'), write(65, 138, 20, 'OP'), write(65, 198, 17, 'Theek'), write(65, 259, 17, 'Weak'), write(65, 315, 16, 'Khaali'),
   g('bell', p(oval(65, 18, 26, 22), HALDI), p(oval(65, 18, 5), RED, 3)),

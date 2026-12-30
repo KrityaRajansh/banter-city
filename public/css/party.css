@@ -334,7 +334,7 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
   .mithu { right: 14%; bottom: 2%; width: 34%; }
 }
 
-:is([data-scene="circus"], [data-scene="gate"], [data-scene="album"]) :is(.hero, .midway, .goat) { display: none; }
+:is([data-scene="circus"], [data-scene="gate"], [data-scene="train"]) :is(.hero, .midway, .goat) { display: none; }
 .curtains { position: fixed; z-index: 24; inset: 0; overflow: hidden; }
 .curtains i { position: absolute; top: 0; bottom: 0; left: 0; width: 51%; border-right: 6px solid var(--ink); background: repeating-linear-gradient(90deg, #a92b1a 0 34px, #8a2115 34px 68px); }
 .curtains i + i { left: auto; right: 0; border-right: 0; border-left: 6px solid var(--ink); }
