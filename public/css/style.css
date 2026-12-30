@@ -279,15 +279,17 @@ h2 { font: 400 clamp(2rem, 5vw, 3rem)/1.1 var(--sign); }
 .ground svg { height: 460px; }
 
 /* ---------- Kersthya: plain, quiet and serious on purpose ---------- */
-footer { padding: 72px 28px 30px; color: #cdbba4; background: #1d1210; font: 400 1.0625rem/1.6 var(--book); }
-footer > * { max-width: 1120px; margin-inline: auto; }
-.studio { display: flex; align-items: center; justify-content: space-between; gap: 40px 64px; }
-.wordmark { color: #f6ecd9; font-size: clamp(2.9rem, 5vw, 3.8rem); line-height: 1.15; letter-spacing: .015em; }
-.motto { max-width: 25ch; margin-top: 14px; font-size: 1.2rem; }
-.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; margin-top: 56px; color: #a8967f; font-size: .95rem; }
+/* A screen of its own. lvh, so no scenery shows above it when a phone hides its address bar. */
+footer { display: flex; flex-direction: column; min-height: 100vh; min-height: 100lvh; padding: 40px clamp(28px, 5vw, 96px) 30px; color: #cdbba4; background: #1d1210; font: 400 1.0625rem/1.6 var(--book); }
+footer > * { width: 100%; max-width: 1560px; margin-inline: auto; }
+.studio { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 40px 64px; }
+.wordmark { color: #f6ecd9; font-size: clamp(2.9rem, 5.4vw, 5.2rem); line-height: 1.15; letter-spacing: .015em; }
+.motto { max-width: 25ch; margin-top: 14px; font-size: clamp(1.2rem, 1.5vw, 1.5rem); }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; margin-top: 32px; color: #a8967f; font-size: .95rem; }
 
 /* The birds: painted once, then only small movements */
-.birds { flex: 0 1 470px; color: #1d1210; }
+/* As large as the screen allows, in the painting's own shape */
+.birds { flex: 0 1 min(60vw, (100svh - 190px) * 1.287); color: #1d1210; }
 .birds svg * { transform-box: view-box; }
 .stroke, .twig { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .leaf { transform: scale(0); }
@@ -311,9 +313,12 @@ footer > * { max-width: 1120px; margin-inline: auto; }
 @keyframes lean { 0%, 12%, 70%, 100% { transform: none; } 26%, 54% { transform: rotate(4deg); } }
 @keyframes nuzzle { 0%, 12%, 72%, 100% { transform: none; } 28%, 52% { transform: rotate(9deg); } 40% { transform: rotate(4deg); } 84% { transform: rotate(-7deg); } }
 @keyframes flick { 0%, 8%, 100% { transform: none; } 3% { transform: rotate(7deg); } 5% { transform: rotate(-3deg); } }
-@media (max-width: 720px) {
+@media (max-aspect-ratio: 1/1) {
+  footer { padding-top: 60px; }
   .studio { flex-direction: column; align-items: stretch; }
-  .birds { flex: none; }
+  .birds { flex: none; align-self: center; width: min(100% + 32px, (100svh - 440px) * 1.287); margin: auto -16px; }
+  .studio { gap: 16px; }
+  .legal { margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stroke, .twig { stroke-dashoffset: 0; }
