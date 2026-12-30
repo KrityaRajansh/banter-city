@@ -312,20 +312,6 @@ export const dial = () => svg('0 0 760 96',
   p('M10,10 L750,6 L752,86 L8,90Z', PAPER), range(35, (i) => p(`M${40 + i * 20},${i % 5 ? 34 : 24} L${40 + i * 20},50`, 'none', 3)),
   p('M40,66 L720,66', 'none', 3), `<g class="needle"><path d="M60,14 L60,82" stroke="${RED}" stroke-width="8" stroke-linecap="round"/></g>`);
 
-// Kersthya's crest. Fine gold lines, without the rough printing of the circus.
-export const crest = () => {
-  const leaf = (x, y, turn, size) => `<path d="M0,0 Q8,-9 20,0 Q8,9 0,0Z" transform="translate(${x} ${y}) rotate(${turn}) scale(${size})"/>`;
-  const sprig = Array.from({ length: 6 }, (_, i) => {
-    const t = i / 5, x = 62 + t * 92, y = 84 + Math.sin(t * Math.PI) * 14 - t * 16;
-    return leaf(x, y, -62 + t * 30, 0.95 - t * 0.35) + leaf(x, y, 58 - t * 40, 0.95 - t * 0.35);
-  }).join('');
-  const side = `<path d="M52,86 Q104,112 166,62" fill="none"/>${sprig}<circle cx="171" cy="58" r="3"/>`;
-  const petals = Array.from({ length: 16 }, (_, i) => { const a = (i * Math.PI) / 8; return `<circle cx="${Math.cos(a) * 43}" cy="${76 + Math.sin(a) * 43}" r="8.4"/>`; }).join('');
-  return `<svg viewBox="-182 -22 364 150" aria-hidden="true" focusable="false"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    ${side}<g transform="scale(-1 1)">${side}</g>${petals}<circle cy="76" r="43" fill="#2b100d"/><circle cy="76" r="37" fill="none" stroke-width="1.2"/>
-    <path d="M-25,14 L-31,-9 L-14,3 L0,-16 L14,3 L31,-9 L25,14 Q0,8 -25,14Z"/><circle cx="-31" cy="-12" r="3"/><circle cy="-19" r="3"/><circle cx="31" cy="-12" r="3"/></g>
-    <text y="94" text-anchor="middle" font-family="Spectral, Georgia, serif" font-size="52" fill="currentColor">K</text></svg>`;
-};
 const words = (x, y, size, text) => `<text x="${x}" y="${y}" font-family="Yatra One" font-size="${size}" fill="${INK}">${text}</text>`;
 export const signpost = () => svg('1100 190 230 210',
   p('M1210,396 L1210,200', 'none', 10),
