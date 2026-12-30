@@ -4,7 +4,7 @@ import { play, note, soundOn, toggleSound } from './sound.js';
 import { load, save } from './store.js';
 import { COUSINS, TITLES } from './cousins.js';
 import { $, wait, pick, calm, busy, notice, say } from './ui.js';
-import { askWho, call, inParty, changeFace, takenFaces, wearCrown } from './party.js';
+import { askWho, inParty, changeFace, takenFaces, wearCrown } from './party.js';
 import { CHARACTERS, face, unlock } from './characters.js';
 import { showCertificate } from './certificate.js';
 import { shower } from './win.js';
@@ -168,7 +168,7 @@ function setScene(next) {
   dropAlbum();
   if (scene === 1) raiseShow(award, meetMithu);
   if (scene === 2) raiseGate(award, meetMithu, GATE.found);
-  if (scene === 3) raiseAlbum(call, meetMithu);
+  if (scene === 3) raiseAlbum(meetMithu);
   showTickets();
 }
 async function changeScene(next) {

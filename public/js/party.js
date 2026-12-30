@@ -25,7 +25,7 @@ let live = null;   // the open line to the server
 let state = null;  // what the server last told us
 
 /* ---------- Talking to the server ---------- */
-export async function call(path, data) {
+async function call(path, data) {
   let res;
   try {
     res = await fetch('/api/' + path, data && { method: 'POST', body: JSON.stringify(data) });

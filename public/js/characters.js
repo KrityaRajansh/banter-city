@@ -4,7 +4,7 @@
 import { art, crown, goat, guard, parrot } from './art.js';
 import { load, save } from './store.js';
 
-const { p, oval, svg, range, flower, nanaJi, bust, RED, HALDI, PAPER, MOR, INK, PINK, SKIN, GREEN } = art;
+const { p, oval, g, svg, range, flower, nanaJi, bust, RED, HALDI, PAPER, MOR, INK, PINK, SKIN, GREEN } = art;
 const BOX = '0 -6 160 186'; // everyone stands on y = 172
 
 const dot = (x, y, r = 4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`;
@@ -33,7 +33,7 @@ const haathi = () => svg(BOX,
   p('M50,36 Q12,26 8,62 Q8,96 44,92Z', '#8fa9b4'), p('M110,36 Q148,26 152,62 Q152,96 116,92Z', '#8fa9b4'), p('M42,48 Q22,46 20,64 Q22,80 40,80Z', PINK, 0), p('M118,48 Q138,46 140,64 Q138,80 120,80Z', PINK, 0),
   p(oval(80, 60, 39, 38), '#8fa9b4'), p('M54,34 Q80,18 106,34 L80,58Z', HALDI, 4), p(oval(80, 38, 5), RED, 3),
   p('M56,86 L50,104 L64,96Z M104,86 L110,104 L96,96Z', '#fff', 4),
-  p('M68,72 Q64,116 74,128 Q90,140 104,126 L96,116 Q88,122 86,112 Q86,92 92,72Z', '#8fa9b4'), p('M69,90 L86,90 M69,102 L85,102', 'none', 3), eyes(58, 102, 64, 7));
+  g('trunk', p('M68,72 Q64,116 74,128 Q90,140 104,126 L96,116 Q88,122 86,112 Q86,92 92,72Z', '#8fa9b4'), p('M69,90 L86,90 M69,102 L85,102', 'none', 3)), eyes(58, 102, 64, 7));
 
 const bandar = () => svg(BOX,
   p('M110,150 Q150,150 144,112 Q138,92 122,104', 'none', 8), feet(66, 94, 156, '#8a5228'),
