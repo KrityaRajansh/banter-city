@@ -174,6 +174,8 @@ for (const game of GAMES) {
   const tent = h('div', { className: 'tent' }, stall, enter);
   stall.onclick = () => {
     play('tap');
+    stall.classList.add('fibbing'); // only the nutcracker has a nose to grow
+    setTimeout(() => stall.classList.remove('fibbing'), 1400);
     if (!state) {
       say(stall, 'Pehle party banao, ya code daalo!');
       $('doors').classList.remove('bump');
