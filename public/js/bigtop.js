@@ -59,17 +59,13 @@ show.append(
   left, right, bulbRope, gun, lifter, hammer, cap, mithu, h('div', { className: 'darkness', ariaHidden: 'true' }), ghost);
 
 let win = () => {}; // gives a ticket
-let open = false;
 let seen = false;
-export const inShow = () => open;
 export function raiseShow(give, meetMithu) {
   win = give;
   mithu.onclick = meetMithu;
-  open = true;
   show.hidden = false;
 }
 export function dropShow() {
-  open = false;
   lights(true);
   show.hidden = true;
 }

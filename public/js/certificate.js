@@ -27,11 +27,12 @@ function picture(svg, width, height) {
 const drawn = (markup) => { const box = document.createElement('div'); box.innerHTML = markup; return box.firstElementChild; };
 
 async function paint(name, who, level) {
+  const tickets = [7, 14, 20][level - 1];
   await Promise.all(['400 90px "Yatra One"', '600 40px "Baloo 2"'].map((font) => document.fonts.load(font)));
   const hero = face(who, level).firstElementChild;
   // Room above the head for the crown
   const [x, y, w, h] = hero.getAttribute('viewBox').split(' ').map(Number);
-  const extra = h * 0.2;
+  const extra = h * (level > 2 ? 0.32 : 0.2);
   hero.setAttribute('viewBox', `${x} ${y - extra} ${w} ${h + extra}`);
   const [avatar, parrot] = await Promise.all([picture(hero, 480, 480), picture(drawn(art.parrot()), 190, 200)]);
   const canvas = document.createElement('canvas');
@@ -70,13 +71,13 @@ async function paint(name, who, level) {
   c.beginPath(); c.roundRect(190, 110, 700, 150, 34); c.fill(); c.stroke();
   write('BAKAITPUR', 222, 112, INK, undefined, 400, W / 2 + 5);
   write('BAKAITPUR', 217, 112, HALDI);
-  write(level > 1 ? 'Maha Bakait Certificate' : 'Asli Bakait Certificate', 350, 74, RED_DEEP);
+  write(['Asli Bakait', 'Maha Bakait', 'Bakait Samrat'][level - 1] + ' Certificate', 350, 74, RED_DEEP);
 
   c.drawImage(avatar, W / 2 - 240, 368, 480, 480);
 
   write(name, 936, 116, INK);
-  write(level > 1 ? 'ne saare 14 chhupe ticket dhoondh nikale.' : 'ne saare 7 chhupe ticket dhoondh nikale.', 1000, 42, INK, '"Baloo 2"', 700);
-  write(level > 1 ? 'Ab hamare paas chhupane ko kuch nahi bacha!' : 'Inse kuch bhi chhupana bekaar hai!', 1052, 42, INK, '"Baloo 2"', 700);
+  write(`ne saare ${tickets} chhupe ticket dhoondh nikale.`, 1000, 42, INK, '"Baloo 2"', 700);
+  write(['Inse kuch bhi chhupana bekaar hai!', 'Circus wale bhi inse darte hain!', 'Ab hamare paas chhupane ko kuch nahi bacha!'][level - 1], 1052, 42, INK, '"Baloo 2"', 700);
 
   c.drawImage(parrot, 110, 1082, 171, 180);
   write('Mithu Maharaj', 1200, 44, RED_DEEP, undefined, 400, 440, 300);
@@ -89,7 +90,7 @@ async function paint(name, who, level) {
   c.strokeStyle = RED_DEEP;
   c.lineWidth = 9; c.beginPath(); c.arc(0, 0, 92, 0, 7); c.stroke();
   c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 77, 0, 7); c.stroke();
-  write(level > 1 ? '14/14' : '7/7', 12, level > 1 ? 58 : 74, RED_DEEP, undefined, 400, 0, 140);
+  write(`${tickets}/${tickets}`, 12, level > 1 ? 58 : 74, RED_DEEP, undefined, 400, 0, 140);
   write('PAKKA', 48, 32, RED_DEEP, undefined, 400, 0, 120);
   c.restore();
   return canvas;

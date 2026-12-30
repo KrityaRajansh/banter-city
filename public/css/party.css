@@ -51,8 +51,10 @@
 #scores-secret b { font: 400 1.45rem/1.2 var(--sign); letter-spacing: .06em; white-space: nowrap; }
 .small-btn { min-height: 44px; padding: 4px 12px; font-weight: 700; background: #fffaf0; border: 3px solid var(--ink); border-radius: 7px 10px 6px 11px; cursor: pointer; }
 .link { min-height: 44px; padding: 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-#code-box { text-align: center; }
-#code-box .row { justify-content: center; }
+#code-box, #prize-box { text-align: center; }
+#code-box .row, #prize-box .row { justify-content: center; }
+#prize-face { height: 230px; margin: 16px auto 4px; }
+#prize-face .face { height: 100%; animation: ta-da .7s cubic-bezier(.3, 1.6, .5, 1), groove .5s ease-in-out .7s infinite alternate; }
 #family-code { margin: 14px 0; font-size: clamp(2.4rem, 11vw, 3.6rem); white-space: nowrap; }
 
 /* ---------- The lobby is the fairground ---------- */
@@ -248,6 +250,8 @@
 .finale > p:not([class]) { font-weight: 700; }
 .finale .row { justify-content: center; }
 .dancers { display: grid; grid-template-columns: repeat(6, minmax(0, 150px)); justify-content: center; gap: 22px 14px; width: 100%; margin: 18px 0 8px; }
+.dancers.many { gap: 14px 10px; }
+.dancers.many .face { height: clamp(56px, 12.5vh, 120px); }
 .dancers .face { height: clamp(70px, 17vh, 150px); transform-origin: 50% 100%; animation: ta-da .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 90ms) backwards, groove .5s ease-in-out calc(var(--i) * 70ms + .7s) infinite alternate; }
 #cert-image { display: block; width: auto; height: auto; max-width: 100%; max-height: min(52vh, 100dvh - 390px); min-height: 200px; margin: 14px auto 4px; border: 3px solid var(--ink); }
 a.btn { display: inline-grid; place-content: center; text-decoration: none; }
@@ -330,7 +334,7 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
   .mithu { right: 14%; bottom: 2%; width: 34%; }
 }
 
-[data-scene="circus"] :is(.hero, .midway, .goat) { display: none; }
+:is([data-scene="circus"], [data-scene="gate"]) :is(.hero, .midway, .goat) { display: none; }
 .curtains { position: fixed; z-index: 24; inset: 0; overflow: hidden; }
 .curtains i { position: absolute; top: 0; bottom: 0; left: 0; width: 51%; border-right: 6px solid var(--ink); background: repeating-linear-gradient(90deg, #a92b1a 0 34px, #8a2115 34px 68px); }
 .curtains i + i { left: auto; right: 0; border-right: 0; border-left: 6px solid var(--ink); }
@@ -361,6 +365,7 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
   .leave span { display: none; }
   .dancers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; margin: 14px 0 0; }
   .dancers .face { height: clamp(60px, 11.5vh, 110px); }
+  .dancers.many .face { height: clamp(44px, 7.6vh, 80px); }
   #faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 2px; }
   .pick-face { padding: 4px 0 3px; }
   .pick-face > span:last-child { font-size: .85rem; }

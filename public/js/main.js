@@ -3,12 +3,14 @@ import { birds } from './birds.js';
 import { play, note, soundOn, toggleSound } from './sound.js';
 import { load, save } from './store.js';
 import { COUSINS, TITLES } from './cousins.js';
-import { $, wait, pick, calm, busy, say } from './ui.js';
+import { $, wait, pick, calm, busy, notice, say } from './ui.js';
 import { askWho, inParty, changeFace, takenFaces, wearCrown } from './party.js';
-import { CHARACTERS, face } from './characters.js';
+import { CHARACTERS, face, unlock } from './characters.js';
 import { showCertificate } from './certificate.js';
 import { shower } from './win.js';
-import { raiseShow, dropShow, inShow } from './bigtop.js';
+import { raiseShow, dropShow } from './bigtop.js';
+import { GATE_CLUES, raiseGate, dropGate } from './gate.js';
+import { heard } from './gate/basket.js';
 
 /* ---------- Put the drawings on the page ---------- */
 for (const el of document.querySelectorAll('[data-art]')) {
@@ -50,35 +52,39 @@ const makeSet = (store, clues) => {
   const keys = Object.keys(clues);
   return { store, clues, keys, found: load(store, []).filter((key) => keys.includes(key)) };
 };
-const FAIR = makeSet('tickets', CLUES), SHOW = makeSet('golden', SHOW_CLUES);
+const FAIR = makeSet('tickets', CLUES), SHOW = makeSet('golden', SHOW_CLUES), GATE = makeSet('exit', GATE_CLUES);
+const SETS = [FAIR, SHOW, GATE]; // one for each scene
+let scene = 0;
 const complete = (set) => set.found.length === set.keys.length;
-const here = () => (inShow() ? SHOW : FAIR);
+const here = () => SETS[scene];
+// How many sets are finished, one after the other
+const level = () => { const open = SETS.findIndex((set) => !complete(set)); return open < 0 ? SETS.length : open; };
+const upTo = (last, list) => SETS.slice(0, last + 1).reduce((sum, set) => sum + set[list].length, 0);
 
-// The circus tickets carry on counting from the mela's: 7/14, 8/14...
+// Each scene carries on counting from the one before: 7/14, 8/14...
 function showTickets() {
-  const got = FAIR.found.length + SHOW.found.length;
-  const all = FAIR.keys.length + (inShow() ? SHOW.keys.length : 0);
+  const got = upTo(scene, 'found'), all = upTo(scene, 'keys');
   $('count').textContent = `Ticket ${got}/${all}`;
   $('count').setAttribute('aria-label', `Chhupe ticket: ${got} mile, kul ${all}. Hints dekho.`);
-  const open = complete(FAIR);
   $('secret-note').textContent = `${FAIR.keys.length - FAIR.found.length} ticket aur lao`;
   // A crown, once earned, is never taken back.
-  save('crown', Math.max(Number(load('crown', 0)), open ? (complete(SHOW) ? 2 : 1) : 0));
+  save('crown', Math.max(Number(load('crown', 0)), level()));
   wearCrown();
 }
 
 async function award(key, from) {
-  const set = SHOW.keys.includes(key) ? SHOW : FAIR;
+  const set = SETS.find((s) => s.keys.includes(key));
   const { found, keys } = set;
   if (found.includes(key)) return;
   found.push(key);
   save(set.store, found);
+  const fresh = set === GATE && unlock(key);
   const start = from.getBoundingClientRect();
   const end = $('count').getBoundingClientRect();
   if (!calm) {
     const ticket = document.createElement('div');
     ticket.className = 'flying';
-    ticket.innerHTML = art.ticketShape(set === SHOW ? art.TICKET_YELLOW : art.TICKET_RED);
+    ticket.innerHTML = art.ticketShape(set === FAIR ? art.TICKET_RED : art.TICKET_YELLOW);
     document.body.append(ticket);
     const x = start.left + start.width / 2 - 65, y = start.top + start.height / 2 - 20;
     await ticket.animate([
@@ -94,13 +100,38 @@ async function award(key, from) {
   $('count').classList.remove('bump');
   void $('count').offsetWidth;
   $('count').classList.add('bump');
-  if (!complete(set)) master(`Chhupa ticket mil gaya! Ab ${keys.length - found.length} aur.`, inShow() ? 2200 : 5000);
+  if (fresh) setTimeout(() => showPrize(key), calm ? 0 : 1200); // before the finale, if both are due
+  if (!complete(set)) master(`Chhupa ticket mil gaya! Ab ${keys.length - found.length} aur.`, scene ? 2200 : 5000);
   else setTimeout(() => finale(set), calm ? 0 : 1400);
+
 }
 
+// A freed avatar can be worn straight away.
+function showPrize(id) {
+  if (busy()) { setTimeout(() => showPrize(id), 1500); return; }
+  $('prize-title').textContent = CHARACTERS.find((c) => c.id === id).name;
+  $('prize-face').replaceChildren(face(id));
+  $('prize-wear').onclick = async () => {
+    $('prize-box').close();
+    try {
+      await changeFace(id, load('player', ''));
+      save('face', id);
+      master('Wah! Ekdum jam raha hai.', 3000);
+    } catch (err) { notice(err.message); }
+  };
+  $('prize-box').showModal();
+  play('fanfare');
+  shower(40, $('prize-box'));
+}
+
+const CLUE_TEXT = [
+  'Neeche mele mein chhupe hain. Saare dhoondho, phir dekho kya hota hai.',
+  'Circus mein 7 naye ticket chhupe hain. Sab dhoondho, crown mein heere lagenge.',
+  'Sabse mushkil 6 ticket. Har ek se ek taale wala avatar khulta hai.',
+];
 $('count').onclick = () => {
   const { found, keys, clues } = here();
-  $('clue-text').textContent = inShow() ? 'Circus mein 7 naye ticket chhupe hain. Sab dhoondho, crown mein heere lagenge.' : 'Neeche mele mein chhupe hain. Saare dhoondho, phir dekho kya hota hai.';
+  $('clue-text').textContent = CLUE_TEXT[scene];
   $('clues').replaceChildren(...keys.map((key) => {
     const li = document.createElement('li');
     const got = found.includes(key);
@@ -108,38 +139,43 @@ $('count').onclick = () => {
     li.textContent = got ? `Mil gaya: ${clues[key][1]}` : clues[key][0];
     return li;
   }));
-  $('again').hidden = !found.length;
+  $('again').hidden = !upTo(scene, 'found');
   $('clue-box').showModal();
 };
 
 // Every gag can be repeated, but each one pays out only one ticket.
 // Hiding them again lets the next cousin have a turn on the same device.
-// It brings the mela back, but never takes a crown away.
+// It brings the mela back, but never takes a crown or an avatar away.
 $('again').onclick = () => {
-  for (const set of [FAIR, SHOW]) { set.found.length = 0; save(set.store, []); }
+  for (const set of SETS) { set.found.length = 0; save(set.store, []); }
   $('clue-box').close();
-  if (inShow()) changeScene(false);
+  if (scene) changeScene(0);
   else { showTickets(); $('mela').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }
   master('Ticket phir se chhup gaye! Next player kaun?');
 };
 
 /* ---------- Scenes ---------- */
-// The games stay on top. Below them is the mela, or the circus once the mela's
-// tickets are all found. The curtains hide the swap.
-function setScene(circus) {
-  document.body.dataset.scene = circus ? 'circus' : 'mela';
-  if (circus) raiseShow(award, () => { play('tap'); $('parrot-box').showModal(); }); else dropShow();
+// The games stay on top. Below them is the mela, then the circus, then the exit
+// gate, each once the tickets before it are all found. The curtains hide the swap.
+const meetMithu = () => { play('tap'); $('parrot-box').showModal(); };
+function setScene(next) {
+  scene = next;
+  document.body.dataset.scene = ['mela', 'circus', 'gate'][scene];
+  dropShow();
+  dropGate();
+  if (scene === 1) raiseShow(award, meetMithu);
+  if (scene === 2) raiseGate(award, meetMithu, GATE.found);
   showTickets();
 }
-async function changeScene(circus) {
-  const place = $(circus ? 'show' : 'mela');
+async function changeScene(next) {
+  const place = $(['mela', 'show', 'gate'][next]);
   const quiet = calm || document.body.classList.contains('playing'); // a game has started meanwhile
   const cloths = [...$('curtains').children];
   const pull = (from, to) => Promise.all(cloths.map((cloth, i) => cloth.animate(
     [{ transform: `translateX(${i ? from : -from}%)` }, { transform: `translateX(${i ? to : -to}%)` }],
     { duration: 700, easing: 'ease-in-out', fill: 'both' }).finished));
   if (!quiet) { $('curtains').hidden = false; await pull(102, 0); }
-  setScene(circus);
+  setScene(next);
   if (!document.body.classList.contains('playing')) place.scrollIntoView({ behavior: 'instant' });
   if (quiet) return;
   await wait(250);
@@ -159,6 +195,7 @@ NAME.forEach((char, i) => {
   key.setAttribute('aria-label', `${char}, sur ${i + 1}`);
   key.onclick = () => {
     note(i);
+    heard(char);
     key.classList.remove('hit');
     void key.offsetWidth;
     key.classList.add('hit');
@@ -529,17 +566,23 @@ $('secret').onclick = () => {
 function finale(set) {
   if (busy()) { setTimeout(() => finale(set), 2000); return; } // after the game, or once the box is closed
   if (!complete(set)) return; // hidden again meanwhile
-  const all = set === SHOW;
-  $('finale-count').textContent = all ? '14/14 ticket!' : '7/7 ticket!';
-  $('finale-text').textContent = all ? 'Aapke crown mein heere lag gaye. Party mein sab jalenge.' : 'Crown ab hamesha aapka! Aur parde ke peeche ek naya scene hai...';
+  const now = SETS.indexOf(set), all = set === GATE, total = upTo(now, 'keys');
+  $('finale-count').textContent = `${total}/${total} ticket!`;
+  $('finale-text').textContent = [
+    'Crown ab hamesha aapka! Aur parde ke peeche ek naya scene hai...',
+    'Aapke crown mein heere lag gaye! Ghar jaane se pehle exit gate dekh lo. Wahan kuch log band hain...',
+    'Chhe naye avatar, aur crown par mor pankh! Ab hamare paas chhupane ko kuch nahi bacha.',
+  ][now];
   $('to-show').hidden = all;
   $('finale-close').hidden = !all;
   $('to-cert').classList.toggle('quiet', !all);
   const name = load('player', '');
-  const did = all ? 'poora circus loot liya!' : 'poora Bakaitpur hila diya!';
+  const did = ['poora Bakaitpur hila diya!', 'poora circus loot liya!', 'exit gate bhi jeet liya!'][now];
   $('finale-title').textContent = name ? `${name} ne ${did}` : did[0].toUpperCase() + did.slice(1);
-  $('dancers').replaceChildren(...CHARACTERS.map((c, i) => {
-    const el = face(c.id, all ? 2 : Number(c.id === load('face', '')));
+  const dancing = CHARACTERS.filter((c) => all || !c.locked);
+  $('dancers').classList.toggle('many', all);
+  $('dancers').replaceChildren(...dancing.map((c, i) => {
+    const el = face(c.id, now || Number(c.id === load('face', '')) ? now + 1 : 0);
     el.style.setProperty('--i', i);
     return el;
   }));
@@ -550,7 +593,7 @@ function finale(set) {
 $('to-cert').onclick = () => { $('finale-box').close(); showCertificate(); };
 $('to-show').onclick = () => $('finale-box').close();
 // However the box is closed, the new scene follows.
-$('finale-box').addEventListener('close', () => { if (!inShow()) changeScene(true); });
+$('finale-box').addEventListener('close', () => { if (scene < 2 && complete(here())) changeScene(scene + 1); });
 $('mithu-cert').onclick = () => { $('parrot-box').close(); showCertificate(); };
 $('draw').onclick = () => {
   lastFortune = pick(FORTUNES.filter((line) => line !== lastFortune));
@@ -589,7 +632,7 @@ $('sound').onclick = () => { toggleSound(); showSound(); play('tap'); };
 for (const button of document.querySelectorAll('[data-close]')) button.onclick = () => button.closest('dialog').close();
 
 showSound();
-setScene(complete(FAIR));
+setScene(Math.min(level(), 2));
 showPlayer();
 active();
 

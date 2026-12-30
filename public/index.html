@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/party.css">
+  <link rel="stylesheet" href="/css/gate.css">
 </head>
 <body>
   <!-- Makes every drawn line slightly uneven -->
@@ -107,6 +108,8 @@
     <!-- The second scene. It takes the place of the mela above once its seven
          tickets are found. Built by bigtop.js. -->
     <section class="show" id="show" aria-label="Circus" hidden></section>
+    <!-- The last scene, after the circus. Built by gate.js. -->
+    <section class="gate" id="gate" aria-label="Exit gate" hidden></section>
   </main>
 
   <footer lang="en">
@@ -229,6 +232,13 @@
     <div class="dancers" id="dancers"></div>
     <p id="finale-text"></p>
     <div class="row"><button class="btn" id="to-show" type="button">Parda uthao!</button><button class="btn quiet" id="to-cert" type="button">Mera certificate do</button><button class="btn quiet" id="finale-close" type="button" data-close>Theek hai</button></div>
+  </dialog>
+
+  <dialog id="prize-box" aria-labelledby="prize-title">
+    <p class="part">Naya avatar khul gaya!</p>
+    <div id="prize-face"></div>
+    <h2 id="prize-title"></h2>
+    <div class="row"><button class="btn" id="prize-wear" type="button">Ye wala lagao</button><button class="btn quiet" type="button" data-close>Theek hai</button></div>
   </dialog>
 
   <dialog id="cert-box" aria-labelledby="cert-title">

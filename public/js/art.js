@@ -353,10 +353,11 @@ export const signpost = () => svg('1100 190 230 210',
 export const exitSign = () => svg('0 0 168 84', p('M56,-30 L58,16 M136,-30 L134,14', 'none', 4),
   p('M40,14 L160,10 L162,72 L42,76 L6,45Z', HALDI, 5), words(48, 54, 32, 'Bahar'));
 
-// The second crown has jewels and two marigolds
+// The second crown has jewels and two marigolds, the third a peacock feather too
 export const crown = (level = 1) => svg('0 0 120 78', p('M12,66 L6,20 L34,42 L60,6 L86,42 L114,20 L108,66Z', HALDI, 5),
   p('M12,66 L108,66 L107,76 L13,76Z', RED, 4), p(oval(60, 8, 6), RED, 3), p(oval(7, 20, 5), MOR, 3), p(oval(113, 20, 5), MOR, 3),
-  level > 1 ? flower(14, 68, 9, RED, PAPER) + flower(106, 68, 9, RED, PAPER) + p('M60,34 L71,48 L60,62 L49,48Z', PINK, 4) + p(oval(33, 55, 5), MOR, 3) + p(oval(87, 55, 5), MOR, 3) : '');
+  level > 1 ? flower(14, 68, 9, RED, PAPER) + flower(106, 68, 9, RED, PAPER) + p('M60,34 L71,48 L60,62 L49,48Z', PINK, 4) + p(oval(33, 55, 5), MOR, 3) + p(oval(87, 55, 5), MOR, 3) : '',
+  level > 2 ? p('M60,6 Q22,-26 60,-60 Q98,-26 60,6Z', GREEN, 4) + p(oval(60, -28, 14, 16), HALDI, 3) + p(oval(60, -25, 7.5, 9), '#2a6f9e', 2) : '');
 
 export const balloon = (i) => svg('0 0 80 150', p('M40,92 Q30,112 42,126 Q50,138 40,150', 'none', 3), p('M40,4 Q76,6 74,44 Q70,76 40,88 Q10,76 6,44 Q4,6 40,4Z', [RED, HALDI, MOR, PINK][i % 4]), p('M40,88 L32,98 L48,98Z', [RED, HALDI, MOR, PINK][i % 4], 4), `<path d="M22,30 Q26,18 36,16" fill="none" stroke="${PAPER}" stroke-width="5" stroke-linecap="round"/>`);
 

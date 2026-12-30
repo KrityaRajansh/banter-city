@@ -227,8 +227,8 @@ function act(code, token, msg) {
       if (target) remove(room, target);
       break;
     }
-    case 'crown': // 1 for finding every hidden ticket, 2 for the circus tickets too
-      player.crown = [0, 1, 2].includes(msg.level) ? msg.level : 0;
+    case 'crown': // 1 for the mela's hidden tickets, 2 for the circus too, 3 for the exit gate too
+      player.crown = [0, 1, 2, 3].includes(msg.level) ? msg.level : 0;
       break;
     case 'face': {
       if (room.playing) throw new Oops('Game ke beech mein avatar nahi badal sakte.');
