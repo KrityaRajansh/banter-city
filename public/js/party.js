@@ -11,7 +11,7 @@ import { CHARACTERS, face } from './characters.js';
 import { song } from './gaana.js';
 import { jhootha } from './jhootha.js';
 import { counter, hostButton, names, progress, recheck, sure } from './pieces.js';
-import { drawDummies } from './dummies.js';
+import { drawDummies, isDummy } from './dummies.js';
 import qrcode from './qrcode.mjs';
 
 const SCREENS = { gaana: song, jhootha }; // one entry per finished game
@@ -232,7 +232,7 @@ function drawLobby() {
   $('doors').hidden = $('grass-note').hidden = !!state;
   drawDummies(state, () => call('dummies', { code: seat.code, token: seat.token }).catch((err) => notice(err.message)));
   const host = !!state && state.me === state.host;
-  $('crew').hidden = !state;
+  $('crew').hidden = $('leave-party').hidden = !state;
   // Only the host invites people. If the host changes, so does who sees this.
   $('invite').hidden = $('inside-code').hidden = !host;
   if (!host) $('invite-box').close();
@@ -309,7 +309,19 @@ $('mate-change').onclick = () => {
   $('mate-box').close();
   askWho({ title: 'Kaun banna hai?', button: 'Badlo', taken: takenFaces(), go: (name, who) => send('face', { face: who, name }) });
 };
-$('mate-leave').onclick = () => { $('mate-box').close(); act('leave'); };
+// If the host leaves, the server makes the next person who is here the host.
+function leaveParty() {
+  const others = state.players.filter((p) => p.id !== state.me && !isDummy(p));
+  const next = others.find((p) => p.online) ?? others[0];
+  sure({
+    title: 'Party chhod dein?',
+    text: !next ? 'Party mein aur koi nahi hai, toh ye party khatam ho jayegi.'
+      : state.me === state.host ? `Aapke baad ${next.name} host ban jayenge. Party chalti rahegi.` : 'Sirf aap bahar jayenge. Party chalti rahegi.',
+    no: 'Nahi, rukte hain', yes: 'Haan, chhodo',
+  }, () => act('leave'));
+}
+$('mate-leave').onclick = () => { $('mate-box').close(); leaveParty(); };
+$('leave-party').onclick = leaveParty;
 $('mate-remove').onclick = () => { $('mate-box').close(); act('remove', { id: mateId }); };
 
 /* ---------- Inviting people ---------- */

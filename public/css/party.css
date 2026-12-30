@@ -46,6 +46,9 @@
 .invite { position: absolute; z-index: 4; left: 2.4%; top: 18px; display: flex; align-items: center; gap: 14px; padding: 9px 10px 9px 18px; background: var(--paper); border: 4px solid var(--ink); border-radius: 7px 13px 8px 12px; rotate: -2deg; }
 .invite b { font: 400 2.1rem/1 var(--sign); letter-spacing: .06em; }
 .invite:hover { background: var(--pale); }
+.leave { position: absolute; z-index: 4; left: 2.4%; top: 16px; }
+.leave::first-letter { text-transform: uppercase; }
+.invite:not([hidden]) + .leave { top: 112px; }
 .qr { background: #fff; aspect-ratio: 1; }
 #invite-box, #mate-box { text-align: center; }
 #invite-box .qr { width: min(240px, 60vw); margin: 12px auto; border: 4px solid var(--ink); }
@@ -281,8 +284,11 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
 @media (max-width: 1099px) {
   .invite { position: relative; order: 9; left: auto; top: auto; rotate: none; margin-top: 6px; padding: 5px 6px 5px 16px; }
   .invite b { font-size: 1.7rem; }
+  .leave, .invite:not([hidden]) + .leave { left: 10px; top: 10px; }
 }
 @media (max-width: 720px) {
+  .leave { padding-inline: 10px; }
+  .leave span { display: none; }
   .dancers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; margin: 14px 0 0; }
   .dancers .face { height: clamp(60px, 11.5vh, 110px); }
   #faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 2px; }
