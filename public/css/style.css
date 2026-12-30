@@ -341,14 +341,16 @@ footer > * { max-width: 1120px; margin-inline: auto; }
 /* ---------- Boxes ---------- */
 dialog {
   margin: auto;
-  width: min(480px, calc(100vw - 28px));
-  max-height: calc(100dvh - 28px);
-  padding: 30px 30px 28px;
+  width: min(470px, calc(100vw - 38px));
+  max-height: calc(100dvh - 38px);
+  padding: 10px 10px 8px;
   color: var(--ink);
   background: var(--paper);
-  border: 5px solid var(--ink);
+  /* The paper edge is a real border, so a long box scrolls inside the dots */
+  border: 20px solid var(--paper);
+  box-shadow: 0 0 0 5px var(--ink);
   outline: 9px dotted var(--red);
-  outline-offset: -20px;
+  outline-offset: -15px;
   border-radius: 8px 14px 9px 16px;
 }
 dialog[open] { animation: drop .4s cubic-bezier(.3, 1.4, .5, 1); }
@@ -357,6 +359,7 @@ dialog::backdrop { background: rgb(42 23 19 / .72); }
 dialog h2 { font-size: 1.9rem; color: var(--red-deep); margin: 8px 0 10px; }
 dialog > *, dialog form { position: relative; }
 dialog > * { margin-inline: 10px; }
+dialog > input { width: calc(100% - 20px); }
 label { display: block; font-weight: 600; margin-bottom: 8px; }
 input { width: 100%; padding: 10px 14px; font-size: 1.2rem; background: #fffaf0; border: 3px solid var(--ink); border-radius: 6px 10px 7px 9px; }
 input::placeholder { color: #7c6250; }

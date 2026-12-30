@@ -1,7 +1,7 @@
 /* ---------- Choosing a character ---------- */
 .face { display: block; }
 .face svg { height: 100%; width: 100%; }
-#who-box { width: min(640px, calc(100vw - 28px)); }
+#who-box { width: min(630px, calc(100vw - 38px)); }
 #faces-title { font-weight: 600; margin-top: 18px; }
 #faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .pick-face { position: relative; display: block; margin: 0; padding: 6px 2px 4px; text-align: center; border: 3px solid transparent; border-radius: 9px 13px 8px 14px; cursor: pointer; }
@@ -241,7 +241,7 @@
 .busted { animation: ta-da .7s cubic-bezier(.3, 1.6, .5, 1), shake .3s linear .7s 5; }
 
 /* The prize for finding every ticket */
-.finale { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; text-align: center; color: var(--ink); background: repeating-conic-gradient(from 4deg at 50% 58%, var(--paper) 0 9deg, var(--pale) 9deg 18deg); }
+.finale { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 30px 30px 28px; border: 0; box-shadow: none; outline-offset: -20px; border-radius: 0; text-align: center; color: var(--ink); background: repeating-conic-gradient(from 4deg at 50% 58%, var(--paper) 0 9deg, var(--pale) 9deg 18deg); }
 #cert-title:focus { outline: 0; }
 #cert-box .row { margin-top: 10px; }
 .finale[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
