@@ -2,7 +2,7 @@
 // circus is packing up, and its photos hang on a rope to look at and share.
 import { art, goat, parrot } from './art.js';
 import { h, load } from './store.js';
-import { $, calm, wait } from './ui.js';
+import { $, calm, say } from './ui.js';
 import { play } from './sound.js';
 import { face } from './characters.js';
 import { drawn, picture } from './certificate.js';
@@ -37,12 +37,13 @@ function develop(photo) {
 }
 
 // The camera takes the group photo again, and nobody stands where they were
-const shutter = h('button', { type: 'button', className: 'plain shutter', ariaLabel: 'Bandar photographer: nayi group photo lo' }, face('bandar'), h('span', { innerHTML: camera() }));
-shutter.onclick = async () => {
+const shutter = h('button', { type: 'button', className: 'plain shutter', ariaLabel: 'Bandar photographer: nayi group photo lo' }, face('bandar'), h('span', { innerHTML: camera() }), h('span', { className: 'hoarding' }, h('b', {}, 'Ek photo aur!')));
+const ORDERS = ['Smile! ...Phir se koi hil gaya.', 'Sab camera mein dekho. Meri taraf nahi!', 'Lambe log peeche! Peeche matlab PEECHE!', '3, 2, 1... arre, cover hatana bhool gaya.', 'Perfect! Bas teen logon ki aankhen band hain.'];
+let order = 0;
+shutter.onclick = () => {
   play('pop');
-  snaps.get('group').el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-  await wait(calm ? 0 : 650);
   develop(GROUP);
+  say(shutter, ORDERS[order++ % ORDERS.length], 2600);
   if (calm) return;
   const flash = h('i', { className: 'flash' });
   place.append(flash);

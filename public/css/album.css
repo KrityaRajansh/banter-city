@@ -1,15 +1,14 @@
 /* The morning after: photos on a rope, in place of the exit gate */
-.album { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; overflow: hidden; touch-action: manipulation;
+.album { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; height: 100svh; overflow: hidden; touch-action: manipulation;
   background: radial-gradient(circle, rgb(214 58 38 / .14) 1.3px, transparent 1.7px) 0 0 / 9px 9px, linear-gradient(#bfe0dc, #fdf0d3 45%, #f7c9a0 80%); }
 .morning { position: absolute; z-index: -1; left: 50%; bottom: 60px; width: max(1100px, 100%); translate: -50% 0; }
-.wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 44px 22px; align-items: start; width: min(94vw, 1560px); margin: 0 auto; padding-top: 74px; }
-.snap { position: relative; display: block; width: 100%; grid-column: span 2; padding-top: 14px; }
-.snap-group, .snap-dinner { grid-column: span 3; }
+.wall { display: grid; --w: min(22.6vw, 42svh); grid-template-columns: repeat(4, var(--w)); gap: 1.8svh 1.3vw; justify-content: center; align-items: start; padding-top: 58px; }
+.snap { position: relative; display: block; width: 100%; padding-top: 12px; }
 /* The rope, and the peg on it */
 .snap::before { content: ''; position: absolute; top: 10px; left: -60vw; right: -60vw; height: 4px; background: var(--ink); }
-.snap::after { content: ''; position: absolute; left: calc(50% - 9px); top: -6px; width: 18px; height: 40px; background: var(--haldi); border: 3px solid var(--ink); border-radius: 4px; }
+.snap::after { content: ''; position: absolute; left: calc(50% - 7px); top: -4px; width: 14px; height: 30px; background: var(--haldi); border: 3px solid var(--ink); border-radius: 4px; }
 .snap:nth-child(3n)::after { background: var(--red); }
-.snap .paper { position: relative; display: block; padding: clamp(8px, 1vw, 14px); background: #fffaf0; border: 3px solid var(--ink); border-radius: 4px 6px 3px 5px; transform-origin: 50% 0; animation: hang 3.6s ease-in-out infinite alternate; }
+.snap .paper { position: relative; display: block; padding: clamp(5px, .7vw, 10px); background: #fffaf0; border: 3px solid var(--ink); border-radius: 4px 6px 3px 5px; transform-origin: 50% 0; animation: hang 3.6s ease-in-out infinite alternate; }
 .snap:nth-child(even) .paper { animation-duration: 4.7s; animation-direction: alternate-reverse; }
 .snap:nth-child(3n) .paper { animation-delay: -1.7s; }
 @keyframes hang { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
@@ -22,25 +21,32 @@
   radial-gradient(circle at calc(100% - 6cqw) calc(100% - 7cqw), transparent 7cqw, #000 calc(7cqw + 1px)),
   radial-gradient(circle at calc(100% - 15cqw) calc(100% - 2cqw), transparent 5.5cqw, #000 calc(5.5cqw + 1px)),
   radial-gradient(circle at calc(100% - 5cqw) 100%, transparent 7cqw, #000 calc(7cqw + 1px)); mask-composite: intersect; }
-.packing { position: relative; display: flex; justify-content: space-evenly; align-items: flex-end; gap: 12px; margin-top: 40px; padding: 0 12px 14px; }
+.packing { position: relative; display: flex; justify-content: space-evenly; align-items: flex-end; gap: 12px; padding: 0 12px 10px; }
 .packing::before { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: 74px; background: var(--grass); border-top: 5px solid var(--ink); }
-.heap { width: clamp(150px, 42svh, 330px); }
-.shutter { position: relative; display: flex; align-items: flex-end; }
-.shutter .face { height: clamp(96px, 18svh, 150px); width: clamp(84px, 16svh, 130px); }
-.shutter > span:nth-child(2) { width: clamp(96px, 19svh, 160px); margin-left: -14px; }
+.heap { width: 32svh; }
+.shutter { position: relative; display: flex; align-items: flex-end; padding-bottom: 14px; }
+.shutter .face { height: 15svh; width: 13svh; }
+.shutter > span:nth-child(2) { width: 15.5svh; margin-left: -12px; }
+.shutter .hoarding { position: absolute; left: 50%; bottom: -4px; margin: 0; translate: -50% 0; white-space: nowrap; padding: 1px 12px; }
 .shutter:hover .face { animation: jelly .6s; }
-.eater { position: relative; width: clamp(130px, 24svh, 200px); }
+.eater { position: relative; width: 19svh; }
 .eater .scrap { position: absolute; left: 86%; top: 24%; width: 26%; rotate: 14deg; }
-.album .mithu { width: clamp(120px, 18svh, 170px); }
+.album .mithu { width: 15svh; }
+.album .mithu > span:first-child { width: 58%; }
 .album .hoarding { width: max-content; margin-inline: auto; padding-inline: 14px; }
 .flash { position: absolute; z-index: 5; inset: 0; background: #fff; pointer-events: none; }
 #photo-box { width: min(1000px, calc(100vw - 20px), 112svh); text-align: center; }
 #photo-box .row { justify-content: center; margin-top: 14px; }
 
 @media (max-aspect-ratio: 1/1) {
-  .wall { gap: 34px 12px; width: calc(100vw - 20px); }
-  .snap.snap { grid-column: 1 / -1; }
-  .packing { flex-wrap: wrap; margin-top: 34px; }
+  .wall { --w: min(46.5vw, 27.2svh - 54px); grid-template-columns: repeat(2, var(--w)); gap: 1.5svh 3vw; }
+  .packing { gap: 4px; }
+  .shutter .face { height: 11svh; width: 9.5svh; }
+  .shutter > span:nth-child(2) { width: 11svh; }
+  .eater { width: 12.5svh; }
+  .album .mithu { width: 13svh; }
+  .album .hoarding { padding-inline: 8px; border-width: 3px; }
+  .album .hoarding b { font-size: 1rem; }
   .heap { display: none; }
   #photo-box { width: 100vw; max-width: 100vw; padding: 8px 8px 12px; outline: 0; }
   #photo-box .row { gap: 8px; }
