@@ -209,6 +209,33 @@ for (const game of GAMES) {
   tents.set(game.id, { tent, stall, enter });
   row.append(tent);
 }
+// The monkeys are always building the next one, at the far right.
+const EXCUSES = [
+  'Naya game ban raha hai. Banana break ke baad.', 'Bas do din aur! Pichhle saal bhi yahi bola tha.', 'Andar kya hai? Secret hai. Humein bhi nahi pata.',
+  'Hammer mera hai, ungli bhi meri thi. Aah!', 'Engineer sahab chai pe hain.', 'Plan ulta pakda tha. Phir se shuru.',
+];
+let excuse = 0;
+const works = h('button', { type: 'button', className: 'stall works plain' },
+  h('span', { innerHTML: art.site() }),
+  h('span', { className: 'hoarding' }, h('b', {}, 'Naye games'), h('small', {}, 'Bandar kaam par lage hain')));
+works.onclick = () => {
+  play('thud');
+  say(works, EXCUSES[excuse++ % EXCUSES.length], 2800);
+  works.classList.remove('hurry');
+  void works.offsetWidth;
+  works.classList.add('hurry');
+};
+// On a wide screen they work in the distance, so the games keep the stage. When
+// that doesn't fit, on phones or with more than three games, they end the row.
+const plot = h('div', { className: 'tent plot' }, works);
+const distant = matchMedia('(min-width: 1200px)');
+function settle() {
+  const far = distant.matches && GAMES.length <= 3;
+  plot.classList.toggle('far', far);
+  if (far) row.after(plot); else row.append(plot);
+}
+distant.addEventListener('change', settle);
+settle();
 const hostName = () => state.players.find((p) => p.id === state.host).name;
 
 // Arrows appear only when there are more tents than fit.

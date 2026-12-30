@@ -85,7 +85,28 @@ const worker = (x, y, arms, happy = true, flip = 1) => `<g transform="translate(
   p(oval(-24, -66, 9), FACE, 4) + p(oval(24, -66, 9), FACE, 4) + p(oval(0, -66, 24, 23), FUR, 4) + p('M-15,-66 Q-14,-78 0,-72 Q14,-78 15,-66 Q18,-49 0,-48 Q-18,-49 -15,-66Z', FACE, 3) +
   (happy ? `<circle cx="-7" cy="-66" r="3" fill="${INK}"/><circle cx="7" cy="-66" r="3" fill="${INK}"/>` : p('M-11,-65 Q-7,-61 -3,-65 M3,-65 Q7,-61 11,-65', 'none', 3)) + p('M-8,-57 Q0,-50 8,-57', 'none', 3) +
   p('M-24,-76 Q-23,-100 0,-100 Q23,-100 24,-76 L34,-74 L-28,-74Z', HALDI, 4) + '</g>';
-// A monkey at work, or asleep
+// Monkeys. One is a havaldar now; the rest are building the next tent: one
+// hammers, one is on a tea break, and a bucket swings on the rope.
+
+const plank = (x1, y1, x2, y2, w = 11) => {
+  const len = Math.hypot(x2 - x1, y2 - y1), dx = (-(y2 - y1) / len) * w / 2, dy = ((x2 - x1) / len) * w / 2;
+  return p(`M${x1 + dx},${y1 + dy} L${x2 + dx},${y2 + dy} L${x2 - dx},${y2 - dy} L${x1 - dx},${y1 - dy}Z`, WOOD, 4);
+};
+// The next tent, half built: one hammers, one swings on the rope, one is on a tea break
+export const site = () => svg('0 0 420 330',
+  p('M210,46 L42,122 L98,122Z', RED), p('M210,46 L98,122 L154,122Z', PAPER), p('M42,122 L98,122 Q94,146 70,146 Q46,146 42,122Z', PAPER, 4), p('M98,122 L154,122 Q150,142 128,140 Q108,146 98,122Z', RED, 4),
+  plank(56, 122, 56, 320), plank(364, 122, 364, 320), plank(210, 44, 210, 320), plank(212, 48, 376, 122), plank(64, 312, 202, 150, 8),
+  plank(204, 122, 384, 122), plank(204, 226, 384, 226), plank(290, 230, 290, 320, 8),
+  p('M208,58 L208,8', 'none', 5), g('flag', p('M208,8 L250,20 L208,32Z', HALDI, 4)),
+  p('M318,216 L318,196 M306,216 L330,216', 'none', 3),
+  worker(312, 118, p('M14,-42 Q30,-34 32,-14', 'none', 7) + g('hammer', p('M-14,-42 L-40,-50', 'none', 7) + p('M-40,-34 L-40,-74', WOOD, 6) + p('M-56,-84 L-26,-84 L-26,-68 L-56,-68Z', '#8fa9b4', 4))),
+  p('M274,114 L274,104', 'none', 4),
+  worker(326, 222, p('M-14,-42 Q-32,-34 -22,-24 M14,-42 Q32,-36 24,-26', 'none', 7) + p('M-32,-42 L-14,-42 L-17,-20 L-29,-20Z', '#c9733a', 3.5), false),
+  g('steam', p('M299,172 Q293,164 299,156 M307,170 Q301,162 307,154', 'none', 2.5)),
+  g('hoist', p('M134,110 L134,214', 'none', 4), p('M118,238 L150,238 L146,268 L122,268Z', RED, 4), p('M118,238 Q134,204 150,238', 'none', 3),
+    worker(134, 214, p('M-12,-42 Q-26,-76 -2,-106 M12,-42 Q28,-70 4,-96', 'none', 7))),
+  p('M236,262 L346,254 L350,298 L238,304Z', HALDI), `<g transform="rotate(-4 292 282)">${words(267, 278, 18, 'KAAM')}${words(248, 296, 18, 'CHALU HAI')}</g>`,
+);
 
 export const stall = {
   // A grand old arched radio. The speaker is a little stage with a microphone.
