@@ -364,6 +364,7 @@ export const ticketShape = (fill) => svg('0 0 340 110',
   p('M10,10 L330,8 L332,38 Q314,40 314,55 Q314,70 332,72 L330,102 L10,100 L8,72 Q26,70 26,55 Q26,40 8,38Z', fill),
   `<path d="M62,14 L62,98 M278,14 L278,98" stroke="${INK}" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>`);
 
+export const padlock = () => svg('0 0 60 70', p('M16,32 L16,20 Q16,6 30,6 Q44,6 44,20 L44,32', 'none', 7), p('M8,30 L52,30 L52,64 L8,64Z', HALDI, 5), p(oval(30, 44, 5), INK, 2), p('M30,46 L30,55', 'none', 5));
 export const flowerArt = () => svg('0 0 60 60', flower(30, 30, 15, Math.random() < 0.5 ? HALDI : RED));
 export const TICKET_RED = RED, TICKET_YELLOW = HALDI;
 

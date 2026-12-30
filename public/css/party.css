@@ -15,7 +15,13 @@
 .pick-face:has(:disabled) input { cursor: not-allowed; }
 .pick-face:has(:disabled) .face { opacity: .25; }
 .pick-face:has(:disabled) > span:last-child { text-decoration: line-through; }
-#who-error:empty { display: none; }
+/* Locked ones stay in colour: they are the shop window */
+.pick-face.locked .face { opacity: .75; }
+.pick-face.locked > span:last-child { text-decoration: none; }
+.lock { position: absolute; right: 8%; top: 38px; width: 30px; }
+.pick-face.rattle .lock { animation: shake .3s 2; }
+#faces-hint { margin-top: 10px; }
+#who-error:empty, #faces-hint:empty { display: none; }
 .part { font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
 .chip { position: relative; display: inline-block; margin: 0; padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
@@ -359,6 +365,7 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
   .pick-face { padding: 4px 0 3px; }
   .pick-face > span:last-child { font-size: .85rem; }
   .pick-face .face { height: 60px; }
+  .lock { top: 30px; width: 24px; }
   .in-party .games { padding-top: 92px; padding-bottom: 14px; }
   .in-party .board { width: 66vw; }
   .mate { width: 74px; }

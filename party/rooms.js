@@ -3,7 +3,7 @@
 // kept, in the database.
 const crypto = require('crypto');
 const database = require('./database.js');
-const FACES = require('./faces.js');
+const { ALL: FACES } = require('./faces.js');
 
 // Each game exports: min, start(room), act(game, player, msg, isHost, room), view(game, player, room),
 // and left(game, player, room) for when someone leaves in the middle.
@@ -11,7 +11,7 @@ const FACES = require('./faces.js');
 // When a game ends it calls room.finish(rows), which counts the points and saves them.
 const GAMES = { gaana: require('./games/gaana.js'), jhootha: require('./games/jhootha.js'), chor: require('./games/chor.js') };
 
-const MAX_PLAYERS = FACES.length;
+const MAX_PLAYERS = 12;
 const MAX_ROOMS = 500;
 const HOST_GRACE = 20_000;        // how long a host can be offline before someone takes over
 const EMPTY_LIFE = 30 * 60_000;   // how long an empty party is kept

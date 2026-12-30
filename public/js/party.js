@@ -7,7 +7,7 @@ import { $, calm, say, notice } from './ui.js';
 import { h, load, save, drop } from './store.js';
 import { play } from './sound.js';
 import { GAMES } from './games.js';
-import { CHARACTERS, face } from './characters.js';
+import { CHARACTERS, face, isLocked } from './characters.js';
 import { song } from './gaana.js';
 import { jhootha } from './jhootha.js';
 import { chor } from './chorsketch.js';
@@ -100,13 +100,25 @@ export function askWho({ title, button, taken = [], family = null, people = [], 
   $('who-box').showModal();
   $('who-box').scrollTop = 0;
 }
+// The special ones are always on show, so everyone knows what there is to win.
+const LOCK_HINT = 'Taale wale avatar jeetne padte hain. Neeche scenery mein saare chhupe ticket dhoondho.';
 function drawFaces(taken) {
-  const free = CHARACTERS.filter((c) => !taken.includes(c.id));
+  const free = CHARACTERS.filter((c) => !taken.includes(c.id) && !isLocked(c.id));
   const chosen = document.querySelector('#faces input:checked')?.value;
   const mine = [chosen, load('face', '')].find((id) => free.some((c) => c.id === id)) ?? free[Math.floor(Math.random() * free.length)]?.id;
+  $('faces-hint').textContent = CHARACTERS.some((c) => isLocked(c.id)) ? LOCK_HINT : '';
   $('faces').replaceChildren(...CHARACTERS.map((c) => {
-    const box = h('input', { type: 'radio', name: 'face', value: c.id, required: true, disabled: taken.includes(c.id), checked: c.id === mine });
-    return h('label', { className: 'pick-face' }, box, face(c.id), h('span', {}, c.name));
+    const locked = isLocked(c.id);
+    const box = h('input', { type: 'radio', name: 'face', value: c.id, required: true, disabled: locked || taken.includes(c.id), checked: c.id === mine });
+    const label = h('label', { className: `pick-face${locked ? ' locked' : ''}` }, box, face(c.id), locked && h('span', { className: 'lock', innerHTML: art.padlock() }), h('span', {}, c.name, locked && h('span', { className: 'unseen' }, ' (taala laga hai)')));
+    if (locked) label.onclick = () => {
+      play('tap');
+      label.classList.remove('rattle');
+      void label.offsetWidth;
+      label.classList.add('rattle');
+      $('faces-hint').textContent = `${c.name} ka taala abhi band hai. Chaabi neeche exit gate par chhupi hai.`;
+    };
+    return label;
   }));
 }
 $('who-form').onsubmit = async (e) => {

@@ -5,7 +5,7 @@
 // that mentions "dummies" or "dummy" (search the project for "dumm").
 const rooms = require('./rooms.js');
 const songs = require('./songs.js');
-const FACES = require('./faces.js');
+const { FREE: FACES } = require('./faces.js');
 const WORDS = require('./words.js');
 const { KEYS, describe, shuffle } = require('./chor.js');
 
