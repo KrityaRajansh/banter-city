@@ -257,10 +257,29 @@ h2 { font: 400 clamp(2rem, 5vw, 3rem)/1.1 var(--sign); }
 .ground svg { height: 460px; }
 
 /* ---------- Kersthya: plain, quiet and serious on purpose ---------- */
-footer { background: #1d1210; color: #f3e9d6; font: 400 1.0625rem/1.6 var(--book); padding: 56px 28px 28px; }
-footer > * { max-width: 1120px; margin-inline: auto; }
-.wordmark { font-size: 2.4rem; line-height: 1; letter-spacing: -.01em; margin-bottom: 14px; }
-.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #5a463d; color: #cdbba4; font-size: 1rem; }
+footer {
+  --gold: #e0b256;
+  position: relative;
+  padding: 92px 28px 30px;
+  color: #f3e9d6;
+  font: 400 1.0625rem/1.6 var(--book);
+  text-align: center;
+  background: radial-gradient(ellipse 62% 78% at 50% 34%, #4d1812, transparent), #210d0b;
+}
+/* The tent's scalloped edge again, this time in gold thread */
+footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46px;
+  border-top: 5px solid var(--gold);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40' fill='none' stroke='%23e0b256'%3E%3Cpath d='M0 0Q0 26 28 26T56 0' stroke-width='2'/%3E%3Cpath d='M7 0Q8 19 28 19T49 0'/%3E%3Cpath d='M28 26v5'/%3E%3Ccircle cx='28' cy='34' r='2.6' fill='%23e0b256'/%3E%3C/svg%3E") 50% 0 repeat-x;
+}
+.crest { width: min(330px, 78vw); margin: 0 auto 10px; color: var(--gold); }
+.wordmark { padding-left: .2em; color: var(--gold); font-size: clamp(2.5rem, 9.4vw, 6rem); line-height: 1.1; letter-spacing: .2em; text-transform: uppercase; }
+.motto { max-width: 34em; margin: 12px auto 0; font-size: 1.2rem; text-wrap: balance; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; max-width: 1120px; margin: 52px auto 0; padding-top: 20px; border-top: 1px solid #7a5a2c; color: #d3bf9f; font-size: 1rem; }
+@media (max-width: 720px) { .legal { justify-content: center; } }
 
 /* ---------- Goat, ringmaster, speech ---------- */
 .goat { position: absolute; z-index: 20; left: 0; top: 0; width: clamp(120px, 14vw, 180px); }

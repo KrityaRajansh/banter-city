@@ -117,7 +117,7 @@ export const stall = {
     range(9, (i) => { const a = Math.PI * (0.1 + i * 0.1); return p(`M${160 - Math.cos(a) * 34},${190 - Math.sin(a) * 34} L${160 - Math.cos(a) * 76},${194 - Math.sin(a) * (92 + 28 * Math.sin(a))}`, 'none', 3); }),
     g('mic', p('M160,160 L160,204', 'none', 7), p('M138,204 L182,204', 'none', 7), p('M138,140 Q138,166 160,166 Q182,166 182,140', 'none', 5),
       p('M143,112 Q143,92 160,92 Q177,92 177,112 L177,138 Q177,156 160,156 Q143,156 143,138Z', '#dfe6e4'), p('M144,112 L176,112 M144,124 L176,124 M144,136 L176,136', 'none', 3.5)),
-    g('drape left', p('M80,206 L80,150 Q84,68 160,63 Q146,112 112,132 Q122,170 106,206Z', RED), p('M94,204 Q102,170 96,134 M104,122 Q126,100 138,72', 'none', 3), p('M84,140 Q100,146 114,132', 'none', 7), p('M84,140 Q100,146 114,132', 'none', 0)),
+    g('drape left', p('M80,206 L80,150 Q84,68 160,63 Q146,112 112,132 Q122,170 106,206Z', RED), p('M94,204 Q102,170 96,134 M104,122 Q126,100 138,72', 'none', 3), p('M84,140 Q100,146 114,132', 'none', 7)),
     g('drape right', p('M240,206 L240,150 Q236,68 160,63 Q174,112 208,132 Q198,170 214,206Z', RED), p('M226,204 Q218,170 224,134 M216,122 Q194,100 182,72', 'none', 3), p('M236,140 Q220,146 206,132', 'none', 7)),
     // Dial, knobs and keys
     p('M104,224 L216,224 Q224,224 224,232 L224,252 Q224,260 216,260 L104,260 Q96,260 96,252 L96,232 Q96,224 104,224Z', PAPER, 4.5),
@@ -312,6 +312,20 @@ export const dial = () => svg('0 0 760 96',
   p('M10,10 L750,6 L752,86 L8,90Z', PAPER), range(35, (i) => p(`M${40 + i * 20},${i % 5 ? 34 : 24} L${40 + i * 20},50`, 'none', 3)),
   p('M40,66 L720,66', 'none', 3), `<g class="needle"><path d="M60,14 L60,82" stroke="${RED}" stroke-width="8" stroke-linecap="round"/></g>`);
 
+// Kersthya's crest. Fine gold lines, without the rough printing of the circus.
+export const crest = () => {
+  const leaf = (x, y, turn, size) => `<path d="M0,0 Q8,-9 20,0 Q8,9 0,0Z" transform="translate(${x} ${y}) rotate(${turn}) scale(${size})"/>`;
+  const sprig = Array.from({ length: 6 }, (_, i) => {
+    const t = i / 5, x = 62 + t * 92, y = 84 + Math.sin(t * Math.PI) * 14 - t * 16;
+    return leaf(x, y, -62 + t * 30, 0.95 - t * 0.35) + leaf(x, y, 58 - t * 40, 0.95 - t * 0.35);
+  }).join('');
+  const side = `<path d="M52,86 Q104,112 166,62" fill="none"/>${sprig}<circle cx="171" cy="58" r="3"/>`;
+  const petals = Array.from({ length: 16 }, (_, i) => { const a = (i * Math.PI) / 8; return `<circle cx="${Math.cos(a) * 43}" cy="${76 + Math.sin(a) * 43}" r="8.4"/>`; }).join('');
+  return `<svg viewBox="-182 -22 364 150" aria-hidden="true" focusable="false"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    ${side}<g transform="scale(-1 1)">${side}</g>${petals}<circle cy="76" r="43" fill="#2b100d"/><circle cy="76" r="37" fill="none" stroke-width="1.2"/>
+    <path d="M-25,14 L-31,-9 L-14,3 L0,-16 L14,3 L31,-9 L25,14 Q0,8 -25,14Z"/><circle cx="-31" cy="-12" r="3"/><circle cy="-19" r="3"/><circle cx="31" cy="-12" r="3"/></g>
+    <text y="94" text-anchor="middle" font-family="Spectral, Georgia, serif" font-size="52" fill="currentColor">K</text></svg>`;
+};
 const words = (x, y, size, text) => `<text x="${x}" y="${y}" font-family="Yatra One" font-size="${size}" fill="${INK}">${text}</text>`;
 export const signpost = () => svg('1100 190 230 210',
   p('M1210,396 L1210,200', 'none', 10),
