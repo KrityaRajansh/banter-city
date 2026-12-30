@@ -13,6 +13,10 @@ const TITLES = {
   escaped: (n) => `${n} baar jhooth bolkar bach gaye`,
   spotted: (n) => `${n} baar jhootha pakda`,
   right: (n) => `${n} gaane sahi pehchane`,
+  caught: (n) => `${n} chor pakde`,
+  alone: (n) => `${n} chor akele pakde`,
+  helped: (n) => `Gawah bankar ${n} baar chor pakadwaya`,
+  funny: (n) => `${n} baar sabse funny sketch`,
   fooled: (n) => `${n} baar sabko ullu banaya`,
 };
 const day = (time) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
