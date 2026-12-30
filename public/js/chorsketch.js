@@ -1,4 +1,4 @@
-// CHOR PAKDO! The screens for each step.
+// CHOR KA SKETCH. The screens for each step.
 import * as art from './art.js';
 import { h } from './store.js';
 import { face } from './characters.js';
@@ -75,7 +75,7 @@ function tell({ act, state }) {
   const note = h('div', {});
   return {
     el: h('section', { className: 'card' }, h('h2', {}, me ? 'Ab bolo, bolo, bolo!' : `${game.gawah.name} ko suno!`), clock(game.ms, 30000),
-      h('p', {}, me ? 'Zor se batao, chor kaisa tha. Kuch bhi miss mat karna!' : !game.plays ? 'Aap agle case se khelenge!' : 'Sab yaad rakho, sawaal bhi poochho. Iske baad chhe hamshakal aayenge!'),
+      h('p', {}, me ? 'Zor se batao, chor kaisa tha. Kuch bhi miss mat karna!' : !game.plays ? 'Aap agle case se khelenge!' : 'Sab yaad rakho, sawaal bhi poochho. Iske baad police chhe sketch dikhayegi!'),
       !me && Object.assign(face(game.gawah.face), { className: 'face owner talking' }), note,
       h('ul', { className: 'details' }, ...DETAILS.map((d) => h('li', {}, d))),
       me && h('button', { type: 'button', className: 'btn big', onclick: () => act('told', { round: game.round }) }, 'Bas, itna hi yaad hai')),

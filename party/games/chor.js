@@ -1,4 +1,4 @@
-// CHOR PAKDO!
+// CHOR KA SKETCH.
 // One person, the gawah, sees a thief for a few seconds and describes the face
 // out loud. Then the others must find the thief among six lookalikes, with one
 // chance each. The clock moves everything along, so a case takes about a minute.

@@ -27,10 +27,10 @@ export const GAMES = [
   {
     id: 'chor',
     art: 'chor',
-    title: 'Chor Pakdo!',
+    title: 'Chor Ka Sketch',
     note: 'Naya game!',
     about: 'Mele mein chori ho gayi! Chor ko sirf ek gawah ne dekha hai.',
-    steps: ['Gawah chor ko sirf 10 second dekhte hain.', 'Phir 30 second mein zor se batate hain ki chor kaisa tha. Sab dhyan se suno!', 'Chhe hamshakal saamne aate hain. Asli chor ko pakdo. Chance ek hi milega!', 'Agle case mein gawah badal jayenge.'],
+    steps: ['Gawah chor ko sirf 10 second dekhte hain.', 'Phir 30 second mein zor se batate hain ki chor kaisa tha. Sab dhyan se suno!', 'Police chhe sketch dikhati hai, sab hamshakal! Asli chor ko pakdo. Chance ek hi milega!', 'Agle case mein gawah badal jayenge.'],
     status: '3 se 12 log. Chor pakda toh 100, akele pakda toh 200. Sabse tez ko 50 extra, aur gawah ko har sahi jawab par 50.',
   },
 ];
