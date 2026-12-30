@@ -1,4 +1,5 @@
 import * as art from './art.js';
+import { birds } from './birds.js';
 import { play, note, soundOn, toggleSound } from './sound.js';
 import { load, save } from './store.js';
 import { COUSINS, TITLES } from './cousins.js';
@@ -593,10 +594,18 @@ showPlayer();
 active();
 
 // The ringmaster greets people when they reach the big tent, not over the games.
-new IntersectionObserver((seen, watcher) => {
-  if (!seen[0].isIntersecting) return;
+new IntersectionObserver((news, watcher) => {
+  if (!news.at(-1).isIntersecting) return;
   watcher.disconnect();
   if (!busy()) master(player ? `Phir aa gaye, ${player}? Circus ka level badh gaya.` : 'Aaiye, aaiye! Rassi ko haath mat lagana.', 4500);
 }, { threshold: 1 }).observe(document.querySelector('.entry'));
+
+// The painting in the footer starts when most of it can be seen.
+$('birds').innerHTML = birds();
+new IntersectionObserver((news, watcher) => {
+  if (!news.at(-1).isIntersecting) return; // a quick scroll can bring several reports at once
+  watcher.disconnect();
+  $('birds').classList.add('painted');
+}, { threshold: 0.45 }).observe($('birds'));
 
 $('year').textContent = new Date().getFullYear();

@@ -257,12 +257,47 @@ h2 { font: 400 clamp(2rem, 5vw, 3rem)/1.1 var(--sign); }
 .ground svg { height: 460px; }
 
 /* ---------- Kersthya: plain, quiet and serious on purpose ---------- */
-footer { padding: 104px 28px 30px; color: #cdbba4; background: #1d1210; font: 400 1.0625rem/1.6 var(--book); text-align: center; }
+footer { padding: 72px 28px 30px; color: #cdbba4; background: #1d1210; font: 400 1.0625rem/1.6 var(--book); }
+footer > * { max-width: 1120px; margin-inline: auto; }
+.studio { display: flex; align-items: center; justify-content: space-between; gap: 40px 64px; }
 .wordmark { color: #f6ecd9; font-size: clamp(2.9rem, 5vw, 3.8rem); line-height: 1.15; letter-spacing: .015em; }
-.wordmark::after { content: ''; display: block; width: 40px; height: 1px; margin: 22px auto 20px; background: #d9ab55; }
-.motto { max-width: 34em; margin: auto; text-wrap: balance; }
-.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; max-width: 1120px; margin: 96px auto 0; color: #a8967f; font-size: .95rem; }
-@media (max-width: 720px) { .legal { justify-content: center; } }
+.motto { max-width: 25ch; margin-top: 14px; font-size: 1.2rem; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; margin-top: 56px; color: #a8967f; font-size: .95rem; }
+
+/* The birds: painted once, then only small movements */
+.birds { flex: 0 1 470px; color: #1d1210; }
+.birds svg * { transform-box: view-box; }
+.stroke, .twig { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.leaf { transform: scale(0); }
+.bird { opacity: 0; }
+.bough { transform-origin: 18px 250px; }
+.painted .stroke { animation: draw .9s ease-out var(--d) forwards; }
+.painted .twig { animation: draw 1s ease-in-out calc(var(--d) + 1.5s) forwards; }
+.painted .leaf { animation: open .8s ease-out calc(var(--i) * .1s + 3.3s) forwards; }
+.painted .bough { animation: bough 9s ease-in-out 5s infinite alternate; }
+.painted .first { animation: settle 1.2s ease-out 2.6s forwards; }
+.painted .second { animation: arrive 1.5s cubic-bezier(.3, .7, .3, 1) 4.2s forwards; }
+.painted .lean { animation: lean 13s ease-in-out 6.2s infinite; }
+.painted .head { transform-origin: 0 -92px; animation: nuzzle 13s ease-in-out 6.2s infinite; }
+.painted .second .head { animation-delay: 6.7s; }
+.painted .tail { transform-origin: 0 0; animation: flick 13s ease-in-out 9s infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes open { to { transform: none; } }
+@keyframes bough { to { transform: rotate(.9deg); } }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arrive { from { opacity: 0; transform: translate(-70px, -56px) rotate(14deg); } 35% { opacity: 1; } 80% { transform: translate(0, 3px); } to { opacity: 1; transform: none; } }
+@keyframes lean { 0%, 12%, 70%, 100% { transform: none; } 26%, 54% { transform: rotate(4deg); } }
+@keyframes nuzzle { 0%, 12%, 72%, 100% { transform: none; } 28%, 52% { transform: rotate(9deg); } 40% { transform: rotate(4deg); } 84% { transform: rotate(-7deg); } }
+@keyframes flick { 0%, 8%, 100% { transform: none; } 3% { transform: rotate(7deg); } 5% { transform: rotate(-3deg); } }
+@media (max-width: 720px) {
+  .studio { flex-direction: column; align-items: stretch; }
+  .birds { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stroke, .twig { stroke-dashoffset: 0; }
+  .leaf { transform: none; }
+  .bird { opacity: 1; }
+}
 
 /* ---------- Goat, ringmaster, speech ---------- */
 .goat { position: absolute; z-index: 20; left: 0; top: 0; width: clamp(120px, 14vw, 180px); }
