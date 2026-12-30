@@ -74,7 +74,8 @@ export function dropShow() {
   show.hidden = true;
 }
 // The swings only move while someone can see them.
-new IntersectionObserver(([entry]) => {
+new IntersectionObserver((news) => {
+  const entry = news.at(-1);
   const start = entry.isIntersecting && !seen;
   seen = entry.isIntersecting;
   if (start && !calm) { before = 0; requestAnimationFrame(fly); }
