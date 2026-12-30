@@ -174,7 +174,6 @@ for (const game of GAMES) {
   const tent = h('div', { className: 'tent' }, stall, enter);
   stall.onclick = () => {
     play('tap');
-    if (!game.ready) return say(stall, game.closed);
     if (!state) {
       say(stall, 'Pehle party banao, ya code daalo!');
       $('doors').classList.remove('bump');
@@ -190,6 +189,23 @@ for (const game of GAMES) {
   tents.set(game.id, { tent, stall, enter });
   row.append(tent);
 }
+// The monkeys at the end of the row are building the next one.
+const EXCUSES = [
+  'Naya game ban raha hai. Banana break ke baad.', 'Bas do din aur! Pichhle saal bhi yahi bola tha.', 'Andar kya hai? Secret hai. Humein bhi nahi pata.',
+  'Hammer mera hai, ungli bhi meri thi. Aah!', 'Engineer sahab chai pe hain.', 'Plan ulta pakda tha. Phir se shuru.',
+];
+let excuse = 0;
+const works = h('button', { type: 'button', className: 'stall works plain' },
+  h('span', { innerHTML: art.site() }),
+  h('span', { className: 'hoarding' }, h('b', {}, 'Naye games'), h('small', {}, 'Bandar kaam par lage hain')));
+works.onclick = () => {
+  play('thud');
+  say(works, EXCUSES[excuse++ % EXCUSES.length], 2800);
+  works.classList.remove('hurry');
+  void works.offsetWidth;
+  works.classList.add('hurry');
+};
+row.append(h('div', { className: 'tent' }, works));
 const hostName = () => state.players.find((p) => p.id === state.host).name;
 
 // Arrows appear only when there are more tents than fit.

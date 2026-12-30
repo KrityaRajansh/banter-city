@@ -77,6 +77,34 @@ const vinyl = (x, y, r) => p(oval(x, y, r), INK) + p(oval(x, y, r * 0.78), INK, 
   p(oval(x, y, r * 0.36), RED, 4);
 export const record = () => svg('0 0 200 200', vinyl(100, 100, 92), flower(100, 100, 17, PAPER), p(oval(100, 100, 4), INK, 0));
 
+// A monkey in a hard hat, standing on y = 0. arms is drawn behind the head.
+const FUR = '#8a5228', FACE = '#e9bd8c', WOOD = '#cf9250';
+const worker = (x, y, arms, happy = true, flip = 1) => `<g transform="translate(${x} ${y}) scale(${flip * 0.92} .92)">` +
+  p('M14,-14 Q46,-6 42,-34 Q38,-46 28,-40', 'none', 6) + p('M-10,-14 L-12,-2 M10,-14 L12,-2', 'none', 8) +
+  p(oval(0, -30, 19, 22), FUR, 4) + p(oval(0, -26, 10, 13), FACE, 3) + arms +
+  p(oval(-24, -66, 9), FACE, 4) + p(oval(24, -66, 9), FACE, 4) + p(oval(0, -66, 24, 23), FUR, 4) + p('M-15,-66 Q-14,-78 0,-72 Q14,-78 15,-66 Q18,-49 0,-48 Q-18,-49 -15,-66Z', FACE, 3) +
+  (happy ? `<circle cx="-7" cy="-66" r="3" fill="${INK}"/><circle cx="7" cy="-66" r="3" fill="${INK}"/>` : p('M-11,-65 Q-7,-61 -3,-65 M3,-65 Q7,-61 11,-65', 'none', 3)) + p('M-8,-57 Q0,-50 8,-57', 'none', 3) +
+  p('M-24,-76 Q-23,-100 0,-100 Q23,-100 24,-76 L34,-74 L-28,-74Z', HALDI, 4) + '</g>';
+const plank = (x1, y1, x2, y2, w = 11) => {
+  const len = Math.hypot(x2 - x1, y2 - y1), dx = (-(y2 - y1) / len) * w / 2, dy = ((x2 - x1) / len) * w / 2;
+  return p(`M${x1 + dx},${y1 + dy} L${x2 + dx},${y2 + dy} L${x2 - dx},${y2 - dy} L${x1 - dx},${y1 - dy}Z`, WOOD, 4);
+};
+// The next tent, half built: one hammers, one swings on the rope, one is on a tea break
+export const site = () => svg('0 0 420 330',
+  p('M210,46 L42,122 L98,122Z', RED), p('M210,46 L98,122 L154,122Z', PAPER), p('M42,122 L98,122 Q94,146 70,146 Q46,146 42,122Z', PAPER, 4), p('M98,122 L154,122 Q150,142 128,140 Q108,146 98,122Z', RED, 4),
+  plank(56, 122, 56, 320), plank(364, 122, 364, 320), plank(210, 44, 210, 320), plank(212, 48, 376, 122), plank(64, 312, 202, 150, 8),
+  plank(204, 122, 384, 122), plank(204, 226, 384, 226), plank(290, 230, 290, 320, 8),
+  p('M208,58 L208,8', 'none', 5), g('flag', p('M208,8 L250,20 L208,32Z', HALDI, 4)),
+  p('M318,216 L318,196 M306,216 L330,216', 'none', 3),
+  worker(312, 118, p('M14,-42 Q30,-34 32,-14', 'none', 7) + g('hammer', p('M-14,-42 L-40,-50', 'none', 7) + p('M-40,-34 L-40,-74', WOOD, 6) + p('M-56,-84 L-26,-84 L-26,-68 L-56,-68Z', '#8fa9b4', 4))),
+  p('M274,114 L274,104', 'none', 4),
+  worker(326, 222, p('M-14,-42 Q-32,-34 -22,-24 M14,-42 Q32,-36 24,-26', 'none', 7) + p('M-32,-42 L-14,-42 L-17,-20 L-29,-20Z', '#c9733a', 3.5), false),
+  g('steam', p('M299,172 Q293,164 299,156 M307,170 Q301,162 307,154', 'none', 2.5)),
+  g('hoist', p('M134,110 L134,214', 'none', 4), p('M118,238 L150,238 L146,268 L122,268Z', RED, 4), p('M118,238 Q134,204 150,238', 'none', 3),
+    worker(134, 214, p('M-12,-42 Q-26,-76 -2,-106 M12,-42 Q28,-70 4,-96', 'none', 7))),
+  p('M236,262 L346,254 L350,298 L238,304Z', HALDI), `<g transform="rotate(-4 292 282)">${words(267, 278, 18, 'KAAM')}${words(248, 296, 18, 'CHALU HAI')}</g>`,
+);
+
 export const stall = {
   // A giant radio
   gaana: () => svg('0 0 320 330',
@@ -102,25 +130,6 @@ export const stall = {
     p('M282,200 L282,184 M294,201 L294,184', 'none', 4),
     p('M262,150 Q302,142 306,178 L324,196 L298,190 Q264,194 262,150Z', '#4a4258'), p(oval(268, 144, 16), '#4a4258'), p('M254,138 L232,148 L255,153Z', HALDI, 4), p('M280,160 Q298,164 302,180', 'none', 3), p(oval(265, 141, 4), '#fff', 2),
     roof({ cx: 160, top: 34, left: 26, right: 294, eave: 104, n: 7, c1: RED, c2: PAPER, drop: 20 })),
-  // Flat-topped booth with an awning
-  zyada: () => svg('0 0 320 330',
-    p('M34,66 L286,66 L290,318 L30,318Z', PINK),
-    p('M58,196 L262,196 L262,318 L58,318Z', '#3b1a16'),
-    p('M44,250 L276,250 L276,318 L44,318Z', MOR),
-    flower(100, 285, 13, PAPER), flower(160, 285, 13, HALDI, RED), flower(220, 285, 13, PAPER),
-    range(6, (i) => p(`M${46 + i * 38},66 L${84 + i * 38},66 L${94 + i * 44 - 26},172 Q${50 + i * 44},198 ${28 + i * 44},172Z`, i % 2 ? PAPER : MOR)),
-    p('M30,44 L290,44 L290,70 L30,70Z', HALDI),
-    range(5, (i) => p(oval(62 + i * 49, 38, 12), i % 2 ? RED : PAPER, 4))),
-  // Onion dome
-  jhooth: () => svg('0 0 320 330',
-    pennant(160, 0, HALDI),
-    walls({ left: 58, right: 262, top: 168, base: 318, n: 8, c1: MOR, c2: PAPER, flare: 6 }),
-    door(160, 190, 319, 50, PINK),
-    p('M160,50 Q176,82 222,96 Q290,122 262,176 L58,176 Q30,122 98,96 Q144,82 160,50Z', RED),
-    p('M160,52 Q150,96 126,120 Q104,146 112,176', 'none', 4),
-    p('M160,52 Q170,96 194,120 Q216,146 208,176', 'none', 4),
-    flower(160, 134, 14, PAPER),
-    range(8, (i) => p(oval(66 + i * 27, 180, 13), i % 2 ? HALDI : PAPER, 4))),
   // Small patched tent at the end of the lane
   secret: () => svg('0 0 320 330',
     p('M160,40 Q170,170 296,318 L24,318 Q150,170 160,40Z', '#7b4a7a'),
