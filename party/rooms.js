@@ -81,6 +81,13 @@ function familyFor({ familyCode, familyName }) {
   return { name };
 }
 
+// Everyone in a family's party can see its scoreboard. On any other day it takes the family code.
+function scoreboard({ code, token, familyCode }) {
+  const family = familyCode ? findFamily(familyCode) : member(code, token).room.family;
+  if (!family) throw new Oops('Ye party kisi family ki nahi hai.');
+  return { name: family.name, ...database.scoreboard(family.id) };
+}
+
 function create({ name, face, game, ...rest }) {
   if (rooms.size >= MAX_ROOMS) throw new Oops('Abhi bahut bheed hai. Thodi der mein aana.', 503);
   const room = { code: newCode(), players: [], host: null, choice: Object.hasOwn(GAMES, game) ? game : 'gaana', playing: null, game: null, reading: null, timers: {} };
@@ -263,4 +270,4 @@ function act(code, token, msg) {
   push(room);
 }
 
-module.exports = { create, look, family, join, connect, act, member, Oops };
+module.exports = { create, look, family, scoreboard, join, connect, act, member, Oops };

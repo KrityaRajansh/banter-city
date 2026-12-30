@@ -12,6 +12,7 @@ import { song } from './gaana.js';
 import { jhootha } from './jhootha.js';
 import { counter, hostButton, names, progress, recheck, sure } from './pieces.js';
 import { drawFamilies, drawPeople, familyChoice, pretty, remember } from './family.js';
+import { openScores } from './scoreboard.js';
 import { drawDummies, isDummy } from './dummies.js';
 import qrcode from './qrcode.mjs';
 
@@ -78,7 +79,7 @@ function leaveSeat(why) {
   drop('party');
   seat = state = null;
   document.body.classList.remove('lost');
-  for (const id of ['mate-box', 'invite-box', 'code-box', 'who-box', 'rules-box', 'sure-box']) $(id).close();
+  for (const id of ['mate-box', 'invite-box', 'code-box', 'scores-box', 'who-box', 'rules-box', 'sure-box']) $(id).close();
   history.replaceState(null, '', '/');
   draw();
   notice(why);
@@ -248,6 +249,7 @@ function drawLobby() {
   $('doors').hidden = $('grass-note').hidden = !!state;
   drawDummies(state, () => call('dummies', { code: seat.code, token: seat.token }).catch((err) => notice(err.message)));
   const host = !!state && state.me === state.host;
+  $('family-scores').hidden = !!state && !state.family;
   $('crew').hidden = $('leave-party').hidden = !state;
   // Only the host invites people. If the host changes, so does who sees this.
   $('invite').hidden = $('inside-code').hidden = !host;
@@ -338,6 +340,7 @@ function leaveParty() {
 }
 $('mate-leave').onclick = () => { $('mate-box').close(); leaveParty(); };
 $('leave-party').onclick = leaveParty;
+$('family-scores').onclick = () => openScores(call, state && { code: seat.code, token: seat.token });
 $('mate-remove').onclick = () => { $('mate-box').close(); act('remove', { id: mateId }); };
 
 /* ---------- Inviting people ---------- */

@@ -3,7 +3,7 @@
 import { $ } from './ui.js';
 import { h, load, save } from './store.js';
 
-const known = () => load('families', []); // [{ name, code }]
+export const known = () => load('families', []); // [{ name, code }]
 export function remember(family) {
   save('families', [family, ...known().filter((f) => f.code !== family.code)]);
   save('family', family.code);
@@ -12,7 +12,7 @@ export function forget(code) {
   save('families', known().filter((f) => f.code !== code));
 }
 export const pretty = (code) => `${code.slice(0, 4)}-${code.slice(4)}`;
-const clean = (text) => text.toUpperCase().replace(/[^A-Z0-9]/g, '');
+export const clean = (text) => text.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 /* ---------- Kiski party? ---------- */
 const NEW = 'new', CODE = 'code', NONE = 'none';

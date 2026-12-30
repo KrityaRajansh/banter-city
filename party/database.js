@@ -51,6 +51,14 @@ const sql = {
   byCode: db.prepare('SELECT id, name, code FROM families WHERE code = ?'),
   byId: db.prepare('SELECT id, name FROM families WHERE id = ?'),
   people: db.prepare('SELECT name, face FROM people WHERE family = ? ORDER BY key'),
+  // A game night often runs past midnight, so a day starts at 5 in the morning.
+  days: db.prepare("SELECT COUNT(DISTINCT date(played / 1000, 'unixepoch', 'localtime', '-5 hours')) AS n FROM games WHERE family = ?"),
+  totals: db.prepare(`SELECT p.id, p.name, p.face, SUM(r.points) AS points, SUM(r.won) AS wins, COUNT(*) AS games
+    FROM people p JOIN results r ON r.person = p.id WHERE p.family = ? GROUP BY p.id ORDER BY points DESC, wins DESC, p.key`),
+  facts: db.prepare(`SELECT p.id, f.key AS fact, SUM(f.value) AS n
+    FROM people p JOIN results r ON r.person = p.id, json_each(r.facts) f WHERE p.family = ? GROUP BY p.id, f.key`),
+  recent: db.prepare('SELECT id, game, played FROM games WHERE family = ? ORDER BY id DESC LIMIT 5'),
+  winners: db.prepare('SELECT p.name FROM results r JOIN people p ON p.id = r.person WHERE r.game = ? AND r.won = 1 ORDER BY r.points DESC, p.key'),
   addPerson: db.prepare(`INSERT INTO people (family, name, key, face) VALUES (?, ?, ?, ?)
     ON CONFLICT (family, key) DO UPDATE SET face = excluded.face RETURNING id`),
   addGame: db.prepare('INSERT INTO games (family, game, played) VALUES (?, ?, ?)'),
@@ -89,4 +97,20 @@ function saveGame(family, game, rows) {
   }
 }
 
-module.exports = { addFamily, findFamily, people, saveGame };
+// Everything the scoreboard shows. A title belongs to whoever did something the
+// most; if two people are level, nobody has it yet.
+function scoreboard(family) {
+  const facts = Map.groupBy(sql.facts.all(family), (f) => f.fact);
+  const titles = [];
+  for (const [fact, list] of facts) {
+    const [first, second] = list.sort((a, b) => b.n - a.n);
+    if (first.n > (second?.n ?? 0)) titles.push({ person: first.id, fact, n: first.n });
+  }
+  return {
+    days: sql.days.get(family).n,
+    people: sql.totals.all(family).map(({ id, ...p }) => ({ ...p, titles: titles.filter((t) => t.person === id).map(({ fact, n }) => ({ fact, n })) })),
+    recent: sql.recent.all(family).map(({ id, game, played }) => ({ game, played, winners: sql.winners.all(id).map((w) => w.name) })),
+  };
+}
+
+module.exports = { addFamily, findFamily, people, saveGame, scoreboard };

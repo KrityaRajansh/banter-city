@@ -28,6 +28,21 @@
 #family-part { margin-bottom: 14px; }
 #family-part .chips { margin-bottom: 10px; }
 #family-hint { margin-top: 6px; }
+.family-scores { position: absolute; z-index: 4; left: 2.4%; top: 206px; }
+.in-party .leave:not([hidden]) + .family-scores { left: calc(2.4% + 116px); top: 16px; }
+.in-party .invite:not([hidden]) + .leave + .family-scores { top: 112px; }
+#scores-box .chips { margin-bottom: 0; }
+#scores-form .row { flex-wrap: nowrap; margin: 0; }
+#scores-code { min-width: 0; text-transform: uppercase; }
+#scores-list { margin-top: 10px; }
+#scores-list small { display: block; font-size: 1rem; line-height: 1.3; }
+#scores-list strong { font: 400 1.7rem/1 var(--sign); }
+#scores-recent { margin-top: 18px; }
+#scores-recent ul { list-style: none; padding: 0; margin: 4px 0 0; }
+#scores-recent li { padding: 5px 0; line-height: 1.35; }
+#scores-recent li span { font-weight: 600; color: #14716f; }
+#scores-secret { margin-top: 16px; }
+#scores-secret b { font: 400 1.25rem/1 var(--sign); letter-spacing: .06em; }
 #code-box { text-align: center; }
 #code-box .row { justify-content: center; }
 #family-code { margin: 14px 0; font-size: clamp(2.4rem, 11vw, 3.6rem); white-space: nowrap; }
@@ -298,11 +313,12 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
 @media (max-width: 1099px) {
   .invite { position: relative; order: 9; left: auto; top: auto; rotate: none; margin-top: 6px; padding: 5px 6px 5px 16px; }
   .invite b { font-size: 1.7rem; }
-  .leave, .invite:not([hidden]) + .leave { left: 10px; top: 10px; }
+  .leave, .invite:not([hidden]) + .leave, .family-scores { left: 10px; top: 10px; }
+  .in-party .leave:not([hidden]) + .family-scores, .in-party .invite:not([hidden]) + .leave + .family-scores { position: relative; order: 10; left: auto; top: auto; margin-top: 8px; }
 }
 @media (max-width: 720px) {
-  .leave { padding-inline: 10px; }
-  .leave span { display: none; }
+  .leave, body:not(.in-party) .family-scores { padding-inline: 10px; }
+  .leave span, body:not(.in-party) .family-scores span { display: none; }
   .dancers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; margin: 14px 0 0; }
   .dancers .face { height: clamp(60px, 11.5vh, 110px); }
   #faces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 2px; }
