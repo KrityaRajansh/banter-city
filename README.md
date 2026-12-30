@@ -1,0 +1,27 @@
+# Bakaitpur
+
+A hand-painted circus where cousins play party games together. One person starts a party, everyone else joins from their phone with a QR code or a four-letter code.
+
+**Games so far**
+
+- **Kiska Gaana?** Everyone secretly picks a song. It plays, and you guess who chose it.
+- **Kaun Hai Jhootha?** Everyone gets the same secret word, except one person who has to bluff.
+
+There are also 14 hidden tickets. Seven are in the fairground, and seven more are inside the last tent.
+
+## Run it
+
+Needs Node 20 or newer. There is nothing to install.
+
+```
+npm start
+```
+
+Open http://localhost:3000. Phones on the same Wi-Fi can join by scanning the QR code.
+
+## How it is made
+
+- `server.js` and `party/` hold the parties, rules and scores, in memory. Secrets never leave the server early.
+- `public/` is plain HTML, CSS and JavaScript, with no framework and no build step.
+- Every drawing is SVG made in code (`public/js/art.js`), and every sound effect is made in the browser.
+- Song previews come from Apple's iTunes Search API.
