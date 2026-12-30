@@ -7,6 +7,7 @@ const rooms = require('./rooms.js');
 const songs = require('./songs.js');
 const FACES = require('./faces.js');
 const WORDS = require('./words.js');
+const { KEYS, describe, shuffle } = require('./chor.js');
 
 const HOW_MANY = 2;
 const LONELY = 15_000; // they leave when no real player has been around this long
@@ -26,6 +27,15 @@ function hint(word) {
   ]);
 }
 
+// A face, more or less
+function scribble() {
+  const n = (from, to) => Math.round(from + Math.random() * (to - from));
+  const ring = (x, y, rx, ry, c, s) => [c, s, ...Array.from({ length: 13 }, (_, i) => [Math.round(x + Math.cos(i * Math.PI / 6) * rx + n(-4, 4)), Math.round(y + Math.sin(i * Math.PI / 6) * ry + n(-4, 4))]).flat()];
+  return [ring(150, 170, n(55, 95), n(60, 100), 0, 1), ring(n(105, 130), 150, n(8, 20), n(8, 20), n(0, 6), 0), ring(n(170, 195), 150, n(8, 20), n(8, 20), n(0, 6), 0),
+    [n(1, 6), 1, 150, 165, n(135, 170), n(185, 200), 150, 200], [3, n(0, 2), 110, n(205, 225), 150, n(205, 245), 190, n(205, 225)],
+    ...Array.from({ length: n(3, 9) }, (_, i) => [n(0, 6), 1, 100 + i * 12, 85, 95 + i * 13, n(20, 60)])];
+}
+
 // What to do now, and the message to send. Returns nothing if there is nothing to do.
 async function move({ me, playing, game }) {
   if (game.phase === 'rules') return game.done.includes(me) ? null : { type: 'ready' };
@@ -35,6 +45,14 @@ async function move({ me, playing, game }) {
       return found.length && { type: 'pick', song: any(found).id };
     }
     if (game.phase === 'guess' && !game.vote) return { type: 'vote', for: any(game.options).id, round: game.at };
+  }
+  if (playing === 'chor' && game.plays) {
+    const gawah = game.gawah.id === me;
+    if (game.phase === 'ready' && gawah) return { type: 'look' };
+    if (game.phase === 'look' && gawah) return { type: 'say', text: `${describe(game.chor, shuffle([...KEYS]).slice(0, 7)).join(', ')}. Baaki yaad nahi!` };
+    if (game.phase === 'draw' && !gawah) return { type: 'sketch', round: game.round, lines: scribble(), done: true };
+    if (game.phase === 'lineup' && !gawah) return { type: 'accuse', round: game.round, n: Math.floor(Math.random() * 6) };
+    if (game.phase === 'wall' && game.voters.includes(me)) return { type: 'laugh', round: game.round, n: any(game.wall.flatMap((s, n) => (s.mine ? [] : [n]))) };
   }
   if (playing === 'jhootha' && game.plays) {
     if (game.phase === 'peek' && !game.done.includes(me)) return { type: 'seen' };
