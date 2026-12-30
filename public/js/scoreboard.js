@@ -1,9 +1,10 @@
 // The family scoreboard: points and titles from every game night so far.
-import { $ } from './ui.js';
+import { $, notice } from './ui.js';
 import { h } from './store.js';
 import { play } from './sound.js';
 import { GAMES } from './games.js';
 import { face } from './characters.js';
+import { sure } from './pieces.js';
 import { clean, forget, known, pretty, remember } from './family.js';
 
 // What each counted fact is called. A new game only has to add its own here.
@@ -37,7 +38,7 @@ function blank(title) {
   $('scores-title').textContent = title;
   $('scores-note').textContent = '';
   $('scores-list').replaceChildren();
-  $('scores-recent').hidden = $('scores-secret').hidden = true;
+  $('scores-recent').hidden = $('scores-secret').hidden = $('scores-delete').hidden = true;
 }
 // Switch between families, or type the code of another one
 function drawChoices() {
@@ -74,7 +75,7 @@ async function show(who) {
     if (!known().some((f) => f.code === showing)) remember({ name: board.name, code: showing });
     $('scores-form').hidden = true;
     drawChoices();
-    $('scores-secret').hidden = false;
+    $('scores-secret').hidden = $('scores-delete').hidden = false;
     $('scores-secret').querySelector('b').textContent = pretty(showing);
   }
   $('scores-note').textContent = board.people.length ? `${board.days} din saath khele` : 'Abhi tak koi game poora nahi hua. Pehla game khelo!';
@@ -86,3 +87,22 @@ async function show(who) {
   $('scores-recent').querySelector('ul').replaceChildren(...board.recent.map((g) => h('li', {},
     h('b', {}, day(g.played)), ` ${GAMES.find((x) => x.id === g.game)?.title ?? g.game} `, h('span', {}, g.winners.length ? `${g.winners.join(', ')} jeete` : 'koi nahi jeeta'))));
 }
+
+$('scores-delete').onclick = () => {
+  const code = showing;
+  const name = $('scores-title').textContent;
+  sure({
+    title: `${name} delete karein?`,
+    text: 'Sabke naam, score aur purane games hamesha ke liye delete ho jayenge. Ye wapas nahi aayenge.',
+    no: 'Nahi, rehne do', yes: 'Haan, sab delete karo',
+  }, async () => {
+    try {
+      await call('delete-family', { familyCode: code });
+      forget(code);
+      $('scores-box').close();
+      notice(`${name} ke score delete ho gaye.`);
+    } catch (err) {
+      notice(err.message);
+    }
+  });
+};

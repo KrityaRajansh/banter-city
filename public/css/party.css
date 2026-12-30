@@ -43,6 +43,7 @@
 #scores-recent li span { font-weight: 600; color: #14716f; }
 #scores-secret { margin-top: 16px; }
 #scores-secret b { font: 400 1.25rem/1 var(--sign); letter-spacing: .06em; }
+.link { min-height: 44px; padding: 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 #code-box { text-align: center; }
 #code-box .row { justify-content: center; }
 #family-code { margin: 14px 0; font-size: clamp(2.4rem, 11vw, 3.6rem); white-space: nowrap; }

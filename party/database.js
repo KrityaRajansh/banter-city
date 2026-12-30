@@ -14,6 +14,7 @@ const db = new DatabaseSync(FILE);
 // Deleting a family also deletes everything that belongs to it.
 db.exec(`
   PRAGMA foreign_keys = ON;
+  PRAGMA secure_delete = ON;          -- deleted names are wiped from the file too
   CREATE TABLE IF NOT EXISTS families (
     id    INTEGER PRIMARY KEY,
     name  TEXT NOT NULL,
@@ -51,6 +52,7 @@ const sql = {
   byCode: db.prepare('SELECT id, name, code FROM families WHERE code = ?'),
   byId: db.prepare('SELECT id, name FROM families WHERE id = ?'),
   people: db.prepare('SELECT name, face FROM people WHERE family = ? ORDER BY key'),
+  removeFamily: db.prepare('DELETE FROM families WHERE id = ?'),
   // A game night often runs past midnight, so a day starts at 5 in the morning.
   days: db.prepare("SELECT COUNT(DISTINCT date(played / 1000, 'unixepoch', 'localtime', '-5 hours')) AS n FROM games WHERE family = ?"),
   totals: db.prepare(`SELECT p.id, p.name, p.face, SUM(r.points) AS points, SUM(r.won) AS wins, COUNT(*) AS games
@@ -77,6 +79,7 @@ function addFamily(name) {
   return { id: Number(lastInsertRowid), name, code };
 }
 const findFamily = (code) => sql.byCode.get(String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+const removeFamily = (id) => { sql.removeFamily.run(id); };
 const people = (family) => sql.people.all(family);
 
 // Every game ends here. rows: [{ name, face, points, won, facts }]
@@ -113,4 +116,4 @@ function scoreboard(family) {
   };
 }
 
-module.exports = { addFamily, findFamily, people, saveGame, scoreboard };
+module.exports = { addFamily, findFamily, removeFamily, people, saveGame, scoreboard };

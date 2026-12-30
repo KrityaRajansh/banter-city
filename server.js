@@ -4,6 +4,7 @@
 //   POST /api/new, /api/join get a seat in a party
 //   POST /api/family         the names in a family, for whoever has its code
 //   POST /api/scoreboard     everything a family has won so far
+//   POST /api/delete-family  forget a family, for whoever has its code
 //   GET  /api/live           live updates for one player
 //   GET  /api/seat           is this player still in the party?
 //   POST /api/act            something a player did
@@ -41,7 +42,7 @@ function wifiAddresses() {
 const ownComputer = (req) => /^(::1|127\.|::ffff:127\.)/.test(req.socket.remoteAddress);
 
 // Simple limits per visitor, reset every minute
-const LIMITS = { new: 20, family: 30, scoreboard: 30, join: 60, look: 60, act: 900, songs: 300, live: 120 };
+const LIMITS = { new: 20, family: 30, scoreboard: 30, 'delete-family': 10, join: 60, look: 60, act: 900, songs: 300, live: 120 };
 let used = new Map();
 setInterval(() => { used = new Map(); }, 60_000).unref();
 function limit(req, what) {
@@ -86,6 +87,7 @@ async function api(req, res, url) {
     case 'POST join': { const b = await body(req); return json(res, 200, rooms.join(b.code, b.name, b.face)); }
     case 'POST family': { const b = await body(req); return json(res, 200, rooms.family(b.code)); }
     case 'POST scoreboard': return json(res, 200, rooms.scoreboard(await body(req)));
+    case 'POST delete-family': { const b = await body(req); rooms.removeFamily(b.familyCode); return json(res, 200, {}); }
     case 'POST act': { const b = await body(req); if (b.type === 'pick') await learnSong(b); rooms.act(b.code, b.token, b); return json(res, 200, {}); }
     case 'GET look': return json(res, 200, rooms.look(url.searchParams.get('code')));
     case 'GET seat': rooms.member(url.searchParams.get('code'), url.searchParams.get('token')); return json(res, 200, {});

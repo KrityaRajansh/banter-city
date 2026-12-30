@@ -88,6 +88,14 @@ function scoreboard({ code, token, familyCode }) {
   return { name: family.name, ...database.scoreboard(family.id) };
 }
 
+// Deletes the family, its people and all its results. A party that is going on
+// right now carries on, but saves nothing more.
+function removeFamily(code) {
+  const { id } = findFamily(code);
+  database.removeFamily(id);
+  for (const room of rooms.values()) if (room.family?.id === id) { room.family = null; push(room); }
+}
+
 function create({ name, face, game, ...rest }) {
   if (rooms.size >= MAX_ROOMS) throw new Oops('Abhi bahut bheed hai. Thodi der mein aana.', 503);
   const room = { code: newCode(), players: [], host: null, choice: Object.hasOwn(GAMES, game) ? game : 'gaana', playing: null, game: null, reading: null, timers: {} };
@@ -270,4 +278,4 @@ function act(code, token, msg) {
   push(room);
 }
 
-module.exports = { create, look, family, scoreboard, join, connect, act, member, Oops };
+module.exports = { create, look, family, scoreboard, removeFamily, join, connect, act, member, Oops };
