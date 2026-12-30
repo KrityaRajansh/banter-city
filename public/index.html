@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakaitpur | Cousins ka apna circus</title>
+  <meta name="description" content="Party games for cousins, in a hand-painted travelling circus.">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#d63a26">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/yatra-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/party.css">
+</head>
+<body>
+  <!-- Makes every drawn line slightly uneven -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="tools">
+    <button class="plain tool" id="sound" type="button"></button>
+    <button class="plain tool count" id="count" type="button"></button>
+  </div>
+
+  <main>
+    <section class="games" aria-label="Games">
+      <div class="bunting" data-art="bunting"></div>
+      <div class="lawn"><div class="hills" data-art="hills"></div></div>
+
+      <div class="board">
+        <div data-art="signBoard"></div>
+        <div class="board-text">
+          <p class="hindi" lang="hi">बकैतपुर</p>
+          <h1 id="title" aria-label="Bakaitpur"></h1>
+          <p class="tag">Cousins ka apna circus</p>
+        </div>
+      </div>
+
+      <div class="carousel">
+        <button class="arrow plain" id="prev" type="button" aria-label="Pichhle games" data-art="arrow" hidden></button>
+        <div class="stalls" id="stalls"></div>
+        <button class="arrow next plain" id="next" type="button" aria-label="Agle games" data-art="arrow" hidden></button>
+      </div>
+
+      <p class="grass-note" id="grass-note">Ghaas khaali hai! Party banao, 3 log jodo, phir tent mein ghuso.</p>
+      <div class="doors" id="doors">
+        <button class="btn" id="make-party" type="button">Party banao</button>
+        <form id="join">
+          <label for="join-code">ya code daalo</label>
+          <input id="join-code" maxlength="4" autocomplete="off" required placeholder="Code" pattern="[A-Za-z]{4}" title="4 letter ka code">
+          <button class="btn quiet" type="submit">Andar aao</button>
+        </form>
+      </div>
+
+      <!-- In a party, the fairground is the lobby -->
+      <button class="invite plain" id="invite" type="button" title="Cousins ko bulao" hidden>
+        <b class="the-code"></b><span class="btn">QR dikhao</span>
+      </button>
+      <div class="crew" id="crew" hidden>
+        <p class="crew-note" id="crew-note" role="status"></p>
+        <div class="crew-row" id="crew-row"></div>
+      </div>
+      <div class="peek" id="peek" hidden></div>
+    </section>
+
+    <section class="hero" aria-label="Mela">
+      <div class="awning" data-art="awning"></div>
+      <button class="wheel plain" id="wheel" type="button" data-art="wheel" aria-label="Jhoola"></button>
+      <button class="sun plain" id="sun" data-art="sun" aria-label="Suraj"></button>
+
+      <div class="bigtop" id="bigtop">
+        <div class="canvas" data-art="bigTop"></div>
+        <button class="rope plain" id="rope" type="button">
+          <span data-art="rope"></span><span class="rope-tag">Mat<br>kheenchna</span>
+        </button>
+        <div class="entry">
+          <button class="cta plain" id="cta" type="button"><span class="cta-art"></span><span class="cta-text">Ticket kato</span></button>
+          <p class="bitten" id="bitten" hidden>Bakri kha gayi!</p>
+        </div>
+      </div>
+
+      <button class="guard plain asleep" id="guard" type="button" aria-label="Sota hua chowkidar">
+        <span data-art="guard"></span><i class="z" aria-hidden="true">Zzz</i>
+      </button>
+    </section>
+
+    <section class="midway" aria-label="Gali ka last tent">
+      <div class="hills" data-art="hills"></div>
+      <div class="ground" data-art="ground"></div>
+      <button class="cart plain" id="cart" type="button" data-art="cart" aria-label="Ghaas ki gaadi"></button>
+      <div class="secret-spot">
+      <button class="stall secret plain" id="secret" type="button">
+        <span data-art="stall.secret"></span>
+        <span class="hoarding"><b id="secret-name">???</b><small id="secret-note"></small></span>
+      </button>
+      </div>
+      <button class="signpost plain" id="signpost" type="button" data-art="signpost" aria-label="Khana udhar, Nana ji idhar"></button>
+    </section>
+  </main>
+
+  <footer lang="en">
+    <p>Your progress stays on this device. Party names and votes are deleted when the party ends.</p>
+  </footer>
+
+  <button class="goat plain" id="goat" type="button" aria-label="Bakri se button wapas lo" data-art="goat" hidden></button>
+
+  <div class="master" id="master" aria-live="polite">
+    <div data-art="ringmaster"></div>
+    <p class="bubble" id="master-line"></p>
+  </div>
+  <p class="bubble pop" id="pop" role="status" hidden></p>
+
+  <p class="notice" id="notice" role="alert" hidden></p>
+
+  <!-- Inside the last tent: seven more hidden tickets, built by bigtop.js -->
+  <section class="show" id="show" aria-label="Circus ke andar" hidden></section>
+
+  <!-- Inside a tent, while a game is being played -->
+  <div class="inside" id="inside" hidden>
+    <header><button class="exit plain" id="exit" type="button" data-art="exitSign" aria-label="Bahar jao"></button><button class="plain tool" id="rules-again" type="button" hidden>Rules</button><button class="plain tool" id="inside-code" type="button" aria-label="Aur logon ko bulao"><b class="the-code"></b></button></header>
+    <div id="decor" aria-hidden="true"></div>
+    <div id="stage"></div>
+    <ul class="waiting" id="waiting"></ul>
+  </div>
+
+  <dialog id="who-box" aria-labelledby="who-title">
+    <form id="who-form">
+      <h2 id="who-title"></h2>
+      <label for="who-name">Naam</label>
+      <input id="who-name" maxlength="18" autocomplete="nickname" required placeholder="Ghar ka naam chalega">
+      <p id="faces-title">Apna avatar chuno</p>
+      <div id="faces" role="radiogroup" aria-labelledby="faces-title"></div>
+      <p class="status" id="who-error" role="alert"></p>
+      <div class="row"><button class="btn" id="who-go" type="submit"></button><button class="btn quiet" type="button" data-close>Baad mein</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="sure-box" aria-labelledby="sure-title">
+    <h2 id="sure-title"></h2>
+    <p id="sure-text"></p>
+    <div class="row"><button class="btn quiet" id="sure-no" type="button" data-close></button><button class="btn" id="sure-yes" type="button"></button></div>
+  </dialog>
+
+  <dialog id="rules-box" class="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title"></h2>
+    <div id="rules-text"></div>
+    <div class="row"><button class="btn" type="button" data-close>Theek hai</button></div>
+  </dialog>
+
+  <dialog id="invite-box" aria-labelledby="invite-title">
+    <h2 id="invite-title">Cousins ko bulao</h2>
+    <p class="big-code the-code"></p>
+    <div class="qr"></div>
+    <p id="address"></p>
+    <div class="row"><button class="btn" id="share" type="button">Link bhejo</button><button class="btn quiet" type="button" data-close>Theek hai</button></div>
+  </dialog>
+
+  <dialog id="mate-box" aria-labelledby="mate-title">
+    <div id="mate-face"></div>
+    <h2 id="mate-title"></h2>
+    <p id="mate-info"></p>
+    <div class="row">
+      <button class="btn" id="mate-change" type="button">Avatar badlo</button>
+      <button class="btn quiet" id="mate-leave" type="button">Party chhodo</button>
+      <button class="btn" id="mate-remove" type="button">Party se hatao</button>
+      <button class="btn quiet" type="button" data-close>Theek hai</button>
+    </div>
+  </dialog>
+
+  <dialog id="clue-box" aria-labelledby="clue-title">
+    <h2 id="clue-title">Chhupe hue ticket</h2>
+    <p id="clue-text"></p>
+    <ul id="clues"></ul>
+    <div class="row"><button class="btn" type="button" data-close>Theek hai</button><button class="btn quiet" id="again" type="button" hidden>Phir se chhupao</button></div>
+  </dialog>
+
+  <dialog id="finale-box" class="finale" aria-labelledby="finale-title">
+    <p class="finale-count" id="finale-count"></p>
+    <h2 id="finale-title"></h2>
+    <div class="dancers" id="dancers"></div>
+    <p id="finale-text"></p>
+    <div class="row"><button class="btn" id="to-show" type="button">Circus ke andar chalo</button><button class="btn quiet" id="to-cert" type="button">Mera certificate do</button><button class="btn quiet" type="button" data-close>Bahar chalo</button></div>
+  </dialog>
+
+  <dialog id="cert-box" aria-labelledby="cert-title">
+    <h2 id="cert-title" tabindex="-1" autofocus>Certificate ready!</h2>
+    <label for="cert-name">Kiske naam ka?</label>
+    <input id="cert-name" maxlength="18" autocomplete="off" placeholder="Naam likho">
+    <img id="cert-image" width="1080" height="1350" alt="">
+    <div class="row"><button class="btn" id="cert-share" type="button" hidden>Group mein bhejo</button><a class="btn" id="cert-save" download="bakaitpur-certificate.png">Photo save karo</a><button class="btn quiet" type="button" data-close>Theek hai</button></div>
+  </dialog>
+
+  <dialog id="parrot-box" aria-labelledby="parrot-title">
+    <h2 id="parrot-title">Mithu Maharaj ka Future Show</h2>
+    <div class="parrot" id="parrot" data-art="parrot"></div>
+    <p class="fortune" id="fortune" aria-live="polite">Card chuno. Mithu sab jaanta hai.</p>
+    <div class="row"><button class="btn" id="draw" type="button">Card nikalo</button><button class="btn quiet" id="mithu-cert" type="button">Mera certificate</button><button class="btn quiet" type="button" data-close>Bahar jao</button></div>
+  </dialog>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

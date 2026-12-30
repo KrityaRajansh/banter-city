@@ -1,0 +1,588 @@
+import * as art from './art.js';
+import { play, note, soundOn, toggleSound } from './sound.js';
+import { load, save } from './store.js';
+import { COUSINS, TITLES } from './cousins.js';
+import { $, wait, pick, calm, busy, say } from './ui.js';
+import { askWho, inParty, changeFace, takenFaces, wearCrown } from './party.js';
+import { CHARACTERS, face } from './characters.js';
+import { showCertificate } from './certificate.js';
+import { shower } from './win.js';
+import { openShow, closeShow, inShow } from './bigtop.js';
+
+/* ---------- Put the drawings on the page ---------- */
+for (const el of document.querySelectorAll('[data-art]')) {
+  const draw = el.dataset.art.split('.').reduce((from, key) => from[key], art);
+  el.innerHTML = draw();
+}
+document.querySelector('.cta-art').innerHTML = art.ticketShape(art.TICKET_YELLOW);
+
+/* ---------- The ringmaster ---------- */
+let masterTimer;
+function master(text, ms = 5000) {
+  $('master-line').textContent = text;
+  $('master').classList.add('up');
+  clearTimeout(masterTimer);
+  masterTimer = setTimeout(() => $('master').classList.remove('up'), ms);
+}
+
+/* ---------- Hidden tickets ---------- */
+const CLUES = {
+  tent: ['Jo mana kiya jaaye, wahi karo.', 'Tent giraya'],
+  guard: ['Kisi ki neend kharab karo. Baar baar.', 'Chowkidar ko jagaya'],
+  goat: ['Jo button khaye, usse button nikalwao.', 'Bakri se button nikalwaya'],
+  sun: ['Garmi bahut hai. Upar wale ko teen baar chhedo.', 'Suraj ko chashma pehnaya'],
+  music: ['Naam sirf padhne ke liye nahi hota. B se R tak bajao.', 'Naam bajaya'],
+  nana: ['Board padho. Koi ghaas mein so raha hai.', 'Nana ji ko dhoondha'],
+  wheel: ['Jhoola bahut dheere ghoomta hai, na?', 'Jhoole ko bhagaya'],
+};
+// The second set, inside the last tent
+const SHOW_CLUES = {
+  cannon: ['Pehli baar mein kaun udta hai? Top phir se chalao.', 'Joker ko udaya'],
+  hat: ['Topi mein jo hai, use kheenchte raho.', 'Topi se bakri nikali'],
+  ghost: ['Kuch log sirf andhere mein dikhte hain.', 'Bhoot ko pakda'],
+  crowd: ['Public bore ho rahi hai. Ek side se doosri side, sabko uthao.', 'Public se wave karwayi'],
+  tester: ['Taakat nahi, timing chahiye. Dabaye rakho, sahi time par chhodo.', 'Ghanti bajayi'],
+  lifter: ['1000 kilo? Sach mein? Ungli karke dekho.', 'Pehelwan ki pol kholi'],
+  monkey: ['Jab do jhoole paas aayein, tab bandar ko bolo.', 'Bandar ko jump karwaya'],
+};
+const makeSet = (store, clues) => {
+  const keys = Object.keys(clues);
+  return { store, clues, keys, found: load(store, []).filter((key) => keys.includes(key)) };
+};
+const FAIR = makeSet('tickets', CLUES), SHOW = makeSet('golden', SHOW_CLUES);
+const complete = (set) => set.found.length === set.keys.length;
+const here = () => (inShow() ? SHOW : FAIR);
+
+function showTickets() {
+  const { found, keys } = here();
+  $('count').textContent = `Ticket ${found.length}/${keys.length}`;
+  $('count').setAttribute('aria-label', `Chhupe ticket: ${found.length} mile, kul ${keys.length}. Hints dekho.`);
+  const open = complete(FAIR);
+  $('secret').classList.toggle('unlocked', open);
+  $('secret-name').textContent = open ? 'Asli Circus' : '???';
+  $('secret-note').textContent = open ? 'Andar aao' : `${FAIR.keys.length - FAIR.found.length} ticket aur lao`;
+  // A crown, once earned, is never taken back.
+  save('crown', Math.max(Number(load('crown', 0)), open ? (complete(SHOW) ? 2 : 1) : 0));
+  wearCrown();
+}
+
+async function award(key, from) {
+  const set = SHOW.keys.includes(key) ? SHOW : FAIR;
+  const { found, keys } = set;
+  if (found.includes(key)) return;
+  found.push(key);
+  save(set.store, found);
+  const start = from.getBoundingClientRect();
+  const end = $('count').getBoundingClientRect();
+  if (!calm) {
+    const ticket = document.createElement('div');
+    ticket.className = 'flying';
+    ticket.innerHTML = art.ticketShape(set === SHOW ? art.TICKET_YELLOW : art.TICKET_RED);
+    document.body.append(ticket);
+    const x = start.left + start.width / 2 - 65, y = start.top + start.height / 2 - 20;
+    await ticket.animate([
+      { transform: `translate(${x}px, ${y}px) scale(.2)` },
+      { transform: `translate(${x}px, ${y - 90}px) scale(1.4) rotate(-8deg)`, offset: 0.35 },
+      { transform: `translate(${x}px, ${y - 90}px) scale(1.4) rotate(6deg)`, offset: 0.6 },
+      { transform: `translate(${end.left - 20}px, ${end.top}px) scale(.4) rotate(360deg)` },
+    ], { duration: 1500, easing: 'ease-in-out' }).finished;
+    ticket.remove();
+  }
+  play('ticket');
+  showTickets();
+  $('count').classList.remove('bump');
+  void $('count').offsetWidth;
+  $('count').classList.add('bump');
+  if (!complete(set)) master(`Chhupa ticket mil gaya! Ab ${keys.length - found.length} aur.`, inShow() ? 2200 : 5000);
+  else if (set === FAIR) master('Saare ticket mil gaye! Crown aapka! Ab gali ke last tent mein jao, asli circus wahan hai.');
+  else if (inShow()) setTimeout(() => { if (inShow()) finale(); }, calm ? 0 : 1400);
+}
+
+$('count').onclick = () => {
+  const { found, keys, clues } = here();
+  $('clue-text').textContent = inShow() ? 'Circus mein bhi 7 ticket chhupe hain. Sab dhoondho, crown aur bada hoga.' : 'Saare dhoondho, phir gali ke last tent mein jao.';
+  $('clues').replaceChildren(...keys.map((key) => {
+    const li = document.createElement('li');
+    const got = found.includes(key);
+    li.className = got ? 'found' : '';
+    li.textContent = got ? `Mil gaya: ${clues[key][1]}` : clues[key][0];
+    return li;
+  }));
+  $('again').hidden = !found.length;
+  $('clue-box').showModal();
+};
+
+// Every gag can be repeated, but each one pays out only one ticket.
+// Hiding them again lets the next cousin have a turn on the same device.
+// Hiding the fair's tickets hides the circus ones too, as that tent shuts.
+$('again').onclick = () => {
+  for (const set of inShow() ? [SHOW] : [FAIR, SHOW]) { set.found.length = 0; save(set.store, []); }
+  if (!inShow()) save('toured', false);
+  showTickets();
+  $('clue-box').close();
+  if (!inShow()) document.querySelector('.hero').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  master('Ticket phir se chhup gaye! Next player kaun?');
+};
+
+/* ---------- Title is a harmonium ---------- */
+const NAME = [...'BAKAITPUR'];
+let nextLetter = 0;
+NAME.forEach((char, i) => {
+  const key = document.createElement('button');
+  key.type = 'button';
+  key.className = 'letter plain';
+  key.textContent = char;
+  key.setAttribute('aria-label', `${char}, sur ${i + 1}`);
+  key.onclick = () => {
+    note(i);
+    key.classList.remove('hit');
+    void key.offsetWidth;
+    key.classList.add('hit');
+    nextLetter = i === nextLetter ? nextLetter + 1 : i === 0 ? 1 : 0;
+    if (nextLetter === NAME.length) { nextLetter = 0; award('music', $('title')); }
+  };
+  key.onanimationend = () => key.classList.remove('hit');
+  $('title').append(key);
+});
+
+/* ---------- Sun ---------- */
+let sunTaps = 0;
+$('sun').onclick = () => {
+  sunTaps++;
+  play('boing');
+  if (sunTaps % 3) {
+    $('sun').classList.remove('cool');
+    say($('sun'), sunTaps % 3 === 1 ? 'Arre, garam hoon main!' : 'Ek baar aur chhua na...');
+  } else {
+    $('sun').classList.add('cool');
+    say($('sun'), 'Ab theek hai. Style mein.');
+    award('sun', $('sun'));
+  }
+};
+
+/* ---------- The rope nobody should pull ---------- */
+async function collapse() {
+  const tent = $('bigtop');
+  if (tent.classList.contains('down')) return;
+  tent.classList.add('down');
+  await wait(calm ? 0 : 480);
+  play('thud');
+  if (!calm) {
+    document.querySelector('main').animate(
+      [{ transform: 'translateY(0)' }, { transform: 'translateY(9px)' }, { transform: 'translateY(-5px)' }, { transform: 'translateY(0)' }],
+      { duration: 320 });
+  }
+  setTimeout(() => {
+    tent.classList.remove('down');
+    play('boing');
+  }, 5200);
+}
+const SCOLDINGS = [
+  'Likha tha na, MAT KHEENCHNA! Ruko, phir se khada karte hain.',
+  'Phir se? Padhna nahi aata ya sunna nahi aata?',
+  'Ab tent lagane ke paise aapse lenge.',
+  'Theek hai, kheencho. Hum bhi kahan rukne wale hain.',
+];
+let pulls = 0;
+$('rope').onclick = async () => {
+  await collapse();
+  master(SCOLDINGS[pulls++ % SCOLDINGS.length]);
+  await wait(900);
+  award('tent', $('bigtop'));
+};
+
+/* ---------- Guard ---------- */
+const guard = $('guard');
+const GRUMBLES = ['Hmm... paanch minute aur...', 'Mummy, aaj school nahi jaana...', 'Kaun hai? Kal aana!', 'Aakhri baar bol raha hoon...'];
+let pokes = 0;
+let chasing = false;
+const pointer = { x: innerWidth / 2, y: innerHeight / 2 };
+for (const type of ['pointermove', 'pointerdown']) {
+  addEventListener(type, (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+}
+
+guard.onclick = () => {
+  if (chasing) return;
+  guard.classList.remove('poked');
+  void guard.offsetWidth;
+  guard.classList.add('poked');
+  if (pokes < GRUMBLES.length) {
+    play('tap');
+    say(guard, GRUMBLES[pokes++]);
+    return;
+  }
+  pokes = 0;
+  chase();
+};
+
+async function chase() {
+  chasing = true;
+  const home = guard.getBoundingClientRect();
+  guard.classList.replace('asleep', 'awake');
+  guard.classList.remove('poked');
+  play('whistle');
+  say(guard, 'RUK! Abhi batata hoon!', 1000);
+  await wait(900);
+  let caught = calm;
+  if (!calm) {
+    guard.style.width = home.width + 'px';
+    guard.classList.add('chasing');
+    caught = await run(home);
+  }
+  say(guard, caught ? 'Pakda gaya! Ye lo, ticket lo aur sone do.' : 'Haanf... haanf... le jao ticket. Sone do.', 2600);
+  award('guard', guard);
+  await wait(2600);
+  guard.classList.remove('chasing');
+  guard.classList.replace('awake', 'asleep');
+  guard.style.width = guard.style.transform = '';
+  chasing = false;
+}
+
+function run(home) {
+  return new Promise((done) => {
+    let x = home.left, y = home.top, last = performance.now();
+    const began = last;
+    const step = (now) => {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      const dx = pointer.x - home.width / 2 - x, dy = pointer.y - home.height / 2 - y;
+      const gap = Math.hypot(dx, dy);
+      const move = Math.min(gap, 360 * dt);
+      if (gap > 1) { x += (dx / gap) * move; y += (dy / gap) * move; }
+      guard.style.transform = `translate(${x}px, ${y}px) rotate(${Math.sin(now / 70) * 5}deg)`;
+      if (gap < 40 && now - began > 1200) return done(true);
+      if (now - began > 8000) return done(false);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- Goat ---------- */
+const goat = $('goat');
+const cta = $('cta');
+let goatBusy = false;
+let hasButton = false;
+let goatX = 0;
+let boredTimer;
+
+async function walkTo(x, y) {
+  const from = goatX;
+  goatX = x;
+  goat.classList.add('walking');
+  await goat.animate(
+    [{ transform: `translate(${from}px, ${y}px)` }, { transform: `translate(${x}px, ${y}px)` }],
+    { duration: calm ? 1 : (Math.abs(x - from) / 210) * 1000, fill: 'forwards' }).finished;
+  goat.classList.remove('walking');
+}
+const goatY = () => {
+  const box = $('bigtop').getBoundingClientRect();
+  return box.bottom + scrollY - goat.offsetHeight + 4;
+};
+
+async function goatVisit() {
+  if (goatBusy || busy() || $('bigtop').classList.contains('down')) return false;
+  goatBusy = true;
+  goat.hidden = false;
+  goatX = -goat.offsetWidth;
+  const spot = cta.getBoundingClientRect();
+  await walkTo(spot.left - goat.offsetWidth * 0.78, goatY());
+  goat.classList.add('eating');
+  play('crunch');
+  await wait(700);
+  hasButton = true;
+  cta.classList.add('eaten');
+  $('bitten').hidden = false;
+  play('crunch');
+  await wait(600);
+  goat.classList.remove('eating');
+  goat.classList.add('full');
+  say(goat, 'Mmm... kurkura.');
+  await walkTo(Math.min(spot.right + 10, innerWidth - goat.offsetWidth - 8), goatY());
+  // Nobody has to play along: she gives it back by herself.
+  if (hasButton) boredTimer = setTimeout(() => giveBack(false), 14000);
+  return true;
+}
+
+async function giveBack(clicked) {
+  if (!hasButton) return;
+  hasButton = false;
+  clearTimeout(boredTimer);
+  play('burp');
+  goat.classList.remove('full');
+  $('bitten').hidden = true;
+  cta.classList.remove('eaten');
+  cta.classList.add('back');
+  setTimeout(() => cta.classList.remove('back'), 700);
+  say(goat, clicked ? 'BUUURP!' : 'Taste nahi aaya. Wapas lo.');
+  if (clicked) award('goat', goat);
+  await wait(900);
+  await walkTo(innerWidth, goatY());
+  goat.hidden = true;
+  goatBusy = false;
+}
+goat.onclick = () => giveBack(true);
+
+// She turns up uninvited until her ticket is won, then only once per visit.
+async function goatLater(ms) {
+  await wait(ms);
+  const seen = cta.getBoundingClientRect();
+  const visible = seen.top > 0 && seen.bottom < innerHeight && !document.hidden;
+  const came = visible && await goatVisit();
+  if (came && FAIR.found.includes('goat')) return;
+  goatLater(came ? 60000 : 4000);
+}
+goatLater(8000);
+
+/* ---------- Name and entrance ---------- */
+let player = load('player', '');
+const showPlayer = () => {
+  document.querySelector('.cta-text').textContent = player || 'Ticket kato';
+  cta.setAttribute('aria-label', player ? `${player}, apna ticket badlo` : 'Ticket kato');
+};
+cta.onclick = () => {
+  play('tap');
+  askWho({
+    title: 'Apna ticket kato', button: 'Ticket lo', taken: takenFaces(),
+    go: async (name, who) => {
+      await changeFace(who, name);
+      player = name;
+      showPlayer();
+      setTimeout(entrance, 60); // after the box has closed
+    },
+  });
+};
+
+function flowers() {
+  if (calm) return;
+  for (let i = 0; i < 34; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.innerHTML = art.flowerArt();
+    el.style.left = Math.random() * 100 + 'vw';
+    document.body.append(el);
+    el.animate(
+      [{ transform: 'none' }, { transform: `translate(${Math.random() * 160 - 80}px, ${innerHeight + 120}px) rotate(${Math.random() * 720}deg)` }],
+      { duration: 2400 + Math.random() * 2200, delay: Math.random() * 1200, easing: 'ease-in', fill: 'both' },
+    ).finished.then(() => el.remove());
+  }
+}
+
+function entrance() {
+  const key = player.toLowerCase();
+  const special = Object.hasOwn(COUSINS, key) ? COUSINS[key] : null;
+  play('fanfare');
+  if (special) {
+    master(`${special.title}! ${special.line}`, 7000);
+    if (special.entrance === 'tent') collapse();
+    else if (special.entrance === 'bakri') goatVisit();
+    else flowers();
+  } else {
+    master(`Taaliyan! Entry maar rahe hain ${player}, ${pick(TITLES)}!`, 7000);
+    flowers();
+  }
+}
+
+/* ---------- People from below peek up at the games ---------- */
+const PEEKERS = [
+  ['guard', 'Bas dekh raha tha.'], ['goat', 'Button hai kya?'], ['ringmaster', 'Neeche bhi aao!'],
+  ['parrot', 'Mithu sab dekh raha hai.'], ['nana', 'Khana lag gaya?'],
+];
+let peeker = Math.floor(Math.random() * PEEKERS.length);
+const atTop = () => scrollY < 60;
+async function peekLater(ms) {
+  await wait(ms);
+  if (atTop() && !inParty() && !document.hidden && !busy()) {
+    const [who, line] = PEEKERS[peeker++ % PEEKERS.length];
+    const left = Math.random() < 0.5;
+    const face = document.createElement('button');
+    face.type = 'button';
+    face.className = `peeker plain ${who}`;
+    face.tabIndex = -1; // a passing joke, so keyboards and screen readers skip it
+    face.innerHTML = art[who]();
+    const spot = Math.random() * 12 + 3;
+    face.style.left = (left ? spot : 97 - spot) + '%';
+    face.style.translate = left ? '0' : '-100%';
+    let ducked = false;
+    face.onclick = () => {
+      if (ducked) return;
+      ducked = true;
+      play('boing');
+      say(face, line, 1500);
+      setTimeout(() => document.querySelector('.hero').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }), 700);
+    };
+    $('peek').replaceChildren(face);
+    $('peek').hidden = false;
+    await face.animate(
+      [{ transform: 'translateY(100%)' }, { transform: 'translateY(38%) rotate(-3deg)', offset: 0.14 }, { transform: 'translateY(42%) rotate(3deg)', offset: 0.5 }, { transform: 'translateY(38%) rotate(-2deg)', offset: 0.86 }, { transform: 'translateY(100%)' }],
+      { duration: 2600, easing: 'ease-in-out' }).finished;
+    $('peek').hidden = true;
+  }
+  peekLater(3500 + Math.random() * 4500);
+}
+if (!calm) peekLater(2500);
+
+/* ---------- Hay cart, wheel, signpost, balloons ---------- */
+const NANA = ['Arre! Dopahar ki neend thi.', 'Khana lag gaya kya?', 'Hamare zamane mein bakri button nahi khati thi.', 'Beta, wifi ka password kya hai?'];
+let naps = 0;
+$('cart').onclick = async () => {
+  if ($('cart').classList.contains('up')) return;
+  $('cart').classList.add('up');
+  play('boing');
+  await wait(350);
+  say($('cart'), NANA[naps++ % NANA.length]);
+  award('nana', $('cart'));
+  await wait(2600);
+  $('cart').classList.remove('up');
+};
+
+let pushes = 0;
+let slowing;
+const wheelSpeed = (rate) => $('wheel').getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(rate));
+$('wheel').onclick = () => {
+  pushes = Math.min(pushes + 1, 4);
+  play(pushes < 4 ? 'tap' : 'whistle');
+  wheelSpeed([1, 6, 16, 32, 70][pushes]);
+  say($('wheel'), ['', 'Thoda aur...', 'Aur tez!', 'Aur teeeez!', 'ROKO! ROKO! Samose bahar aa jayenge!'][pushes]);
+  if (pushes === 4) award('wheel', $('wheel'));
+  clearTimeout(slowing);
+  slowing = setTimeout(() => { pushes = 0; wheelSpeed(1); }, 4200);
+};
+
+let turns = 0;
+$('signpost').onclick = () => {
+  turns++;
+  play('tap');
+  $('signpost').querySelectorAll('.plank').forEach((plank, i) => { plank.style.transform = `rotate(${turns * 360 * (i ? -1 : 1)}deg)`; });
+  say($('signpost'), turns % 2 ? 'Rasta badal gaya. Shayad.' : 'Ab pakka yahi rasta hai.');
+};
+
+let balloons = 0;
+let popped = 0;
+async function balloonLater(ms) {
+  await wait(ms);
+  const sky = document.querySelector('.hero').getBoundingClientRect();
+  if (sky.top < innerHeight * 0.4 && sky.bottom > innerHeight * 0.4 && !document.hidden && !busy()) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'balloon plain';
+    el.tabIndex = -1;
+    el.innerHTML = art.balloon(balloons++);
+    el.style.left = 4 + Math.random() * 84 + '%';
+    document.querySelector('.hero').append(el);
+    const rise = el.animate([{ transform: 'translate(0, 0)' }, { transform: 'translate(24px, -50%)', offset: 0.1 }, { transform: `translate(-20px, -${sky.height * 0.5}px)`, offset: 0.55 }, { transform: `translate(16px, -${sky.height + 170}px)` }], { duration: 11000 });
+    rise.finished.then(() => el.remove(), () => {});
+    el.onpointerdown = () => {
+      popped++;
+      play('pop');
+      say(el, popped % 5 ? 'Phatt!' : `${popped} gubbare! Gubbare wala ro raha hai.`, 1100);
+      rise.cancel();
+      el.remove();
+    };
+  }
+  balloonLater(3000 + Math.random() * 4000);
+}
+if (!calm) balloonLater(1500);
+
+/* ---------- Secret tent ---------- */
+const FORTUNES = [
+  'Aaj koi tumse poochhega "kitna khaoge?" Sach mat bolna.',
+  'Agle game mein jis par sabse kam doubt hai, wahi jhootha hai.',
+  'Ek rishtedaar poochhega ki aajkal kya kar rahe ho. Bhaago.',
+  'Tumhara charger koi aur le gaya hai. Woh isi kamre mein hai.',
+  'Aakhri samosa tumhari kismat mein hai, agar abhi utho toh.',
+  'Aaj antakshari mein tum par "th" aayega.',
+  'Jo is waqt sabse zor se hans raha hai, party wahi dega.',
+  'Mithu ko mirchi do, phir achha future milega.',
+];
+let lastFortune;
+$('secret').onclick = () => {
+  if (!complete(FAIR)) {
+    play('tap');
+    say($('secret'), `Andar se awaaz: "Pehle ${FAIR.keys.length} ticket!"`);
+    return;
+  }
+  if (load('toured', false)) tour(); else finale();
+};
+function tour() {
+  save('toured', true);
+  openShow(award, () => { play('tap'); $('parrot-box').showModal(); }, leaveShow);
+  showTickets();
+}
+function leaveShow() {
+  closeShow();
+  showTickets();
+  $('secret').focus({ preventScroll: true });
+}
+addEventListener('entertent', () => { if (inShow()) { closeShow(); showTickets(); } });
+
+// Everyone comes out to dance for whoever found all the tickets.
+function finale() {
+  const all = inShow();
+  $('finale-count').textContent = all ? '14/14 ticket!' : '7/7 ticket!';
+  $('finale-text').textContent = all ? 'Aapke crown mein heere lag gaye. Party mein sab jalenge.' : 'Crown ab hamesha aapka! Aur andar 7 ticket aur chhupe hain...';
+  $('to-show').hidden = all;
+  $('to-cert').classList.toggle('quiet', !all);
+  const name = load('player', '');
+  const did = all ? 'poora circus loot liya!' : 'poora Bakaitpur hila diya!';
+  $('finale-title').textContent = name ? `${name} ne ${did}` : did[0].toUpperCase() + did.slice(1);
+  $('dancers').replaceChildren(...CHARACTERS.map((c, i) => {
+    const el = face(c.id, all ? 2 : Number(c.id === load('face', '')));
+    el.style.setProperty('--i', i);
+    return el;
+  }));
+  $('finale-box').showModal();
+  play('fanfare');
+  shower(70, $('finale-box'));
+}
+$('to-cert').onclick = () => { $('finale-box').close(); showCertificate(); };
+$('to-show').onclick = () => { $('finale-box').close(); tour(); };
+$('mithu-cert').onclick = () => { $('parrot-box').close(); showCertificate(); };
+$('draw').onclick = () => {
+  lastFortune = pick(FORTUNES.filter((line) => line !== lastFortune));
+  $('fortune').textContent = lastFortune;
+  play('boing');
+  $('parrot').classList.remove('draw');
+  void $('parrot').offsetWidth;
+  $('parrot').classList.add('draw');
+};
+
+/* ---------- Bored ringmaster ---------- */
+const TAUNTS = [
+  'So gaye kya? Chowkidar ki job khaali hai.',
+  'Itni der mein toh bakri ne do button aur kha liye.',
+  'Hum yahan circus chala rahe hain, aur aap deewar dekh rahe hain.',
+  'Ticket free hai. Sharm bhi free hai. Dono le lo.',
+  'Cousins ko bulao. Akele circus dekhne kaun aata hai?',
+];
+let taunt = 0;
+let idleTimer;
+function active() {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (!busy() && !document.hidden && !atTop()) master(TAUNTS[taunt++ % TAUNTS.length], 6000);
+    active();
+  }, 25000);
+}
+for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(type, active, { passive: true });
+
+/* ---------- Small things ---------- */
+const showSound = () => {
+  $('sound').textContent = soundOn() ? 'Awaaz: on' : 'Awaaz: off';
+  $('sound').setAttribute('aria-pressed', soundOn());
+};
+$('sound').onclick = () => { toggleSound(); showSound(); play('tap'); };
+for (const button of document.querySelectorAll('[data-close]')) button.onclick = () => button.closest('dialog').close();
+
+showSound();
+showTickets();
+showPlayer();
+active();
+
+// The ringmaster greets people when they reach the big tent, not over the games.
+new IntersectionObserver((seen, watcher) => {
+  if (!seen[0].isIntersecting) return;
+  watcher.disconnect();
+  if (!busy()) master(player ? `Phir aa gaye, ${player}? Circus ka level badh gaya.` : 'Aaiye, aaiye! Rassi ko haath mat lagana.', 4500);
+}, { threshold: 1 }).observe(document.querySelector('.entry'));
+
