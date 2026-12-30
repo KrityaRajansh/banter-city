@@ -11,7 +11,7 @@ There are also hidden tickets. Find all seven in the fair and the scenery change
 
 ## Run it
 
-Needs Node 20 or newer. There is nothing to install.
+Needs Node 22.13 or newer. There is nothing to install.
 
 ```
 npm start
@@ -22,6 +22,7 @@ Open http://localhost:3000. Phones on the same Wi-Fi can join by scanning the QR
 ## How it is made
 
 - `server.js` and `party/` hold the parties, rules and scores, in memory. Secrets never leave the server early.
+- `party/database.js` keeps a family's names and results in one SQLite file, `data/bakaitpur.db`. SQLite comes with Node. That file is never uploaded here.
 - `public/` is plain HTML, CSS and JavaScript, with no framework and no build step.
 - Every drawing is SVG made in code (`public/js/art.js`), and every sound effect is made in the browser.
 - Song previews come from Apple's iTunes Search API.
