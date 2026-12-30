@@ -62,7 +62,11 @@ function finish(game, room, end) {
   for (const [id, vote] of game.votes) if (id !== game.liar.id && vote === game.liar.id) game.gains[id] = RIGHT;
   if (end === 'escaped') game.gains[game.liar.id] = ESCAPED;
   if (end === 'stolen') game.gains[game.liar.id] = STOLEN;
-  for (const player of room.players) player.total += game.gains[player.id] ?? 0;
+  room.finish(game.order.map((o) => {
+    const points = game.gains[o.id] ?? 0;
+    const facts = o.id !== game.liar.id ? { spotted: points ? 1 : 0 } : { liar: 1, escaped: end === 'escaped' ? 1 : 0 };
+    return { ...o, points, won: points > 0, facts };
+  }));
 }
 
 function act(game, player, msg, isHost, room) {

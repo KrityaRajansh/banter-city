@@ -36,7 +36,8 @@ function finish(game, room) {
     }
   }
   game.board = [...points.values()].sort((a, b) => b.points - a.points);
-  for (const player of room.players) player.total += points.get(player.id)?.points ?? 0;
+  const best = game.board[0]?.points;
+  room.finish(game.board.map((r) => ({ ...r, won: best > 0 && r.points === best, facts: { right: r.right, fooled: r.fooled } })));
   game.luck = crypto.randomInt(1000); // picks the winner's line
   game.phase = 'final';
 }

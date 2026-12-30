@@ -1,10 +1,13 @@
 // The party. People join once, then play any number of games together.
-// Everything lives in memory: when a party ends, it is gone.
+// A party lives in memory: when it ends, it is gone. Only a family's results are
+// kept, in the database.
 const crypto = require('crypto');
+const database = require('./database.js');
 const FACES = require('./faces.js');
 
 // Each game exports: min, start(room), act(game, player, msg, isHost, room), view(game, player, room),
-// and left(game, player, room) for when someone leaves in the middle
+// and left(game, player, room) for when someone leaves in the middle.
+// When a game ends it calls room.finish(rows), which counts the points and saves them.
 const GAMES = { gaana: require('./games/gaana.js'), jhootha: require('./games/jhootha.js') };
 
 const MAX_PLAYERS = FACES.length;
@@ -52,13 +55,42 @@ function addPlayer(room, rawName, face) {
   return player;
 }
 
-function create(name, face, game) {
+// The one place where results are counted and saved, for every game.
+// rows: [{ id, name, face, points, won, facts }]
+function finish(room, rows) {
+  for (const player of room.players) player.total += rows.find((r) => r.id === player.id)?.points ?? 0;
+  if (!room.family) return;
+  try {
+    database.saveGame(room.family.id, room.playing, rows.filter((r) => !/^Dummy \d+$/.test(r.name)));
+  } catch (err) {
+    console.error('Could not save the game:', err); // the party goes on
+  }
+}
+
+function findFamily(code) {
+  const family = database.findFamily(code);
+  if (!family) throw new Oops('Is code ki koi family nahi mili.', 404);
+  return family;
+}
+// A party can belong to a family: an old one, by its code, or a new one, by its name.
+function familyFor({ familyCode, familyName }) {
+  if (familyCode) return findFamily(familyCode);
+  if (familyName === undefined) return null;
+  const name = cleanName(familyName);
+  if (!name) throw new Oops('Family ka naam toh likho.');
+  return { name };
+}
+
+function create({ name, face, game, ...rest }) {
   if (rooms.size >= MAX_ROOMS) throw new Oops('Abhi bahut bheed hai. Thodi der mein aana.', 503);
   const room = { code: newCode(), players: [], host: null, choice: Object.hasOwn(GAMES, game) ? game : 'gaana', playing: null, game: null, reading: null, timers: {} };
+  room.finish = (rows) => finish(room, rows);
+  const family = familyFor(rest);
   const player = addPlayer(room, name, face);
+  room.family = family && !family.id ? database.addFamily(family.name) : family; // only once nothing else can go wrong
   rooms.set(room.code, room);
   expireIfEmpty(room);
-  return { code: room.code, id: player.id, token: player.token };
+  return { code: room.code, id: player.id, token: player.token, family: room.family && { name: room.family.name, code: room.family.code } };
 }
 
 function find(code) {
@@ -67,7 +99,15 @@ function find(code) {
   return room;
 }
 
-const look = (code) => ({ taken: taken(find(code)) });
+function look(code) {
+  const room = find(code);
+  return { taken: taken(room), here: room.players.map((p) => p.name), family: room.family?.name ?? null, people: room.family ? database.people(room.family.id) : [] };
+}
+// For someone who has the family code
+function family(code) {
+  const { id, name, code: clean } = findFamily(code);
+  return { name, code: clean, people: database.people(id) };
+}
 
 function join(code, name, face) {
   const room = find(code);
@@ -93,6 +133,7 @@ function view(room, player) {
     host: room.host,
     choice: room.choice,
     playing: room.playing,
+    family: room.family?.name ?? null, // never the code: only the host's device has it
     min: GAMES[room.choice].min,
     players: room.players.map((p) => ({ id: p.id, name: p.name, face: p.face, crown: p.crown ?? 0, total: p.total, online: online(p) })),
     game: room.reading ? { phase: 'rules', step: 'rules', done: [...room.reading] }
@@ -222,4 +263,4 @@ function act(code, token, msg) {
   push(room);
 }
 
-module.exports = { create, look, join, connect, act, member, Oops };
+module.exports = { create, look, family, join, connect, act, member, Oops };
