@@ -53,7 +53,7 @@ function arrange() {
   const first = !wide;
   wide = place.clientWidth;
   rail = ground.offsetTop;
-  unit = Math.min(0.6 * high, wide * 0.67) / 300; // on a phone, one wagon fills the width
+  unit = Math.min(0.45 * high, wide * 0.55) / 300; // on a phone, one whole wagon fits the width
   loop = Math.max(LENGTH + 500, wide / unit + 600); // so the engine never meets the last coach
   for (const { el, wide: w } of cars) { el.style.width = `${w * unit}px`; el.style.height = `${300 * unit}px`; }
   place.style.setProperty('--em', `${unit * 17}px`);
