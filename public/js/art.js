@@ -85,25 +85,7 @@ const worker = (x, y, arms, happy = true, flip = 1) => `<g transform="translate(
   p(oval(-24, -66, 9), FACE, 4) + p(oval(24, -66, 9), FACE, 4) + p(oval(0, -66, 24, 23), FUR, 4) + p('M-15,-66 Q-14,-78 0,-72 Q14,-78 15,-66 Q18,-49 0,-48 Q-18,-49 -15,-66Z', FACE, 3) +
   (happy ? `<circle cx="-7" cy="-66" r="3" fill="${INK}"/><circle cx="7" cy="-66" r="3" fill="${INK}"/>` : p('M-11,-65 Q-7,-61 -3,-65 M3,-65 Q7,-61 11,-65', 'none', 3)) + p('M-8,-57 Q0,-50 8,-57', 'none', 3) +
   p('M-24,-76 Q-23,-100 0,-100 Q23,-100 24,-76 L34,-74 L-28,-74Z', HALDI, 4) + '</g>';
-const plank = (x1, y1, x2, y2, w = 11) => {
-  const len = Math.hypot(x2 - x1, y2 - y1), dx = (-(y2 - y1) / len) * w / 2, dy = ((x2 - x1) / len) * w / 2;
-  return p(`M${x1 + dx},${y1 + dy} L${x2 + dx},${y2 + dy} L${x2 - dx},${y2 - dy} L${x1 - dx},${y1 - dy}Z`, WOOD, 4);
-};
-// The next tent, half built: one hammers, one swings on the rope, one is on a tea break
-export const site = () => svg('0 0 420 330',
-  p('M210,46 L42,122 L98,122Z', RED), p('M210,46 L98,122 L154,122Z', PAPER), p('M42,122 L98,122 Q94,146 70,146 Q46,146 42,122Z', PAPER, 4), p('M98,122 L154,122 Q150,142 128,140 Q108,146 98,122Z', RED, 4),
-  plank(56, 122, 56, 320), plank(364, 122, 364, 320), plank(210, 44, 210, 320), plank(212, 48, 376, 122), plank(64, 312, 202, 150, 8),
-  plank(204, 122, 384, 122), plank(204, 226, 384, 226), plank(290, 230, 290, 320, 8),
-  p('M208,58 L208,8', 'none', 5), g('flag', p('M208,8 L250,20 L208,32Z', HALDI, 4)),
-  p('M318,216 L318,196 M306,216 L330,216', 'none', 3),
-  worker(312, 118, p('M14,-42 Q30,-34 32,-14', 'none', 7) + g('hammer', p('M-14,-42 L-40,-50', 'none', 7) + p('M-40,-34 L-40,-74', WOOD, 6) + p('M-56,-84 L-26,-84 L-26,-68 L-56,-68Z', '#8fa9b4', 4))),
-  p('M274,114 L274,104', 'none', 4),
-  worker(326, 222, p('M-14,-42 Q-32,-34 -22,-24 M14,-42 Q32,-36 24,-26', 'none', 7) + p('M-32,-42 L-14,-42 L-17,-20 L-29,-20Z', '#c9733a', 3.5), false),
-  g('steam', p('M299,172 Q293,164 299,156 M307,170 Q301,162 307,154', 'none', 2.5)),
-  g('hoist', p('M134,110 L134,214', 'none', 4), p('M118,238 L150,238 L146,268 L122,268Z', RED, 4), p('M118,238 Q134,204 150,238', 'none', 3),
-    worker(134, 214, p('M-12,-42 Q-26,-76 -2,-106 M12,-42 Q28,-70 4,-96', 'none', 7))),
-  p('M236,262 L346,254 L350,298 L238,304Z', HALDI), `<g transform="rotate(-4 292 282)">${words(267, 278, 18, 'KAAM')}${words(248, 296, 18, 'CHALU HAI')}</g>`,
-);
+// A monkey at work, or asleep
 
 export const stall = {
   // A grand old arched radio. The speaker is a little stage with a microphone.
@@ -158,6 +140,34 @@ export const stall = {
     p('M88,28 Q122,70 160,34 Q198,70 232,28', 'none', 9), `<path d="M88,28 Q122,70 160,34 Q198,70 232,28" fill="none" stroke="${HALDI}" stroke-width="4.5" stroke-linecap="round"/>`,
     flower(160, 36, 13, PAPER, RED),
     p('M90,66 L230,66 L232,82 L88,82Z', HALDI, 4), p('M82,82 Q160,70 238,82 Q240,98 224,98 Q160,86 96,98 Q80,98 82,82Z', INK, 3), '</g>'),
+  // The mela police: a wanted poster that looks like nobody, the real chor right
+  // next to it, and a havaldar on his ninth chai
+  chor: () => svg('0 0 320 330', '<g transform="translate(17 38) scale(.89)">',
+    // Walls and roof
+    p('M34,122 L286,122 L286,322 L34,322Z', '#f3dfb0'), p('M34,284 L286,284 L286,322 L34,322Z', '#2c5f78', 4),
+    p('M10,128 L48,70 L272,70 L310,128Z', RED), range(6, (i) => p(`M${72 + i * 35},72 L${50 + i * 44},126`, 'none', 3)),
+    // Siren
+    p('M226,70 L270,70 L268,58 L228,58Z', PAPER, 4), g('siren', p('M232,58 Q232,28 248,28 Q264,28 264,58Z', RED, 4), p('M241,52 Q241,38 247,37', 'none', 3)),
+    g('beam', p('M226,40 L204,32 M228,28 L212,12 M248,18 L248,-4 M268,28 L284,12 M270,40 L292,32', 'none', 5)),
+    // The havaldar
+    g('havaldar', worker(120, 72, p('M-14,-42 Q-32,-34 -22,-24 M14,-42 Q32,-36 24,-26', 'none', 7) + p('M18,-44 L36,-44 L34,-24 L20,-24Z', '#c9733a', 3.5), false),
+      p('M97,-2 Q98,-24 120,-26 Q142,-24 143,-2 Q120,-10 97,-2Z', '#c79b52', 4), p('M94,2 Q120,-14 148,2 L146,8 Q120,-4 96,8Z', '#6a4a26', 3.5), p(oval(120, -13, 5), HALDI, 3)),
+    p('M168,34 Q162,26 168,18 M178,34 Q172,26 178,18', 'none', 2.5),
+    // The lock-up, with the thief behind the bars
+    p('M50,150 L164,150 L164,276 L50,276Z', '#3b1a16'),
+    `<clipPath id="cell"><path d="M50,150 L164,150 L164,276 L50,276Z"/></clipPath><g clip-path="url(#cell)">`,
+    g('thief', p('M62,290 Q64,252 107,250 Q150,252 152,290Z', PAPER, 4), p('M66,268 L148,268', 'none', 7), p(oval(107, 212, 33, 36), '#e3a870', 4.5),
+      p('M74,196 Q76,160 107,160 Q138,160 140,196 Q107,184 74,196Z', '#4a4258', 4), p('M78,180 Q107,168 136,180', 'none', 3),
+      p('M72,198 Q90,190 107,200 Q124,190 142,198 Q140,218 122,216 Q107,214 107,208 Q107,214 92,216 Q74,218 72,198Z', INK, 3),
+      p(oval(91, 206, 8), '#fff', 3), p(oval(123, 206, 8), '#fff', 3), g('look', `<circle cx="93" cy="207" r="4" fill="${INK}"/><circle cx="125" cy="207" r="4" fill="${INK}"/>`),
+      p(oval(107, 221, 8, 7), '#c9733a', 3.5), p('M107,232 Q92,224 82,234 Q74,240 74,230 M107,232 Q122,224 132,234 Q140,240 140,230', 'none', 5), p('M97,240 Q107,246 117,238', 'none', 3.5)), '</g>',
+    range(4, (i) => p(`M${70 + i * 25},150 L${70 + i * 25},276`, 'none', 7)), p('M50,150 L164,150 L164,276 L50,276Z'),
+    [[70, 246], [145, 246]].map(([x, y]) => p(`M${x - 11},${y - 8} Q${x},${y - 14} ${x + 11},${y - 8} L${x + 10},${y + 9} Q${x},${y + 13} ${x - 10},${y + 9}Z`, '#e3a870', 4) + p(`M${x - 8},${y} L${x + 8},${y}`, 'none', 2.5)).join(''),
+    // The police artist did their best
+    g('poster', p('M184,150 L272,146 L276,268 L188,272Z', PAPER, 4), words(189, 170, 18, 'WANTED'), p(oval(228, 208, 23, 20), 'none', 3.5), p('M218,204 l6,6 M224,204 l-6,6 M234,202 L240,202', 'none', 3), p('M226,208 L222,216 L230,217', 'none', 3),
+      p('M214,222 Q228,216 246,226', 'none', 3), p('M216,190 L210,180 M228,188 L229,178 M240,190 L247,181', 'none', 3), p('M228,228 L229,250 M212,238 L246,234', 'none', 3.5), words(194, 264, 10.5, 'Inaam: 1 samosa'), p(oval(228, 150, 4), RED, 2.5)),
+    // Name board
+    p('M92,104 L228,100 L230,136 L94,140Z', HALDI, 4.5), words(103, 131, 27, 'CHOWKI'), '</g>'),
   // Small patched tent at the end of the lane
   secret: () => svg('0 0 320 330',
     p('M160,40 Q170,170 296,318 L24,318 Q150,170 160,40Z', '#7b4a7a'),

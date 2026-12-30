@@ -10,13 +10,14 @@ import { GAMES } from './games.js';
 import { CHARACTERS, face } from './characters.js';
 import { song } from './gaana.js';
 import { jhootha } from './jhootha.js';
+import { chor } from './chorsketch.js';
 import { counter, hostButton, names, progress, recheck, sure } from './pieces.js';
 import { drawFamilies, drawPeople, familyChoice, pretty, remember } from './family.js';
 import { openScores } from './scoreboard.js';
 import { drawDummies, isDummy } from './dummies.js';
 import qrcode from './qrcode.mjs';
 
-const SCREENS = { gaana: song, jhootha }; // one entry per finished game
+const SCREENS = { gaana: song, jhootha, chor }; // one entry per finished game
 const gameById = (id) => GAMES.find((g) => g.id === id);
 
 let seat = null;   // { code, id, token }: this device's place in a party
@@ -208,23 +209,6 @@ for (const game of GAMES) {
   tents.set(game.id, { tent, stall, enter });
   row.append(tent);
 }
-// The monkeys at the end of the row are building the next one.
-const EXCUSES = [
-  'Naya game ban raha hai. Banana break ke baad.', 'Bas do din aur! Pichhle saal bhi yahi bola tha.', 'Andar kya hai? Secret hai. Humein bhi nahi pata.',
-  'Hammer mera hai, ungli bhi meri thi. Aah!', 'Engineer sahab chai pe hain.', 'Plan ulta pakda tha. Phir se shuru.',
-];
-let excuse = 0;
-const works = h('button', { type: 'button', className: 'stall works plain' },
-  h('span', { innerHTML: art.site() }),
-  h('span', { className: 'hoarding' }, h('b', {}, 'Naye games'), h('small', {}, 'Bandar kaam par lage hain')));
-works.onclick = () => {
-  play('thud');
-  say(works, EXCUSES[excuse++ % EXCUSES.length], 2800);
-  works.classList.remove('hurry');
-  void works.offsetWidth;
-  works.classList.add('hurry');
-};
-row.append(h('div', { className: 'tent' }, works));
 const hostName = () => state.players.find((p) => p.id === state.host).name;
 
 // Arrows appear only when there are more tents than fit.
