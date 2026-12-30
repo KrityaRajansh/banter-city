@@ -7,7 +7,6 @@ const FACES = require('./faces.js');
 
 // Each game exports: min, start(room), act(game, player, msg, isHost, room), view(game, player, room),
 // and left(game, player, room) for when someone leaves in the middle.
-// act returns a problem to show, or false if nobody else needs to hear about it.
 // A game that moves on by itself calls room.push().
 // When a game ends it calls room.finish(rows), which counts the points and saves them.
 const GAMES = { gaana: require('./games/gaana.js'), jhootha: require('./games/jhootha.js'), chor: require('./games/chor.js') };
@@ -276,7 +275,6 @@ function act(code, token, msg) {
       if (!room.game) throw new Oops('Abhi koi game nahi chal raha.', 409);
       const problem = GAMES[room.playing].act(room.game, player, msg, isHost, room);
       if (problem) throw new Oops(problem);
-      if (problem === false) return;
     }
   }
   push(room);

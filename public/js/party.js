@@ -10,7 +10,7 @@ import { GAMES } from './games.js';
 import { CHARACTERS, face } from './characters.js';
 import { song } from './gaana.js';
 import { jhootha } from './jhootha.js';
-import { chor } from './chorsketch.js';
+import { chor } from './chorpakdo.js';
 import { counter, hostButton, names, progress, recheck, sure } from './pieces.js';
 import { drawFamilies, drawPeople, familyChoice, pretty, remember } from './family.js';
 import { openScores } from './scoreboard.js';

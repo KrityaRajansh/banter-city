@@ -16,7 +16,7 @@ const TITLES = {
   caught: (n) => `${n} chor pakde`,
   alone: (n) => `${n} chor akele pakde`,
   helped: (n) => `Gawah bankar ${n} baar chor pakadwaya`,
-  funny: (n) => `${n} baar sabse funny sketch`,
+  fastest: (n) => `${n} baar sabse tez pakda`,
   fooled: (n) => `${n} baar sabko ullu banaya`,
 };
 const day = (time) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });

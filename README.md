@@ -6,7 +6,7 @@ A hand-painted circus where cousins play party games together. One person starts
 
 - **Kiska Gaana?** Everyone secretly picks a song. It plays, and you guess who chose it.
 - **Kaun Hai Jhootha?** Everyone gets the same secret word, except one person who has to bluff.
-- **Chor Ka Sketch** One witness sees a thief for ten seconds and describes the face. The others draw it, then find the thief among six lookalikes.
+- **Chor Pakdo!** One witness sees a thief for ten seconds and describes the face out loud. The others get one chance to find the thief among six lookalikes.
 
 A party can belong to a family. Then every finished game counts towards the family scoreboard, which is there again on the next game night. A family is opened with its code, and can be deleted with everything in it.
 
