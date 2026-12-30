@@ -57,11 +57,11 @@ function json(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-async function body(req) {
+async function body(req, most = 4096) {
   let text = '';
   for await (const chunk of req) {
     text += chunk;
-    if (text.length > 4096) throw new rooms.Oops('Bahut lamba ho gaya.', 413);
+    if (text.length > most) throw new rooms.Oops('Bahut lamba ho gaya.', 413);
   }
   let data;
   try { data = JSON.parse(text); } catch { /* handled below */ }
@@ -88,7 +88,7 @@ async function api(req, res, url) {
     case 'POST family': { const b = await body(req); return json(res, 200, rooms.family(b.code)); }
     case 'POST scoreboard': return json(res, 200, rooms.scoreboard(await body(req)));
     case 'POST delete-family': { const b = await body(req); rooms.removeFamily(b.familyCode); return json(res, 200, {}); }
-    case 'POST act': { const b = await body(req); if (b.type === 'pick') await learnSong(b); rooms.act(b.code, b.token, b); return json(res, 200, {}); }
+    case 'POST act': { const b = await body(req, 30_000); if (b.type === 'pick') await learnSong(b); rooms.act(b.code, b.token, b); return json(res, 200, {}); }
     case 'GET look': return json(res, 200, rooms.look(url.searchParams.get('code')));
     case 'GET seat': rooms.member(url.searchParams.get('code'), url.searchParams.get('token')); return json(res, 200, {});
     case 'GET live': return live(req, res, url.searchParams);
