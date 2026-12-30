@@ -106,14 +106,23 @@ export const site = () => svg('0 0 420 330',
 );
 
 export const stall = {
-  // A giant radio
+  // A radio that sings: knobs for eyes, a record for a mouth, a circus roof
   gaana: () => svg('0 0 320 330',
-    p('M246,70 L292,4', 'none', 6), p(oval(293, 4, 8), RED, 4),
-    p('M92,74 Q92,34 130,34 L190,34 Q228,34 228,74', 'none', 9),
-    p('M40,72 L280,70 Q296,72 296,90 L298,318 L22,318 L24,90 Q24,72 40,72Z', RED),
-    p('M48,94 L272,92 L272,146 L48,148Z', PAPER), range(11, (i) => p(`M${66 + i * 19},${i % 5 ? 118 : 106} L${66 + i * 19},136`, 'none', 3)), p('M196,96 L190,146', 'none', 6),
-    `<path d="M196,96 L190,146" stroke="${RED}" stroke-width="3"/>`,
-    vinyl(126, 236, 72), p(oval(238, 194, 22), HALDI), p('M238,194 L250,182', 'none', 5), p(oval(238, 254, 22), HALDI), p('M238,254 L224,246', 'none', 5)),
+    g('aerial', p('M262,64 L300,-2', 'none', 6), p(oval(301, -4, 8), RED, 4)),
+    p('M36,74 L284,74 Q296,76 297,92 L300,318 L20,318 L23,92 Q24,76 36,74Z', RED),
+    p('M23,96 L44,94 L42,318 L20,318Z M276,94 L297,96 L300,318 L278,318Z', '#a5622f', 4),
+    // Station strip
+    p('M60,104 L260,103 L261,138 L59,139Z', PAPER, 4.5), range(12, (i) => p(`M${72 + i * 16},${i % 4 ? 122 : 114} L${72 + i * 16},131`, 'none', 2.5)),
+    g('tuner', p('M112,102 L112,140', 'none', 7), `<path d="M112,103 L112,139" stroke="${RED}" stroke-width="3.5"/>`),
+    // Knob eyes
+    [98, 222].map((x) => range(8, (i) => { const a = (i * Math.PI) / 4; return p(`M${x + Math.cos(a) * 26},${176 + Math.sin(a) * 26} l${Math.cos(a) * 5},${Math.sin(a) * 5}`, 'none', 5); }) + p(oval(x, 176, 27), HALDI) + p(oval(x, 176, 18), '#fff', 4)).join(''),
+    g('shifty', `<circle cx="98" cy="178" r="8.5" fill="${INK}"/><circle cx="222" cy="178" r="8.5" fill="${INK}"/><circle cx="101" cy="174" r="2.6" fill="#fff"/><circle cx="225" cy="174" r="2.6" fill="#fff"/>`),
+    p(oval(72, 224, 15, 11), PINK, 0), p(oval(248, 224, 15, 11), PINK, 0),
+    // Singing mouth
+    g('mouth', p(oval(160, 240, 57), PAPER), g('disc', p(oval(160, 240, 47), INK), [40, 32, 25].map((r) => `<path d="${oval(160, 240, r)}" fill="none" stroke="#6b5148" stroke-width="2.5"/>`).join(''), flower(160, 240, 12, PINK, HALDI))),
+    g('tune t1', p('M22,196 L22,164 L44,158 L44,188', 'none', 5), p(oval(15, 197, 8, 6), HALDI, 3.5), p(oval(37, 189, 8, 6), HALDI, 3.5)),
+    g('tune t2', p('M296,176 L296,142 Q312,148 310,164', 'none', 5), p(oval(289, 178, 8, 6), PAPER, 3.5)),
+    roof({ cx: 160, top: 14, left: 14, right: 306, eave: 74, n: 9, c1: HALDI, c2: PAPER, drop: 18 }), p(oval(160, 12, 9), MOR, 4)),
   // A nutcracker who can't tell the truth. The jaw chatters, the nose grows, and
   // the crow is from "jhooth bole kauwa kaate"
   jhootha: () => svg('0 0 320 330', '<g transform="translate(16 40) scale(.9)">',
