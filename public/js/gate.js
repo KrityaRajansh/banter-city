@@ -5,6 +5,7 @@ import { h } from './store.js';
 import { $, calm, pick, say } from './ui.js';
 import { play } from './sound.js';
 import bulbs from './gate/bulbs.js';
+import cage from './gate/cage.js';
 import basket from './gate/basket.js';
 
 const { p, oval, g, svg, range, flower, RED, HALDI, PAPER, MOR, DEEP, INK, PINK } = art;
@@ -13,7 +14,7 @@ const { p, oval, g, svg, range, flower, RED, HALDI, PAPER, MOR, DEEP, INK, PINK 
 // win(element, line) is called with what they say when they are out.
 // build() gives { root } for the ground or { onGate } for the gate itself, and
 // ready(solved), which sets the puzzle up again.
-const PUZZLES = [bulbs, basket];
+const PUZZLES = [bulbs, cage, basket];
 export const GATE_CLUES = Object.fromEntries(PUZZLES.map((x) => [x.id, x.clue]));
 
 /* ---------- Drawings ---------- */
