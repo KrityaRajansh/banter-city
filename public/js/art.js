@@ -106,23 +106,28 @@ export const site = () => svg('0 0 420 330',
 );
 
 export const stall = {
-  // A radio that sings: knobs for eyes, a record for a mouth, a circus roof
+  // A grand old arched radio. The speaker is a little stage with a microphone.
   gaana: () => svg('0 0 320 330',
-    g('aerial', p('M262,64 L300,-2', 'none', 6), p(oval(301, -4, 8), RED, 4)),
-    p('M36,74 L284,74 Q296,76 297,92 L300,318 L20,318 L23,92 Q24,76 36,74Z', RED),
-    p('M23,96 L44,94 L42,318 L20,318Z M276,94 L297,96 L300,318 L278,318Z', '#a5622f', 4),
-    // Station strip
-    p('M60,104 L260,103 L261,138 L59,139Z', PAPER, 4.5), range(12, (i) => p(`M${72 + i * 16},${i % 4 ? 122 : 114} L${72 + i * 16},131`, 'none', 2.5)),
-    g('tuner', p('M112,102 L112,140', 'none', 7), `<path d="M112,103 L112,139" stroke="${RED}" stroke-width="3.5"/>`),
-    // Knob eyes
-    [98, 222].map((x) => range(8, (i) => { const a = (i * Math.PI) / 4; return p(`M${x + Math.cos(a) * 26},${176 + Math.sin(a) * 26} l${Math.cos(a) * 5},${Math.sin(a) * 5}`, 'none', 5); }) + p(oval(x, 176, 27), HALDI) + p(oval(x, 176, 18), '#fff', 4)).join(''),
-    g('shifty', `<circle cx="98" cy="178" r="8.5" fill="${INK}"/><circle cx="222" cy="178" r="8.5" fill="${INK}"/><circle cx="101" cy="174" r="2.6" fill="#fff"/><circle cx="225" cy="174" r="2.6" fill="#fff"/>`),
-    p(oval(72, 224, 15, 11), PINK, 0), p(oval(248, 224, 15, 11), PINK, 0),
-    // Singing mouth
-    g('mouth', p(oval(160, 240, 57), PAPER), g('disc', p(oval(160, 240, 47), INK), [40, 32, 25].map((r) => `<path d="${oval(160, 240, r)}" fill="none" stroke="#6b5148" stroke-width="2.5"/>`).join(''), flower(160, 240, 12, PINK, HALDI))),
-    g('tune t1', p('M22,196 L22,164 L44,158 L44,188', 'none', 5), p(oval(15, 197, 8, 6), HALDI, 3.5), p(oval(37, 189, 8, 6), HALDI, 3.5)),
-    g('tune t2', p('M296,176 L296,142 Q312,148 310,164', 'none', 5), p(oval(289, 178, 8, 6), PAPER, 3.5)),
-    roof({ cx: 160, top: 14, left: 14, right: 306, eave: 74, n: 9, c1: HALDI, c2: PAPER, drop: 18 }), p(oval(160, 12, 9), MOR, 4)),
+    g('aerial', p('M244,74 L296,2', 'none', 6), p(oval(297, 0, 8), HALDI, 4)),
+    // Wooden case with a gold edge
+    p('M28,318 L28,152 Q30,22 160,16 Q290,22 292,152 L292,318Z', '#9c4a24', 6),
+    p('M46,318 L46,154 Q50,38 160,33 Q270,38 274,154 L274,318Z', HALDI, 4), p('M55,318 L55,156 Q60,48 160,43 Q260,48 265,156 L265,318Z', '#7d3318', 4),
+    // The stage
+    p('M80,206 L80,150 Q84,68 160,63 Q236,68 240,150 L240,206Z', '#f6c64a'),
+    range(9, (i) => { const a = Math.PI * (0.1 + i * 0.1); return p(`M${160 - Math.cos(a) * 34},${190 - Math.sin(a) * 34} L${160 - Math.cos(a) * 76},${194 - Math.sin(a) * (92 + 28 * Math.sin(a))}`, 'none', 3); }),
+    g('mic', p('M160,160 L160,204', 'none', 7), p('M138,204 L182,204', 'none', 7), p('M138,140 Q138,166 160,166 Q182,166 182,140', 'none', 5),
+      p('M143,112 Q143,92 160,92 Q177,92 177,112 L177,138 Q177,156 160,156 Q143,156 143,138Z', '#dfe6e4'), p('M144,112 L176,112 M144,124 L176,124 M144,136 L176,136', 'none', 3.5)),
+    g('drape left', p('M80,206 L80,150 Q84,68 160,63 Q146,112 112,132 Q122,170 106,206Z', RED), p('M94,204 Q102,170 96,134 M104,122 Q126,100 138,72', 'none', 3), p('M84,140 Q100,146 114,132', 'none', 7), p('M84,140 Q100,146 114,132', 'none', 0)),
+    g('drape right', p('M240,206 L240,150 Q236,68 160,63 Q174,112 208,132 Q198,170 214,206Z', RED), p('M226,204 Q218,170 224,134 M216,122 Q194,100 182,72', 'none', 3), p('M236,140 Q220,146 206,132', 'none', 7)),
+    // Dial, knobs and keys
+    p('M104,224 L216,224 Q224,224 224,232 L224,252 Q224,260 216,260 L104,260 Q96,260 96,252 L96,232 Q96,224 104,224Z', PAPER, 4.5),
+    range(9, (i) => p(`M${108 + i * 13},${i % 4 ? 246 : 240} L${108 + i * 13},254`, 'none', 2.5)), g('tuner', p('M116,226 L116,258', RED, 4)),
+    [76, 244].map((x) => p(oval(x, 242, 15), HALDI, 4.5) + g(`knob k${x}`, p(`M${x},242 L${x},231`, 'none', 4))).join(''),
+    range(6, (i) => p(`M${100 + i * 20},270 L${118 + i * 20},270 L${118 + i * 20},288 L${100 + i * 20},288Z`, i === 2 ? RED : PAPER, 3.5)),
+    // Crest on top
+    p('M118,28 Q160,-14 202,28 Q160,16 118,28Z', HALDI, 4.5), flower(160, 14, 12, PAPER, RED),
+    g('tune t1', p('M20,96 L20,62 L44,56 L44,88', 'none', 5), p(oval(13, 97, 8, 6), HALDI, 3.5), p(oval(37, 89, 8, 6), HALDI, 3.5)),
+    g('tune t2', p('M306,120 L306,84 Q322,90 320,108', 'none', 5), p(oval(299, 122, 8, 6), PAPER, 3.5))),
   // A nutcracker who can't tell the truth. The jaw chatters, the nose grows, and
   // the crow is from "jhooth bole kauwa kaate"
   jhootha: () => svg('0 0 320 330', '<g transform="translate(16 40) scale(.9)">',

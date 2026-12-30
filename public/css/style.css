@@ -77,20 +77,26 @@ button, input { font: inherit; color: inherit; }
 .stall:is(:hover, .poked) .nose { transform: scaleX(1.5); }
 .stall:is(:hover, .poked) .crow { transform: translate(56px, -2px); }
 .poked .jaw { animation: chatter 1.4s linear; }
-/* The radio: the record turns, and it bursts into song when touched */
-.stall :is(.aerial, .tuner, .mouth, .disc, .tune) { transform-box: view-box; }
-.aerial { transform-origin: 262px 64px; animation: aerial 1.8s ease-in-out infinite alternate; }
+/* The radio: the dial wanders, the curtains breathe, and it sings when touched */
+.stall :is(.aerial, .tuner, .mic, .drape, .knob, .tune) { transform-box: view-box; }
+.aerial { transform-origin: 244px 74px; animation: aerial 1.8s ease-in-out infinite alternate; }
 .tuner { animation: tuner 9s ease-in-out infinite alternate; }
-.stall :is(.mouth, .disc) { transform-origin: 160px 240px; }
-.stall .disc { animation: spin 5s linear infinite; }
-.stall .mouth { animation: sing .5s ease-in-out infinite alternate; }
+.mic { transform-origin: 160px 204px; }
+.drape { transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.drape.left { transform-origin: 80px 140px; }
+.drape.right { transform-origin: 240px 140px; }
+.k76 { transform-origin: 76px 242px; animation: aerial 3s ease-in-out infinite alternate; }
+.k244 { transform-origin: 244px 242px; }
+.knob { transition: transform .6s; }
 .tune { opacity: 0; }
+.stall:is(:hover, .poked) .drape { transform: scaleX(.72); }
+.stall:is(:hover, .poked) .k244 { transform: rotate(140deg); }
+.stall:is(:hover, .poked) .mic { animation: aerial .4s ease-in-out infinite alternate; }
 .stall:is(:hover, .poked) .tune { animation: tune 1.3s ease-out infinite; }
 .stall:is(:hover, .poked) .t2 { animation-delay: .4s; }
 @keyframes aerial { from { transform: rotate(-4deg); } to { transform: rotate(6deg); } }
-@keyframes tuner { 20% { transform: translateX(40px); } 45% { transform: translateX(18px); } 70%, 100% { transform: translateX(128px); } }
-@keyframes sing { to { transform: scale(1.05, .95); } }
-@keyframes tune { 0% { opacity: 0; transform: translateY(20px); } 25%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-70px) rotate(6deg); } }
+@keyframes tuner { 20% { transform: translateX(34px); } 45% { transform: translateX(14px); } 70%, 100% { transform: translateX(92px); } }
+@keyframes tune { 0% { opacity: 0; transform: translateY(20px); } 25%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60px) rotate(6deg); } }
 @keyframes chatter { 0%, 62%, 70%, 78%, 86%, 100% { transform: none; } 66%, 74%, 82% { transform: translateY(13px); } }
 @keyframes shifty { 0%, 30%, 100% { transform: translateX(-6px); } 38%, 88% { transform: translateX(6px); } }
 @keyframes hammer { from { transform: rotate(24deg); } to { transform: rotate(-22deg); } }
