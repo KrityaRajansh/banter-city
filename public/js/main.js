@@ -42,7 +42,7 @@ const SHOW_CLUES = {
   hat: ['Topi mein jo hai, use kheenchte raho.', 'Topi se bakri nikali'],
   ghost: ['Kuch log sirf andhere mein dikhte hain.', 'Bhoot ko pakda'],
   crowd: ['Public bore ho rahi hai. Ek side se doosri side, sabko uthao.', 'Public se wave karwayi'],
-  tester: ['Taakat nahi, timing chahiye. Dabaye rakho, sahi time par chhodo.', 'Ghanti bajayi'],
+  tester: ['Taakat nahi, timing chahiye. Dabaye rakho, sahi time par haath hatao.', 'Ghanti bajayi'],
   lifter: ['1000 kilo? Sach mein? Ungli karke dekho.', 'Pehelwan ki pol kholi'],
   monkey: ['Jab do jhoole paas aayein, tab bandar ko bolo.', 'Bandar ko jump karwaya'],
 };

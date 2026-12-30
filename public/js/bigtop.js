@@ -49,7 +49,7 @@ left.append(monkey);
 const gun = act('cannon', 'Top', cannon());
 const cap = act('hat', 'Jaadu ki topi', h('span', { className: 'rabbit', innerHTML: goat() }), h('span', { className: 'cloths', innerHTML: cloths() }), h('span', { className: 'cap', innerHTML: magicHat() }));
 const lifter = act('lifter', 'Samosa pehelwan, 1000 kilo ke saath', face('samosa'), h('span', { className: 'barbell', innerHTML: barbell() }));
-const hammer = act('tester', 'Taakat ka meter. Dabaye rakho, phir chhodo.', tester());
+const hammer = act('tester', 'Taakat ka meter. Dabaye rakho, phir haath hatao.', tester());
 const mithu = act('mithu', 'Mithu Maharaj: future aur certificate', h('span', { innerHTML: parrot() }), h('span', { className: 'hoarding' }, h('b', {}, 'Mithu Maharaj'), h('small', {}, 'Future dekho')));
 const ghost = act('ghost', 'Bhoot', face('bhoot'));
 ghost.hidden = true;
