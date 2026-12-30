@@ -11,6 +11,7 @@ import { CHARACTERS, face } from './characters.js';
 import { song } from './gaana.js';
 import { jhootha } from './jhootha.js';
 import { counter, hostButton, names, progress, recheck, sure } from './pieces.js';
+import { drawFamilies, drawPeople, familyChoice, pretty, remember } from './family.js';
 import { drawDummies, isDummy } from './dummies.js';
 import qrcode from './qrcode.mjs';
 
@@ -77,7 +78,7 @@ function leaveSeat(why) {
   drop('party');
   seat = state = null;
   document.body.classList.remove('lost');
-  for (const id of ['mate-box', 'invite-box', 'who-box', 'rules-box', 'sure-box']) $(id).close();
+  for (const id of ['mate-box', 'invite-box', 'code-box', 'who-box', 'rules-box', 'sure-box']) $(id).close();
   history.replaceState(null, '', '/');
   draw();
   notice(why);
@@ -85,14 +86,17 @@ function leaveSeat(why) {
 
 /* ---------- Who are you? Name and character ---------- */
 let whoGo;
-export function askWho({ title, button, taken = [], go }) {
+export function askWho({ title, button, taken = [], family = null, people = [], here = [], go }) {
   whoGo = go;
   $('who-title').textContent = title;
   $('who-go').textContent = button;
   $('who-error').textContent = '';
   $('who-name').value = load('player', '');
   drawFaces(taken);
+  drawFamilies(family);
+  if (!family) drawPeople(people, here);
   $('who-box').showModal();
+  $('who-box').scrollTop = 0;
 }
 function drawFaces(taken) {
   const free = CHARACTERS.filter((c) => !taken.includes(c.id));
@@ -128,16 +132,28 @@ $('make-party').onclick = () => {
   joining = '';
   askWho({
     title: 'Kaun ho tum?', button: 'Party banao',
-    go: async (name, who) => { takeSeat(await call('new', { name, face: who })); play('fanfare'); },
+    family: (code) => call('family', { code }),
+    go: async (name, who) => {
+      const choice = familyChoice();
+      const { family, ...place } = await call('new', { name, face: who, ...choice });
+      if (family) remember(family);
+      takeSeat(place);
+      play('fanfare');
+      if (choice.familyName) {
+        $('code-title').textContent = `${family.name} ban gayi!`;
+        $('family-code').textContent = pretty(family.code);
+        $('code-box').showModal();
+      }
+    },
   });
 };
 let joining = '';
 async function joinParty(code) {
   joining = code;
   try {
-    const { taken } = await call('look?code=' + code);
+    const { taken, family, people, here } = await call('look?code=' + code);
     askWho({
-      title: `${code} mein kaun aa raha hai?`, button: 'Andar aao', taken,
+      title: family ? `${family}: kaun aa raha hai?` : `${code} mein kaun aa raha hai?`, button: 'Andar aao', taken, people, here,
       go: async (name, who) => { takeSeat(await call('join', { code, name, face: who })); play('fanfare'); },
     });
   } catch (err) {

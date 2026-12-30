@@ -116,7 +116,7 @@
       </div>
       <div class="birds" id="birds"></div>
     </div>
-    <p class="legal"><span>© <span id="year">2026</span> Kersthya</span><span>Your progress stays on this device. Party names and votes are deleted when the party ends.</span></p>
+    <p class="legal"><span>© <span id="year">2026</span> Kersthya</span><span>Your progress stays on this device. Party names and votes are deleted when the party ends. If you play as a family, its names and results are kept.</span></p>
   </footer>
 
   <button class="goat plain" id="goat" type="button" aria-label="Bakri se button wapas lo" data-art="goat" hidden></button>
@@ -143,6 +143,16 @@
   <dialog id="who-box" aria-labelledby="who-title">
     <form id="who-form">
       <h2 id="who-title"></h2>
+      <div id="family-part" hidden>
+        <p class="part" id="families-title">Kiski party?</p>
+        <div class="chips" id="families" role="radiogroup" aria-labelledby="families-title"></div>
+        <input id="family-text" autocomplete="off" hidden>
+        <p class="hint" id="family-hint" role="status"></p>
+      </div>
+      <div id="people-part" hidden>
+        <p class="part" id="people-title">Apna naam dabao, ya neeche naya likho</p>
+        <div class="chips" id="people" role="group" aria-labelledby="people-title"></div>
+      </div>
       <label for="who-name">Naam</label>
       <input id="who-name" maxlength="18" autocomplete="nickname" required placeholder="Ghar ka naam chalega">
       <p id="faces-title">Apna avatar chuno</p>
@@ -164,6 +174,13 @@
     <div class="row"><button class="btn" type="button" data-close>Theek hai</button></div>
   </dialog>
 
+  <dialog id="code-box" aria-labelledby="code-title">
+    <h2 id="code-title"></h2>
+    <p>Ye aapka family code hai. Ise likh lo ya screenshot le lo.</p>
+    <p class="big-code" id="family-code"></p>
+    <p>Is phone ko ye yaad rahega. Kisi aur phone se family ki party banani ho, tab ye code lagega.</p>
+    <div class="row"><button class="btn" type="button" data-close>Likh liya</button></div>
+  </dialog>
   <dialog id="invite-box" aria-labelledby="invite-title">
     <h2 id="invite-title">Cousins ko bulao</h2>
     <p class="big-code the-code"></p>

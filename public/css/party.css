@@ -16,6 +16,21 @@
 .pick-face:has(:disabled) .face { opacity: .25; }
 .pick-face:has(:disabled) > span:last-child { text-decoration: line-through; }
 #who-error:empty { display: none; }
+.part { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.chip { position: relative; display: inline-block; margin: 0; padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.chip span { display: grid; place-content: center; min-height: 44px; padding: 4px 14px; background: #fffaf0; border: 3px solid var(--ink); border-radius: 7px 11px 6px 12px; font-weight: 600; }
+.chip:hover span { background: var(--pale); }
+.chip :checked + span, .chip[aria-pressed="true"] span { background: var(--haldi); }
+.chip:has(:focus-visible) span { outline: 4px solid var(--ink); outline-offset: 2px; }
+.chip:disabled { cursor: not-allowed; opacity: .45; text-decoration: line-through; }
+#family-part { margin-bottom: 14px; }
+#family-part .chips { margin-bottom: 10px; }
+#family-hint { margin-top: 6px; }
+#code-box { text-align: center; }
+#code-box .row { justify-content: center; }
+#family-code { margin: 14px 0; font-size: clamp(2.4rem, 11vw, 3.6rem); white-space: nowrap; }
 
 /* ---------- The lobby is the fairground ---------- */
 .tent { position: relative; flex: 0 0 auto; scroll-snap-align: center; transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
