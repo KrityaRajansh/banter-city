@@ -330,10 +330,10 @@ function leaveParty() {
   const others = state.players.filter((p) => p.id !== state.me && !isDummy(p));
   const next = others.find((p) => p.online) ?? others[0];
   sure({
-    title: 'Party chhod dein?',
+    title: 'Party se bahar jana hai?',
     text: !next ? 'Party mein aur koi nahi hai, toh ye party khatam ho jayegi.'
       : state.me === state.host ? `Aapke baad ${next.name} host ban jayenge. Party chalti rahegi.` : 'Sirf aap bahar jayenge. Party chalti rahegi.',
-    no: 'Nahi, rukte hain', yes: 'Haan, chhodo',
+    no: 'Nahi, rukte hain', yes: 'Haan, bahar jana hai',
   }, () => act('leave'));
 }
 $('mate-leave').onclick = () => { $('mate-box').close(); leaveParty(); };
@@ -442,7 +442,7 @@ $('exit').onclick = () => {
   const host = state.me === state.host;
   if (host && ['final', 'result'].includes(state.game.phase)) return act('lobby'); // nothing left to interrupt
   sure({
-    title: host ? 'Game rok dein?' : 'Party chhod dein?',
+    title: host ? 'Game rok dein?' : 'Party se bahar jana hai?',
     text: host ? 'Sab log saath mein bahar aa jayenge. Ye game yahin cancel ho jayega.' : 'Sirf aap bahar jayenge. Baaki log khelte rahenge.',
     no: 'Khelte raho', yes: host ? 'Sab bahar chalo' : 'Haan, bahar jana hai',
   }, () => act(host ? 'lobby' : 'leave'));

@@ -62,7 +62,6 @@
 .invite b { font: 400 2.1rem/1 var(--sign); letter-spacing: .06em; }
 .invite:hover { background: var(--pale); }
 .leave { position: absolute; z-index: 4; left: 2.4%; top: 16px; }
-.leave::first-letter { text-transform: uppercase; }
 .invite:not([hidden]) + .leave { top: 112px; }
 .qr { background: #fff; aspect-ratio: 1; }
 #invite-box, #mate-box { text-align: center; }
