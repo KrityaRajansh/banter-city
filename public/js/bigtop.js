@@ -1,5 +1,6 @@
-// Inside the last tent: a circus ring with seven more hidden tickets.
-import { art, awning, exitSign, goat, parrot } from './art.js';
+// The second scene under the games: a circus ring with seven more hidden tickets.
+// It takes the place of the mela once all of the mela's tickets are found.
+import { art, awning, goat, parrot } from './art.js';
 import { h } from './store.js';
 import { $, calm, pick, say, wait } from './ui.js';
 import { play } from './sound.js';
@@ -52,37 +53,32 @@ const hammer = act('tester', 'Taakat ka meter. Dabaye rakho, phir chhodo.', test
 const mithu = act('mithu', 'Mithu Maharaj: future aur certificate', h('span', { innerHTML: parrot() }), h('span', { className: 'hoarding' }, h('b', {}, 'Mithu Maharaj'), h('small', {}, 'Future dekho')));
 const ghost = act('ghost', 'Bhoot', face('bhoot'));
 ghost.hidden = true;
-const exit = h('button', { type: 'button', className: 'exit plain', ariaLabel: 'Circus se bahar jao', innerHTML: exitSign() });
 show.append(
   h('div', { className: 'show-roof', ariaHidden: 'true', innerHTML: awning() }),
   crowd, h('div', { className: 'ring', ariaHidden: 'true' }), h('div', { className: 'net', ariaHidden: 'true', innerHTML: net() }),
-  left, right, bulbRope, gun, lifter, hammer, cap, mithu, h('div', { className: 'darkness', ariaHidden: 'true' }), ghost, exit);
+  left, right, bulbRope, gun, lifter, hammer, cap, mithu, h('div', { className: 'darkness', ariaHidden: 'true' }), ghost);
 
 let win = () => {}; // gives a ticket
 let open = false;
+let seen = false;
 export const inShow = () => open;
-export function openShow(give, meetMithu, onLeave) {
+export function raiseShow(give, meetMithu) {
   win = give;
   mithu.onclick = meetMithu;
-  exit.onclick = onLeave;
   open = true;
   show.hidden = false;
-  document.body.classList.add('touring');
-  document.querySelectorAll('main, footer').forEach((el) => { el.inert = true; });
-  exit.focus({ preventScroll: true });
-  play('fanfare');
-  if (!calm) {
-    show.animate([{ clipPath: 'circle(0 at 50% 60%)' }, { clipPath: 'circle(120% at 50% 60%)' }], { duration: 800, easing: 'ease-in' });
-    requestAnimationFrame(fly);
-  }
 }
-export function closeShow() {
+export function dropShow() {
   open = false;
   lights(true);
   show.hidden = true;
-  document.body.classList.remove('touring');
-  document.querySelectorAll('main, footer').forEach((el) => { el.inert = false; });
 }
+// The swings only move while someone can see them.
+new IntersectionObserver(([entry]) => {
+  const start = entry.isIntersecting && !seen;
+  seen = entry.isIntersecting;
+  if (start && !calm) { before = 0; requestAnimationFrame(fly); }
+}).observe(show);
 
 const again = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
 const middle = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
@@ -111,7 +107,8 @@ async function flyJoker() {
   const joker = face('joker');
   joker.classList.add('flyer');
   show.append(joker);
-  const x = from.x + from.w * 0.3, y = from.y - from.h * 0.4;
+  const box = show.getBoundingClientRect();
+  const x = from.x + from.w * 0.3 - box.left, y = from.y - from.h * 0.4 - box.top;
   const at = (dx, dy, turn, size) => ({ transform: `translate(${x + dx}px, ${y + dy}px) translate(-50%, -50%) rotate(${turn}deg) scale(${size})` });
   const wide = innerWidth - x;
   await joker.animate([at(0, 0, 40, 0.3), { ...at(wide * 0.45, -y * 0.75, 400, 1), offset: 0.5 }, at(wide + 120, from.h * 0.2, 900, 1.1)], { duration: 1700, easing: 'cubic-bezier(.2, .6, .7, 1)' }).finished;
@@ -158,8 +155,11 @@ ghost.onclick = () => {
   win('ghost', ghost);
   setTimeout(() => lights(true), 2600);
 };
-show.addEventListener('pointermove', (e) => { show.style.setProperty('--x', `${e.clientX}px`); show.style.setProperty('--y', `${e.clientY}px`); });
-show.addEventListener('pointerdown', (e) => { show.style.setProperty('--x', `${e.clientX}px`); show.style.setProperty('--y', `${e.clientY}px`); });
+for (const type of ['pointermove', 'pointerdown']) show.addEventListener(type, (e) => {
+  const box = show.getBoundingClientRect();
+  show.style.setProperty('--x', `${e.clientX - box.left}px`);
+  show.style.setProperty('--y', `${e.clientY - box.top}px`);
+});
 
 /* 4. Crowd: sweep across everyone to start a wave */
 const fans = [...crowd.children];
@@ -255,7 +255,7 @@ let clock = 0, before = 0, jumping = false, side = left;
 const reach = () => (innerWidth < innerHeight ? 0.6 : 1); // smaller swings on phones
 const angles = () => [Math.sin(clock * 1.7) * 24, Math.sin(clock * 1.7 + Math.PI + Math.sin(clock * 0.45) * 1.5) * 24];
 function fly(now) {
-  if (!open) { before = 0; return; }
+  if (!seen) return;
   clock += Math.min(0.05, (now - (before || now)) / 1000);
   before = now;
   const [a, b] = angles();

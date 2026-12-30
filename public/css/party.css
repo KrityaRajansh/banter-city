@@ -180,16 +180,15 @@
 #cert-image { display: block; width: auto; height: auto; max-width: 100%; max-height: min(52vh, 100dvh - 390px); min-height: 200px; margin: 14px auto 4px; border: 3px solid var(--ink); }
 a.btn { display: inline-grid; place-content: center; text-decoration: none; }
 
-/* ---------- Inside the last tent ---------- */
-.show { --u: min(1vh, .72vw); position: fixed; z-index: 24; inset: 0; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; background: repeating-conic-gradient(from 0deg at 50% -12%, #fbe3b4 0 6deg, #e9988f 6deg 12deg); }
+/* ---------- The circus scene, in place of the mela ---------- */
+.show { --u: min(1svh, .72vw); position: relative; isolation: isolate; height: 100svh; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; background: repeating-conic-gradient(from 0deg at 50% -12%, #fbe3b4 0 6deg, #e9988f 6deg 12deg); }
 .show-roof { position: absolute; inset: 0 0 auto; }
 .show-roof svg { height: 74px; }
-.show > .exit { position: absolute; left: 14px; top: 12px; margin: 0; }
 .ring { position: absolute; left: -12%; right: -12%; bottom: -26%; height: 66%; border: 6px solid var(--ink); border-radius: 50%; background: radial-gradient(circle, rgb(178 104 20 / .5) 1.6px, transparent 2px) 0 0 / 12px 12px, var(--haldi); box-shadow: inset 0 0 0 16px var(--red), inset 0 0 0 21px var(--ink); }
 .act { position: absolute; }
 .ring, .cloths, .rabbit { pointer-events: none; }
 .act:focus-visible { outline-offset: 0; }
-.crowd { left: 0; right: 0; bottom: 38%; display: flex; justify-content: center; touch-action: none; }
+.crowd { left: 0; right: 0; bottom: 38%; display: flex; justify-content: center; touch-action: pan-y; }
 .fan { flex: 0 1 calc(var(--u) * 14); margin-inline: -.4%; }
 .fan > * { pointer-events: none; }
 .fan.up { animation: rise .55s cubic-bezier(.3, 1.6, .5, 1); }
@@ -243,21 +242,26 @@ a.btn { display: inline-grid; place-content: center; text-decoration: none; }
 @keyframes hover { to { transform: translateY(-14px) rotate(4deg); } }
 .flyer { position: absolute; left: 0; top: 0; height: calc(var(--u) * 24); width: calc(var(--u) * 21); pointer-events: none; }
 @media (max-aspect-ratio: 1/1) {
-  .show { --u: min(.8vh, 1.45vw); }
+  .show { --u: min(.8svh, 1.45vw); }
   .crowd { bottom: 47%; }
   .fan { flex-basis: 11%; margin-inline: -1%; }
   .ring { left: -60%; right: -60%; bottom: -14%; height: 62%; }
   .net { bottom: 41%; width: 84%; }
-  .swing { width: 19%; top: 9vh; transform-origin: 50% -9vh; }
+  .swing { width: 19%; top: 9svh; transform-origin: 50% -9svh; }
   .swing.one { left: 21%; } .swing.two { left: auto; right: 14%; }
   .monkey { height: auto; aspect-ratio: .86; margin-inline: -8%; }
-  .bulb { left: 4%; top: 31vh; width: calc(var(--u) * 11); }
+  .bulb { left: 4%; top: 31svh; width: calc(var(--u) * 11); }
   .cannon { left: 3%; bottom: 25%; width: 34%; }
   .tester { right: 5%; bottom: 20%; width: 17%; }
   .lifter { left: 43%; bottom: 23%; width: 25%; height: auto; aspect-ratio: .86; }
   .hat { left: 9%; bottom: 3%; width: 30%; }
   .mithu { right: 14%; bottom: 2%; width: 34%; }
 }
+
+[data-scene="circus"] :is(.hero, .midway, .goat) { display: none; }
+.curtains { position: fixed; z-index: 24; inset: 0; overflow: hidden; }
+.curtains i { position: absolute; top: 0; bottom: 0; left: 0; width: 51%; border-right: 6px solid var(--ink); background: repeating-linear-gradient(90deg, #a92b1a 0 34px, #8a2115 34px 68px); }
+.curtains i + i { left: auto; right: 0; border-right: 0; border-left: 6px solid var(--ink); }
 
 /* How many are done */
 .counter { float: right; display: flex; align-items: baseline; gap: 6px; margin: -8px -8px 6px 12px; padding: 3px 12px; background: var(--haldi); border: 3px solid var(--ink); border-radius: 7px 11px 6px 12px; rotate: 2deg; }

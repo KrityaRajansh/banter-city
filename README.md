@@ -7,7 +7,7 @@ A hand-painted circus where cousins play party games together. One person starts
 - **Kiska Gaana?** Everyone secretly picks a song. It plays, and you guess who chose it.
 - **Kaun Hai Jhootha?** Everyone gets the same secret word, except one person who has to bluff.
 
-There are also 14 hidden tickets. Seven are in the fairground, and seven more are inside the last tent.
+There are also hidden tickets. Find all seven in the fair and the scenery changes into a circus, with seven more.
 
 ## Run it
 

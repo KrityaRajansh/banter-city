@@ -68,7 +68,7 @@
       <div class="peek" id="peek" hidden></div>
     </section>
 
-    <section class="hero" aria-label="Mela">
+    <section class="hero" id="mela" aria-label="Mela">
       <div class="awning" data-art="awning"></div>
       <button class="wheel plain" id="wheel" type="button" data-art="wheel" aria-label="Jhoola"></button>
       <button class="sun plain" id="sun" data-art="sun" aria-label="Suraj"></button>
@@ -96,15 +96,21 @@
       <div class="secret-spot">
       <button class="stall secret plain" id="secret" type="button">
         <span data-art="stall.secret"></span>
-        <span class="hoarding"><b id="secret-name">???</b><small id="secret-note"></small></span>
+        <span class="hoarding"><b>???</b><small id="secret-note"></small></span>
       </button>
       </div>
       <button class="signpost plain" id="signpost" type="button" data-art="signpost" aria-label="Khana udhar, Nana ji idhar"></button>
     </section>
+
+    <!-- The second scene. It takes the place of the mela above once its seven
+         tickets are found. Built by bigtop.js. -->
+    <section class="show" id="show" aria-label="Circus" hidden></section>
   </main>
 
   <footer lang="en">
-    <p>Your progress stays on this device. Party names and votes are deleted when the party ends.</p>
+    <p class="wordmark">Kersthya</p>
+    <p>An independent studio making software that brings people into the same room.</p>
+    <p class="legal"><span>© <span id="year">2026</span> Kersthya</span><span>Your progress stays on this device. Party names and votes are deleted when the party ends.</span></p>
   </footer>
 
   <button class="goat plain" id="goat" type="button" aria-label="Bakri se button wapas lo" data-art="goat" hidden></button>
@@ -117,8 +123,8 @@
 
   <p class="notice" id="notice" role="alert" hidden></p>
 
-  <!-- Inside the last tent: seven more hidden tickets, built by bigtop.js -->
-  <section class="show" id="show" aria-label="Circus ke andar" hidden></section>
+  <!-- Two red cloths that close and open when the scene changes -->
+  <div class="curtains" id="curtains" aria-hidden="true" hidden><i></i><i></i></div>
 
   <!-- Inside a tent, while a game is being played -->
   <div class="inside" id="inside" hidden>
@@ -184,7 +190,7 @@
     <h2 id="finale-title"></h2>
     <div class="dancers" id="dancers"></div>
     <p id="finale-text"></p>
-    <div class="row"><button class="btn" id="to-show" type="button">Circus ke andar chalo</button><button class="btn quiet" id="to-cert" type="button">Mera certificate do</button><button class="btn quiet" type="button" data-close>Bahar chalo</button></div>
+    <div class="row"><button class="btn" id="to-show" type="button">Parda uthao!</button><button class="btn quiet" id="to-cert" type="button">Mera certificate do</button><button class="btn quiet" id="finale-close" type="button" data-close>Theek hai</button></div>
   </dialog>
 
   <dialog id="cert-box" aria-labelledby="cert-title">

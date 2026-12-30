@@ -5,7 +5,7 @@ export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // True while a box is open or a game is being played, so jokes don't interrupt.
-export const busy = () => !!document.querySelector('dialog[open]') || document.body.matches('.playing, .touring');
+export const busy = () => !!document.querySelector('dialog[open]') || document.body.classList.contains('playing');
 
 let popTimer;
 export function say(el, text, ms = 2200) {

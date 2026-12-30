@@ -335,7 +335,6 @@ const doorway = (id) => {
 // While a game is on, taps and the keyboard can't reach what is behind the tent.
 const fairground = (off) => { for (const el of document.querySelectorAll('main, footer')) el.inert = off; };
 function walkIn(id, animate) {
-  dispatchEvent(new Event('entertent')); // the circus show makes way for the game
   clearTimeout(leaving);
   inside.getAnimations().forEach((a) => a.cancel());
   inside.dataset.game = id;
