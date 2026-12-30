@@ -1,0 +1,9 @@
+{
+  "name": "bakaitpur",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Party games for cousins, in a hand-painted travelling circus.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
